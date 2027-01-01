@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Zero-knowledge ciphertext-only sync relay for Reading Library progress.
+"""Zero-knowledge ciphertext-only sync relay for LearnAtlas progress.
 
 Stores ONLY opaque end-to-end encrypted `.rlp.json` envelopes keyed by a
 domain-separated channel ID and authenticated by a hashed bearer token.
@@ -550,7 +550,7 @@ def main() -> None:
     origins = tuple(args.allow_origin) if args.allow_origin else DEFAULT_ALLOW_ORIGINS
     server = SyncRelayServer((args.bind, args.port), store, origins, tuple(args.allow_host))
     print(
-        f"Reading Library sync relay listening at http://{args.bind}:{server.server_port}",
+        f"LearnAtlas sync relay listening at http://{args.bind}:{server.server_port}",
         flush=True,
     )
     print(f"Ciphertext data dir: {store.data_dir}", flush=True)

@@ -1,4 +1,4 @@
-name: Reading Library full checks
+name: LearnAtlas full checks
 
 on:
   pull_request:

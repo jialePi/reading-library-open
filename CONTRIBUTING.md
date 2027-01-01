@@ -23,7 +23,7 @@
 
 目标分支为 `main` 的 PR 自动运行 [CI](.github/workflows/ci.yml) 的仓库基线、Ubuntu 和 Windows 双版本 Python 检查，以及 [Linux 容器全检](.github/workflows/library-full.yml)。推送到 `main` 时，CI 只运行仓库基线和 Ubuntu 检查，容器全检不重复运行。
 
-需要补测时，在 GitHub 的 **Actions** 页选择 **CI** 或 **Reading Library full checks**，点击 **Run workflow** 并选定分支。手动运行 CI 包含 Windows。两条工作流分别触发。
+需要补测时，在 GitHub 的 **Actions** 页选择 **CI** 或 **LearnAtlas full checks**，点击 **Run workflow** 并选定分支。手动运行 CI 包含 Windows。两条工作流分别触发。
 
 修改课程时请保留书目编号与来源。新增讲义请给出可运行的例子、独立练习、通过标准和单独放置的参考答案，详见[内容约定](AGENTS.md)。
 

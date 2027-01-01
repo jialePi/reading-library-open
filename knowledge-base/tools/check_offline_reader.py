@@ -587,6 +587,8 @@ def test_browser(browser, base, expect):
     page.locator("#prose h1").wait_for()
     need(page.evaluate("""async () => {
       const manifest = await (await fetch(document.querySelector('link[rel=manifest]').href)).json();
+      if (manifest.name !== 'LearnAtlas · 知途' || manifest.short_name !== 'LearnAtlas') return false;
+      if (manifest.id !== '/' || manifest.scope !== '/') return false;
       if (manifest.display !== 'standalone' || manifest.start_url !== '/') return false;
       for (const size of [192,512]) {
         const icon = manifest.icons.find(i => i.sizes === size + 'x' + size);

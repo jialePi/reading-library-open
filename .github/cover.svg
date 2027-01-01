@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-labelledby="t">
-  <title id="t">Reading Library · COMPUTER SCIENCE</title>
+  <title id="t">LearnAtlas · 知途 · Map your knowledge. Master your craft.</title>
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#101c3b"/><stop offset="1" stop-color="#284561"/></linearGradient>
     <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#91e3e5" opacity=".19"/></pattern>
@@ -11,9 +11,10 @@
     <circle cx="942" cy="121" r="203" fill="#91e3e5" opacity=".055"/>
     <circle cx="942" cy="121" r="178" stroke="#91e3e5" opacity=".19" fill="none"/>
     <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
-      <g transform="translate(60 67)" fill="#ffbe72"><rect y="5" width="7" height="12" rx="2"/><rect x="12" width="7" height="17" rx="2"/><rect x="24" y="3" width="7" height="14" rx="2"/></g>
-      <text x="109" y="83" font-size="19" font-weight="650" fill="#91e3e5" letter-spacing="3">COMPUTER SCIENCE</text>
-      <text x="55" y="174" fill="#f6f7fc" font-size="76" font-weight="750" letter-spacing="-3">Reading Library</text>
+      <g transform="translate(60 48)" fill="#ffbe72"><rect y="5" width="7" height="12" rx="2"/><rect x="12" width="7" height="17" rx="2"/><rect x="24" y="3" width="7" height="14" rx="2"/></g>
+      <text x="109" y="64" font-size="19" font-weight="650" fill="#91e3e5" letter-spacing="3">COMPUTER SCIENCE</text>
+      <text x="55" y="146" fill="#f6f7fc" font-size="66" font-weight="750" letter-spacing="-2">LearnAtlas · 知途</text>
+      <text x="60" y="196" fill="#bdece9" font-size="23" font-weight="500">Map your knowledge. Master your craft.</text>
     </g>
     <g stroke-linecap="round" stroke-linejoin="round">
       <path d="M696 177C834 159 743 55 887 61S1100 176 1166 99" stroke="#70c4cc" stroke-width="2" stroke-dasharray="4 8" fill="none"/>

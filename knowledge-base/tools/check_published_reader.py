@@ -3,6 +3,7 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 from pathlib import Path
+import re
 import shutil
 import tempfile
 from threading import Thread
@@ -12,6 +13,8 @@ from playwright.sync_api import expect, sync_playwright
 
 import build_app
 
+BRAND = "LearnAtlas · 知途"
+TAGLINE = "Map your knowledge. Master your craft."
 BOOKMARK = "reading-library/section/v1"
 EXAMPLE = {"path": "课程地图.md", "fragment": "编程第一步", "title": "示例书签-两台设备"}
 
@@ -43,6 +46,9 @@ def verify(browser, base, release):
         page.set_default_timeout(30000)
         page.goto(base, wait_until="domcontentloaded")
         expect(page.locator(".home-lab")).to_be_visible(timeout=45000)
+        expect(page).to_have_title(f"学习首页 · {BRAND}")
+        expect(page.locator("#rail .identity")).to_have_text(BRAND)
+        expect(page.locator('meta[name="apple-mobile-web-app-title"]')).to_have_attribute("content", "LearnAtlas")
         expect(page.locator("#offline-status + p")).to_contain_text(release[:12], timeout=90000)
         assert page.evaluate("navigator.serviceWorker.controller.scriptURL") == base + "sw.js"
         assert page.evaluate("document.body.scrollWidth <= innerWidth + 1")
@@ -57,12 +63,16 @@ def verify(browser, base, release):
     finally:
         devtools.detach()
     open_menu(desktop, "#offline-info")
+    expect(desktop.locator("#offline-panel")).to_contain_text(BRAND)
+    expect(desktop.locator("#offline-panel")).to_contain_text(TAGLINE)
+    expect(desktop.locator("#app-install")).to_have_text("安装 LearnAtlas")
     expect(desktop.locator("#offline-status + p")).to_contain_text(release[:12])
     desktop.locator("#app-check").click()
     expect(desktop.locator("#offline-status")).to_contain_text("版本一致", timeout=30000)
     desktop.locator("#offline-panel button").first.click()
     desktop.evaluate("([key, entry]) => localStorage.setItem(key, JSON.stringify(entry))", [BOOKMARK, EXAMPLE])
     open_menu(desktop, '[data-nav="progress"]')
+    expect(desktop).to_have_title(f"进度与备份 · {BRAND}")
     credentials(desktop)
     with desktop.expect_download() as download:
         desktop.locator("#progress-export").click()
@@ -90,6 +100,7 @@ def verify(browser, base, release):
     phone.locator("#q").press("Enter")
     phone.get_by_role("button", name="打开 为什么不用回头", exact=True).first.click()
     expect(phone.locator(".doc-nav select")).to_have_value("为什么不用回头")
+    expect(phone).to_have_title(re.compile(r" · " + re.escape(BRAND) + r"$"))
     open_menu(phone, '[data-nav="progress"]')
     credentials(phone)
     phone.locator("#progress-file").set_input_files(
@@ -173,6 +184,8 @@ def main():
         app = Path(folder) / "reading-library-open"
         release = build_app.build(app)
         manifest = json.loads((app / "app.webmanifest").read_bytes())
+        assert manifest["name"] == BRAND and manifest["short_name"] == "LearnAtlas"
+        assert TAGLINE in manifest["description"]
         assert manifest["start_url"] == manifest["scope"] == "./"
         assert manifest["id"] == f"/{app.name}/"
         assert all((app / icon["src"]).is_file() for icon in manifest["icons"])

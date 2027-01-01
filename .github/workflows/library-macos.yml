@@ -1,4 +1,4 @@
-name: Reading Library macOS checks
+name: LearnAtlas macOS checks
 
 on:
   push:

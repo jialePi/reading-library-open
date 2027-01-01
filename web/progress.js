@@ -1089,7 +1089,7 @@
   function open() {
     const content = document.getElementById("content");
     content.className = "dashboard";
-    document.title = "进度与备份 · Reading Library";
+    document.title = "进度与备份 · LearnAtlas · 知途";
     const hasDirPicker = typeof window.showDirectoryPicker === "function";
     content.innerHTML = `
       <section class="progress-hub" aria-labelledby="progress-title">

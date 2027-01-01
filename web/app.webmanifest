@@ -1,9 +1,9 @@
 {
   "id": "/",
-  "name": "Reading Library · 计算机科学自学库",
-  "short_name": "Reading Library",
+  "name": "LearnAtlas · 知途",
+  "short_name": "LearnAtlas",
   "lang": "zh-CN",
-  "description": "从第一行 Python 到独立项目，离线读课、做练习、复习错题。",
+  "description": "Map your knowledge. Master your craft. 从第一行 Python 到独立项目，离线读课、做练习、复习错题。",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

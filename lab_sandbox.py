@@ -1959,7 +1959,7 @@ def main() -> None:
     origins = tuple(args.allow_origin) if args.allow_origin else DEFAULT_ALLOW_ORIGINS
     token = secrets.token_urlsafe(32)
     server = SandboxServer((args.bind, args.port), token, origins)
-    print(f"Reading Library sandbox listening at http://{args.bind}:{server.server_port}", flush=True)
+    print(f"LearnAtlas sandbox listening at http://{args.bind}:{server.server_port}", flush=True)
     print(f"Allowed origins: {', '.join(origins)}", flush=True)
     print(f"Session token (paste into browser lab panel): {token}", flush=True)
     print(f"Capabilities: {json.dumps(capabilities(), ensure_ascii=False)}", flush=True)
