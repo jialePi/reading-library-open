@@ -15,6 +15,24 @@ import check_four_weeks
 KB = Path(__file__).resolve().parents[1]
 
 
+def check_project_sample_endings():
+    from check_project_courses import check_local_source, reader
+    from project_checks import fails
+
+    page = "知识体系补全/量化研究/01.md"
+    text = (KB / page).read_text(encoding="utf-8")
+    source = (KB / "examples/project_labs/observations_01.py").read_text(encoding="utf-8")
+    args = ("量化研究", 1, page, text)
+    for ending in ("\n", "\r\n"):
+        with patch.object(reader, "read_sample", return_value=source.replace("\n", ending)):
+            check_local_source(*args)
+    for changed in (None, source.rstrip("\n"), " " + source, source.replace("\n", " \n", 1),
+                    source.replace("\n", "\r", 1)):
+        with patch.object(reader, "read_sample", return_value=changed):
+            fails(check_local_source, *args)
+    print("PASS project preview LF/CRLF, missing source and whitespace mismatches")
+
+
 def check_lab_workers():
     for name in ("g3", "p1_state", "p2_fit"):
         script = KB / "tools" / f"check_{name}.py"
@@ -127,6 +145,7 @@ def check_report_handoff():
 
 
 if __name__ == "__main__":
+    check_project_sample_endings()
     check_windows_venv_service()
     check_links()
     check_lab_workers()
