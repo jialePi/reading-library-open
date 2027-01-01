@@ -242,9 +242,8 @@ def search_notes(query, limit=30, scope="notes"):
         hits.append((-1, route, dict(title=html.escape(q.upper() + " · " + unit.title),
                                      path=route, fragment=fragment, locator="课程", source="学习路线",
                                      snippet="先修　" + html.escape(unit.needs or "可直接开始"))))
+    root = KB.resolve()
     for path in KB.rglob("*.md"):
-        if not path.resolve().is_relative_to(KB.resolve()):
-            continue
         rel = path.relative_to(KB).as_posix()
         if unit and route == rel:
             continue
@@ -264,6 +263,8 @@ def search_notes(query, limit=30, scope="notes"):
         if scope == "cases" and not is_case:
             continue
         if (scope not in ("notes", "cases", "workshops", "projects") and domain != scope) or (domain == "answers" and scope != "answers"):
+            continue
+        if not path.resolve().is_relative_to(root):
             continue
         text = path.read_text(encoding="utf-8")
         title = text.partition("\n")[0].removeprefix("# ").strip() or path.stem

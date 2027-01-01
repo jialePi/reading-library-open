@@ -5,6 +5,7 @@ from pathlib import Path
 import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
+from unittest.mock import patch
 from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import urlopen
@@ -15,6 +16,31 @@ sys.path.insert(0, str(KB.parent))
 import reader
 import reader_assets
 import study
+
+
+def check_search_scope(folder):
+    """Count filesystem work without imposing a machine-specific benchmark."""
+    root = folder / "library"
+    answers = root / "answers"
+    answers.mkdir(parents=True)
+    other = root / "unrelated.md"
+    outside = answers / "redirect.md"
+    for page in (other, outside, answers / "kept.md"):
+        page.write_text("# 测试资料\n独立样例", encoding="utf-8")
+
+    resolved = []
+    resolve = Path.resolve
+
+    def track(path, *args, **kwargs):
+        resolved.append(path)
+        # Model a link outside the library even on hosts without symlink privileges.
+        return folder / "external.md" if path == outside else resolve(path, *args, **kwargs)
+
+    with patch.object(reader, "KB", root), patch.object(reader, "project_folders", return_value={}), \
+            patch.object(Path, "resolve", track):
+        hits = reader.search_notes("独立样例", scope="answers")
+    need([hit["path"] for hit in hits] == ["answers/kept.md"], "答案检索不得跨出知识库")
+    need(other not in resolved and resolved.count(root) == 1, "只解析检索范围内的候选文件，根目录每次查询只解析一次")
 
 
 def check_typesetting(url, folder):
@@ -177,6 +203,8 @@ def check(url):
 
 def main():
     original = study.LOG
+    with TemporaryDirectory() as tmp:
+        check_search_scope(Path(tmp))
     with TemporaryDirectory() as tmp, ThreadingHTTPServer(("127.0.0.1", 0), reader.Handler) as server:
         path = Path(tmp) / "example.jsonl"
         record = json.dumps(dict(id="W1", score="2222", critical=False, answer=False,
