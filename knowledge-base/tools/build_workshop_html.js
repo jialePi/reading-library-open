@@ -77,7 +77,7 @@ for (const [name, markdown] of Object.entries(pages)) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' file:; script-src 'self' file:; base-uri 'none'; form-action 'none'">
-<title>${heading} · Reading Library</title>
+<title>${heading} · LearnAtlas · 知途</title>
 <link rel="stylesheet" href="${assets}workshop-pack.css">
 <link rel="stylesheet" href="${assets}workshops.css">
 <script defer src="${assets}workshop-models.js"></script>

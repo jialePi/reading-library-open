@@ -1,8 +1,8 @@
-# ![Reading Library · 计算机科学自学库](.github/cover.svg)
+# ![LearnAtlas · 知途 · Map your knowledge. Master your craft.](.github/cover.svg)
 
 [![CI](https://github.com/jialePi/reading-library-open/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jialePi/reading-library-open/actions/workflows/ci.yml) [![macOS](https://github.com/jialePi/reading-library-open/actions/workflows/library-macos.yml/badge.svg?branch=main)](https://github.com/jialePi/reading-library-open/actions/workflows/library-macos.yml)
 
-面向中文学习者的计算机科学自学库与零依赖本机交互阅读器，覆盖从零基础 Python 到系统、算法、AI 开发与项目实战的完整路径。讲义、练习与参考解均可直接在 GitHub 阅读，也可在本机离线运行。
+**LearnAtlas（知途）** 是面向中文学习者的计算机科学自学库与零依赖本机交互阅读器，覆盖从零基础 Python 到系统、算法、AI 开发与项目实战的完整路径。讲义、练习与参考解均可直接在 GitHub 阅读，也可在本机离线运行。
 
 **[快速开始](#快速开始)** · **[课程体系](#课程体系)** · **[本机阅读器](#本机阅读器)** · **[仓库结构](#仓库结构)** · **[许可与贡献](#许可与贡献)**
 
@@ -17,7 +17,7 @@
 
 ### 在手机、平板和电脑上学习
 
-**[打开 Reading Library](https://jialepi.github.io/reading-library-open/)**　·　[安装、离线与换设备](阅读器指南.md#安装多端应用)
+**[打开 LearnAtlas · 知途](https://jialepi.github.io/reading-library-open/)**　·　[安装、离线与换设备](阅读器指南.md#安装多端应用)
 
 直接用浏览器打开，无需注册或启动本机服务。首次访问请保持联网，等「离线与安装」显示课程已下载。进度保存在当前浏览器。换设备或从本机版迁移时，请先在原地址下载加密副本，到新设备预览并确认导入。
 
@@ -88,7 +88,9 @@ python verify_library.py
 
 ## English Overview
 
-**Reading Library** is a Chinese-language computer science self-study curriculum with a zero-dependency local interactive reader (Python 3.11+). It covers 8 stages, 30 core modules, 20 source-code walkthroughs, and 180 engineering case studies.
+**Map your knowledge. Master your craft.**
+
+LearnAtlas (知途) is a Chinese-language computer science self-study curriculum with a zero-dependency local interactive reader (Python 3.11+). It covers 8 stages, 30 core modules, 20 source-code walkthroughs, and 180 engineering case studies.
 
 - Read directly on GitHub starting from the [first Python lesson](knowledge-base/知识体系补全/编程第一步/01.md) or the [curriculum map](knowledge-base/课程地图.md).
 - Run `python reader.py` locally for search, step-by-step traces, coding exercises, and offline reading.

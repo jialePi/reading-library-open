@@ -19,7 +19,7 @@ def read(path):
 
 
 page = read('/').decode()
-assert 'Reading Library' in page and 'cdn.jsdelivr.net' not in page
+assert 'LearnAtlas · 知途' in page and 'cdn.jsdelivr.net' not in page
 assets = re.findall(r'(?:src|href)="(/vendor/[^"]+)"', page)
 assert len(assets) >= 4
 for path in assets:

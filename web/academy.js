@@ -68,7 +68,7 @@ function breadcrumb(label, parent, goBack) {
     trail.append(back, icon("right"));
   }
   trail.append(node("strong", "", label));
-  document.title = label + " · Reading Library";
+  document.title = label + " · LearnAtlas · 知途";
 }
 function updateShell(tab) {
   highlightTab(tab);
@@ -544,7 +544,7 @@ function enhanceLesson(prose, path) {
   window.systemStudio?.mountLesson(heading, path);
   window.lessonLab?.mount(heading, path);
   if (path === projectIndex) heading.nextElementSibling?.classList.add("project-summary");
-  document.title = heading.textContent + " · Reading Library";
+  document.title = heading.textContent + " · LearnAtlas · 知途";
   if (path === "课程地图.md") window.knowledgeMap.mount(prose);
   if (["课程实验", "AI开发路线", "跨学科研读"].some(group =>
       path.startsWith("知识体系补全/" + group + "/"))) courseComparison(prose, path);

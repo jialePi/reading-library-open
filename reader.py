@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight local web reader for Legal Reading Library & Knowledge Base."""
+"""Lightweight local web reader for LearnAtlas."""
 import argparse
 import csv
 from dataclasses import asdict
@@ -546,7 +546,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Start local Reading Library web reader")
+    parser = argparse.ArgumentParser(description="Start local LearnAtlas web reader")
     parser.add_argument("--bind", default="127.0.0.1", help="监听地址，容器内使用 0.0.0.0")
     parser.add_argument("--port", type=int, default=8765)
     parser.add_argument("--prepare-offline", action="store_true", help="下载并校验本地排版组件后退出")
@@ -562,7 +562,7 @@ def main():
     server = http.server.ThreadingHTTPServer((args.bind, args.port), Handler)
     print("排版组件使用本地缓存" if Handler.vendor else "排版组件通过 CDN 加载。断网前可运行 python3 reader.py --prepare-offline")
     host = "localhost" if args.bind in ("127.0.0.1", "0.0.0.0") else args.bind
-    print(f"Reading Library reader running at http://{host}:{server.server_port}")
+    print(f"LearnAtlas reader running at http://{host}:{server.server_port}")
     try:
         server.serve_forever()
     except KeyboardInterrupt:
