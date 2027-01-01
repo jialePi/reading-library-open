@@ -92,7 +92,11 @@ async function init() {
     return;
   }
   if (currentTab === "search") return enableSearch();
-  if (!independentTabs.includes(currentTab)) restorePage();
+  if (independentTabs.includes(currentTab)) return;
+  // Finishing the initial fetch is not a navigation by the user.
+  const keepDrawer = document.getElementById("rail").classList.contains("expanded");
+  restorePage();
+  if (keepDrawer) showSidebar(true);
 }
 
 // Presentation preferences apply to reading and practice. No learning state is stored.

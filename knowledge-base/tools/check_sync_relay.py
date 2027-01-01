@@ -360,13 +360,25 @@ def check_browser_ui() -> None:
                                 lambda req, t=tag: relay_reqs[t].append(f"{req.method} {req.url}")
                                 if req.url.startswith(relay_url) else None,
                             )
+                        # Reproduce a mobile user opening the drawer before the course tree arrives.
+                        pending_tree = []
+                        if tag == "c":
+                            page.route("**/api/tree", lambda route: pending_tree.append(route), times=1)
                         page.goto(reader_url)
                         page.wait_for_function("() => Boolean(history.state && (history.state.doc || history.state.tab))")
                         nav_btn = page.locator('button[data-nav="progress"]')
                         if not nav_btn.is_visible():
                             page.locator("#toggle-nav").click()
+                        if tag == "c":
+                            expect(nav_btn).to_be_visible()
+                            tree_request, = pending_tree
+                            tree_request.continue_()
+                            expect(page.locator("#content .hero")).to_be_attached()
+                            expect(page.locator("#toggle-nav")).to_have_attribute("aria-expanded", "true")
                         nav_btn.click()
                         expect(page.locator("#progress-title")).to_be_visible()
+                        if tag == "c":
+                            expect(nav_btn).to_be_hidden()
                         return ctx, page
 
                     def fill_creds(page, user="课堂样例", pwd="public-test-password-only"):
