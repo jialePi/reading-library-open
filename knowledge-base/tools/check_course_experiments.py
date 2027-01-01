@@ -38,19 +38,19 @@ def check_reading_sources():
     # Short title, lesson(s), and a distinguishing link for each work's use.
     works = {
         "方法谈": ("R01", "www.gutenberg.org/files/59/"),
-        "The Demon-Haunted World": ("R01", "www.chop.edu/vaccine-update-healthcare-professionals/"),
+        "The Demon-Haunted World": ("R01", "theness.com/neurologicablog/invisible-pink-unicorns/"),
         "Brilliant Blunders": ("R01", "www.nybooks.com/articles/2014/04/24/reading-brilliant-blunders/"),
         "国富论": ("R02 R10", "www.gutenberg.org/files/38194/"),
         "Behave": ("R03", "preposterousuniverse.com/podcast/2021/02/15/134-robert-sapolsky"),
         "The 7 Habits of Highly Effective People": ("R03", "www.franklincovey.com/courses/the-7-habits/habit-3/"),
         "Sapiens": ("R04", "www.ynharari.com/book/sapiens/"),
-        "Homo Deus": ("R04", "www.ynharari.com/book/homo-deus/"),
+        "Homo Deus": ("R04", "www.ynharari.com/homo-deus-after-god-and-man-algorithms-"),
         "Nexus": ("R04", "www.ynharari.com/book/nexus/"),
         "Cosmos": ("R05", "www.penguinrandomhouse.com/books/159730/cosmos"),
         "The Time Machine": ("R05", "www.gutenberg.org/files/35/"),
         "三体": ("R05", "us.macmillan.com/books/9780765377067/thethreebodyproblem/"),
         "两门新科学的对话": ("R06", "en.wikisource.org/wiki/Dialogues_Concerning_Two_New_Sciences/Third_Day"),
-        "The Selfish Gene": ("R07", "books.google.com/books/about/The_Selfish_Gene.html"),
+        "The Selfish Gene": ("R07", "books.google.com/books/about/The_Selfish_Gene.html?id=WkHO9HI7koEC"),
         "Predictably Irrational": ("R08", "danariely.com/excerpts/"),
         "两大世界体系的对话": ("R09", "pages.jh.edu/rrynasi1/PrincipleOfRelativity/Literature/Galileo/Galileo1632"),
     }
