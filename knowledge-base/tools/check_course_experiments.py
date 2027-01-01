@@ -33,6 +33,60 @@ def check_routes():
     print("PASS 九门实验从八阶段课程地图、模块讲义到独立题的双向导航")
 
 
+def check_reading_sources():
+    """Cross-check the two indexes and the cited material without fetching books."""
+    # Short title, lesson(s), and a distinguishing link for each work's use.
+    works = {
+        "方法谈": ("R01", "www.gutenberg.org/files/59/"),
+        "The Demon-Haunted World": ("R01", "theness.com/neurologicablog/invisible-pink-unicorns/"),
+        "Brilliant Blunders": ("R01", "www.nybooks.com/articles/2014/04/24/reading-brilliant-blunders/"),
+        "国富论": ("R02 R10", "www.gutenberg.org/files/38194/"),
+        "Behave": ("R03", "preposterousuniverse.com/podcast/2021/02/15/134-robert-sapolsky"),
+        "The 7 Habits of Highly Effective People": ("R03", "www.franklincovey.com/courses/the-7-habits/habit-3/"),
+        "Sapiens": ("R04", "www.ynharari.com/book/sapiens/"),
+        "Homo Deus": ("R04", "www.ynharari.com/homo-deus-after-god-and-man-algorithms-"),
+        "Nexus": ("R04", "www.ynharari.com/book/nexus/"),
+        "Cosmos": ("R05", "www.penguinrandomhouse.com/books/159730/cosmos"),
+        "The Time Machine": ("R05", "www.gutenberg.org/files/35/"),
+        "三体": ("R05", "us.macmillan.com/books/9780765377067/thethreebodyproblem/"),
+        "两门新科学的对话": ("R06", "en.wikisource.org/wiki/Dialogues_Concerning_Two_New_Sciences/Third_Day"),
+        "The Selfish Gene": ("R07", "books.google.com/books/about/The_Selfish_Gene.html?id=WkHO9HI7koEC"),
+        "Predictably Irrational": ("R08", "danariely.com/excerpts/"),
+        "两大世界体系的对话": ("R09", "pages.jh.edu/rrynasi1/PrincipleOfRelativity/Literature/Galileo/Galileo1632"),
+    }
+    guide = (KB / "跨学科研读.md").read_text("utf-8").split("### 逐书核读")[-1].split("\n### ")[0]
+    catalog = (KB / "研读书目索引.md").read_text("utf-8")
+    selected, _, rest = catalog.partition("\n## 另有")
+    rows = re.findall(r"^\| ([^|]+) \| ([^|]+) \| ([^|]+) \| ([^|]+) \|$", selected, re.M)[2:]
+    if len(rows) != len(works) or {row[0] for row in rows} != works.keys():
+        raise SystemExit("研读书目索引的选读作品有遗漏或重复")
+    for title, entries, links, scope in rows:
+        codes, source = works[title]
+        reference = f"《{title}》· {codes.replace(' ', '、')}"
+        if guide.count(reference + " |") != 1 or not scope.strip():
+            raise SystemExit(f"{title} 缺少逐书核读、讲次或证据范围")
+        expected = 2 if title in {"The Time Machine", "The Selfish Gene"} else 1
+        if len(entries.split("、")) != expected:
+            raise SystemExit(f"{title} 的目录条目数量不符")
+        for code in codes.split():
+            page = f"知识体系补全/跨学科研读/{code}.md"
+            lesson = (KB / page).read_text("utf-8")
+            sources = lesson.partition("\n## 来源与范围\n")[2].split("\n## ")[0]
+            if f"[{code}]({page}#来源与范围)" not in links or f"](https://{source}" not in sources:
+                raise SystemExit(f"{title} 与 {code} 的来源链接不匹配")
+
+    entry = r"(小说|非虚构|生物|物理|心理) (EPUB|PDF|MOBI) `([0-9a-f]{12})`"
+    used = re.findall(entry, selected)
+    other = re.findall(entry, rest)
+    entries = used + other
+    if (len(used), len(other), len(set(entries)), len({e[2] for e in entries})) != (18, 83, 101, 100):
+        raise SystemExit("目录条目、跨目录重复或作品范围与固定目录不符")
+    for fmt, count in {"EPUB": 48, "PDF": 45, "MOBI": 8}.items():
+        if sum(e[1] == fmt for e in entries) != count:
+            raise SystemExit(f"{fmt} 记录数与固定目录不符")
+    print(f"PASS 研读来源 · {len(works)} 部选读作品，{len(used)} 条对应记录，另有 {len(other)} 条目录线索")
+
+
 def check_pairs(folder, codes):
     index = (KB / (folder + ".md")).read_text("utf-8")
     for code in codes:
@@ -75,6 +129,7 @@ def check_pairs(folder, codes):
 
 if __name__ == "__main__":
     check_routes()
+    check_reading_sources()
     check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 11)])
     check_pairs("课程实验", ["COMP" + n for n in COURSES])
     check_pairs("AI开发路线", [f"AI{i:02}" for i in range(1, 8)])
