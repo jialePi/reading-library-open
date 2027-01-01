@@ -816,7 +816,10 @@ def check_update_now(browser, base, expect):
     active = page.locator("#offline-status + p")
     expect(active).to_contain_text("当前课程版本")
     original = active.text_content()
-    need(page.evaluate("navigator.onLine"), "浏览器应保持联网")
+    # The isolated test container has loopback but no external interface.
+    # Verify the live origin, independently of the OS connectivity hint.
+    check.click()
+    expect(status).to_contain_text("版本一致", timeout=30000)
     # The cached shell is available even if the local process has stopped.
     with patch.object(Server, "offline", True):
         check.click()
