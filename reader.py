@@ -195,7 +195,7 @@ def build_tree():
                 continue
             files = []
             for f in sorted(d.glob("*.md"), key=lambda x: x.name):
-                files.append({"title": f.stem.removeprefix("未下载教材学习单-"), "path": str(f.relative_to(KB))})
+                files.append({"title": f.stem.removeprefix("未下载教材学习单-"), "path": f.relative_to(KB).as_posix()})
             if files:
                 domains[d.name] = files
     modules = reading_sources.module_readings((KB / study.MODULES).read_text(encoding="utf-8"))
