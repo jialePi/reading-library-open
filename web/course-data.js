@@ -51,3 +51,39 @@ function courseResponse(url, data) {
   }
   return Response.json({offline:true, error:"本项需要连接本机阅读器。", hits:[]}, {status:503});
 }
+
+// Stage verified public assets in the page, outside the service worker's install deadline.
+// The worker checks the same version again before claiming any clients.
+async function prepareCourse(base, release, assets, report = () => {}) {
+  const paths = Object.keys(assets);
+  if (!/^[a-z0-9-]+$/.test(release) || !paths.includes("./")) throw Error("Invalid course version");
+  const cache = await caches.open("reading-library-app:" + base.pathname + ":" + release);
+  let count = 0;
+  const tasks = paths.values();
+  async function valid(response, expected) {
+    if (!response?.ok) return false;
+    const hash = await crypto.subtle.digest("SHA-256", await response.arrayBuffer());
+    return Array.from(new Uint8Array(hash), b => b.toString(16).padStart(2, "0")).join("") === expected;
+  }
+  async function download() {
+    for (const path of tasks) {
+      const url = new URL(path, base);
+      if (!url.href.startsWith(base.href) || url.search || url.hash || !/^\.\/[\w@./-]*$/.test(path))
+        throw Error("Invalid course path");
+      if (!await valid(await cache.match(url), assets[path])) {
+        // Reuse normal HTTP cache hits, but refetch a stale file directly from the site.
+        const options = {mode:"same-origin", redirect:"error"};
+        let response = await fetch(url, options);
+        if (!await valid(response.clone(), assets[path])) {
+          response = await fetch(url, {...options, cache:"reload", headers:{"X-Reader-Refresh":"1"}});
+          if (!await valid(response.clone(), assets[path])) throw Error("Course content mismatch");
+        }
+        await cache.put(url, response);
+      }
+      report(++count, paths.length);
+    }
+  }
+  const results = await Promise.allSettled(Array.from({length:4}, download));
+  const failed = results.find(result => result.status === "rejected");
+  if (failed) throw failed.reason;
+}

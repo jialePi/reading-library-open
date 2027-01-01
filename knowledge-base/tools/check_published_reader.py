@@ -114,6 +114,35 @@ def verify(browser, base, release):
     print("PASS published reader: subpath, desktop, touch, offline search, separate records and encrypted transfer")
 
 
+def check_resume(browser, base, release):
+    """A bad file must not activate a partial course or discard verified files."""
+    page = browser.new_page()
+    downloads = []
+    page.on("request", lambda req: downloads.append(req.url))
+    sample = base + "data/samples.json"
+    page.route(sample, lambda route: route.fulfill(status=200, body="{}"))
+    page.goto(base, wait_until="domcontentloaded")
+    expect(page.locator("#offline-info")).to_have_attribute("data-state", "error", timeout=45000)
+    assert not page.evaluate("navigator.serviceWorker.controller !== null")
+    cached = page.evaluate("""async () => {
+      const key = (await caches.keys()).find(k => k.startsWith("reading-library-app:"));
+      return (await (await caches.open(key)).keys()).map(r => r.url);
+    }""")
+    assert cached and sample not in cached and base + "release.json" not in cached
+    page.evaluate("key => localStorage.setItem(key, 'keep')", BOOKMARK)
+    page.unroute(sample)
+    downloads.clear()
+    open_menu(page, "#offline-info")
+    page.locator("#app-check").click()
+    expect(page.locator("#offline-status + p")).to_contain_text(release[:12], timeout=60000)
+    assert sample in downloads and not set(cached).intersection(downloads)
+    assert page.evaluate("key => localStorage.getItem(key)", BOOKMARK) == "keep"
+    page.context.set_offline(True)
+    assert page.reload(wait_until="domcontentloaded").from_service_worker
+    page.context.close()
+    print("PASS rejected corrupt asset, resumed without redownloading verified files")
+
+
 def check_upgrade(browser, base, app, release):
     """Change only the disposable test artifact after the tablet installed it."""
     page = browser.new_page(viewport={"width": 820, "height": 1024}, has_touch=True)
@@ -160,6 +189,7 @@ def main():
                 browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
                 base = f"http://localhost:{server.server_port}/{app.name}/"
                 verify(browser, base, release)
+                check_resume(browser, base, release)
                 check_upgrade(browser, base, app, release)
                 browser.close()
             finally:

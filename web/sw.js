@@ -10,6 +10,7 @@ let pack;
 self.addEventListener("install", event => {
   // The installer only publishes a complete set. Never replace a live student's page.
   event.waitUntil((async () => {
+    if (HOSTED) return prepareCourse(scope, RELEASE, ASSETS);
     const cache = await caches.open(name);
     try {
       await cache.addAll(CORE.map(path => new Request(path, {cache:"reload", credentials:"same-origin"})));
@@ -38,7 +39,7 @@ async function fallback(url) {
 
 self.addEventListener("fetch", event => {
   const req = event.request, url = new URL(req.url);
-  if (req.method !== "GET") return;
+  if (req.method !== "GET" || (HOSTED && req.headers.has("X-Reader-Refresh"))) return;
   // Fragments choose a lesson within a cached HTML page, e.g. four-weeks#w1.
   url.hash = "";
   if (core.has(url.href)) {

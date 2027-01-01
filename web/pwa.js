@@ -57,8 +57,30 @@
     "课程、题库与编程练习已下载。");
   const failed = () => show("error", "检查离线状态",
     "离线资料不完整，请连接阅读器后重试。");
+  async function prepare(data) {
+    if (data?.reader !== "reading-library" || !data.assets) throw Error("Missing course manifest");
+    show("checking", "正在准备离线包", "请保持页面打开。");
+    await prepareCourse(home, data.release, data.assets, (done, total) => {
+      status.textContent = "已校验 " + done + " / " + total + " 个文件。课程正文较大，请保持页面打开。";
+    });
+  }
   async function setup() {
     try {
+      if (hosted && !navigator.serviceWorker.controller) {
+        update.disabled = true;
+        try {
+          const response = await fetch("./release.json", {cache:"no-store", redirect:"error"});
+          if (!response.ok) throw Error("Version unavailable");
+          await prepare(await response.json());
+        } catch {
+          show("error", "离线下载未完成", "请联网后继续下载，已校验的文件会保留。");
+          update.textContent = "继续下载";
+          update.onclick = setup;
+          return;
+        } finally {
+          update.disabled = false;
+        }
+      }
       const reg = await navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"});
       let controller = navigator.serviceWorker.controller;
       let stale = false;
@@ -159,12 +181,14 @@
           }
           showRelease(data.release);
           status.textContent = "已连接，正在检查新版离线包…";
-          if (!reg.installing) await reg.update();
+          if (hosted && !reg.installing) await prepare(data);
+          if (!reg.installing && !reg.waiting) await reg.update();
           if (stale || reg.waiting) refresh();
           else if (reg.installing) status.textContent = "正在下载新版，完成后可立即更新。";
           else show("error", "尚未完成更新", "请保持阅读器运行，再点「检查更新」。");
         } catch {
           if (stale || reg.waiting) refresh();
+          else if (hosted && connected) show("error", "新版下载未完成", "已保留当前版本。请联网后再检查更新。");
           else if (connected) show("error", "无法获取新版离线包", "请确认阅读器仍在运行，再点「检查更新」。");
           else reconnect("联系不上阅读器");
         } finally {
