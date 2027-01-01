@@ -15,6 +15,11 @@
 !/阅读器指南.md
 !/练习与项目.md
 !/.github/cover.svg
+# Source references used by the repository lessons and contribution guide.
+!/.github/pull_request_template.md
+!/.github/workflows/contributions.yml
+!/.github/workflows/ci.yml
+!/.github/workflows/library-full.yml
 !/讲义*.md
 !/AGENTS.md
 !/variants/*.py
