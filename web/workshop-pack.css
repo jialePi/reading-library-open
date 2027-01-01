@@ -1,12 +1,20 @@
 /* Static edition of the workshop reader. Keep full table and code access without JS. */
+/* This export loads workshops.css without the reader shell or theme.css. */
 :root {
-  --bg: #f8f8f6; --surface: #efefed; --text: #222225; --muted: #606166;
-  --border: #dbdbd8; --accent: #222225; --accent-soft: #e9e9e6; --action: #222225;
+  color-scheme: dark;
+  --bg: #010102; --surface: #0f1011; --text: #d0d6e0; --muted: #999fa9;
+  --border: #23252a; --focus: #7170ff; --accent: #a4adff; --accent-soft: #20223b;
+  --action: #5e6ad2; --action-hover: #525fc4; --button-text: #fff;
+  --success: #79d69b; --success-bg: #122a1f; --danger: #ffa5ab; --danger-bg: #341d23;
+  --radius: 8px; --radius-sm: 6px;
 }
-:root:not(.day) {
-  color-scheme: dark; --bg: #121314; --surface: #1f2122; --text: #e3e4e4; --muted: #afb4b5;
-  --border: #353839; --accent: #f8f8f6; --accent-soft: #303035; --action: #46464b;
+:root.day {
+  color-scheme: light;
+  --bg: #f6f7f7; --surface: #fff; --text: #30333b; --muted: #565c68;
+  --border: #dddfe4; --focus: #5e69d1; --accent: #404db2; --accent-soft: #edeffd;
+  --success: #176b40; --success-bg: #e6f6ed; --danger: #a42a3f; --danger-bg: #ffebee;
 }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 * { box-sizing: border-box; }
 body {
   background: var(--bg); color: var(--text); margin: 0 auto;
@@ -27,16 +35,16 @@ h2 { margin: 1.8em 0 .8em; font-size: 1.26em; border-top: 1px solid var(--border
 h3 { font-size: 1.12em; }
 h1 + p { font-size: 1.03em; }
 .study-note { color: var(--muted); font-size: .9em; }
-pre, code { font: .92em/1.6 ui-monospace, monospace; background: var(--surface); border-radius: 4px; }
+pre, code { font: .92em/1.6 ui-monospace, monospace; background: var(--surface); border-radius: var(--radius-sm); }
 pre { overflow-x: auto; padding: 1em; margin: .4em 0 1.4em; }
 code { padding: .12em .24em; }
 pre code { padding: 0; font-size: inherit; }
 ul, ol { padding-left: 1.5em; }
 li + li { margin-top: .4em; }
-details { padding: .7em 1em; margin: 1.25em 0; border: 1px solid var(--border); border-radius: 7px; }
+details { padding: .7em 1em; margin: 1.25em 0; border: 1px solid var(--border); border-radius: var(--radius); }
 summary { color: var(--accent); cursor: pointer; font-weight: 600; }
 button, select, input {
-  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   padding: .5em .8em; font: inherit; min-width: 0; accent-color: var(--accent);
 }
 button { font-size: .86em; cursor: pointer; }

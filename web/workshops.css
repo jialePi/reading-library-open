@@ -32,7 +32,8 @@
   #prose .trace-step p:nth-child(3) { margin-top: .7em; border-top: 1px solid var(--border); padding-top: .7em; color: var(--accent); }
   #prose .trace-player button:first-child { background: transparent; color: var(--text); border-color: var(--border); }
   #prose .trace-player button:disabled { opacity: .45; cursor: default; }
-  #prose .trace-player button:last-child { background: var(--action, var(--accent)); color: white; }
+  #prose .trace-player button:last-child { background: var(--action); color: var(--button-text); }
+  #prose .trace-player button:last-child:enabled:hover { background: var(--action-hover); }
   #prose .trace-player button:enabled:hover { text-decoration: underline; }
 }
 @media print { .trace-player, .trace-toggle { display: none; } }
@@ -42,11 +43,7 @@
   font-size: .85em; white-space: nowrap; font-weight: 600;
 }
 #prose .workshop-experiment {
-  --cold: #135f70; --cold-bg: #deeff5; --signal: #8b352f; --signal-bg: #ffeae5;
   margin: 1.5em 0 .7em; min-width: 0;
-}
-html:not(.day) #prose .workshop-experiment {
-  --cold: #a0ddf0; --cold-bg: #1e363e; --signal: #ffb9ac; --signal-bg: #462626;
 }
 #prose .workshop-experiment .model-prompt { color: var(--accent); font-weight: 600; }
 .model-inputs {
@@ -67,15 +64,15 @@ html:not(.day) #prose .workshop-experiment {
   table-layout: fixed; font-size: .86em; font-variant-numeric: tabular-nums;
 }
 #prose .model-grid tr > * {
-  padding: .65em .15em; line-height: 1.42; border: 0; border-radius: 4px;
+  padding: .65em .15em; line-height: 1.42; border: 0; border-radius: var(--radius-sm);
   text-align: center; vertical-align: middle; overflow-wrap: anywhere; background: transparent;
 }
 #prose .model-grid tr > :first-child { text-align: left; width: 19%; }
 #prose .model-grid th { font-weight: 500; color: var(--muted); }
 #prose .model-grid tbody td { background: var(--surface); font-weight: 600; }
 #prose .model-grid td.mark { color: var(--accent); background: var(--accent-soft); }
-#prose .model-grid td.cool { color: var(--cold); background: var(--cold-bg); }
-#prose .model-grid td.warn { color: var(--signal); background: var(--signal-bg); }
+#prose .model-grid td.cool { color: var(--success); background: var(--success-bg); }
+#prose .model-grid td.warn { color: var(--danger); background: var(--danger-bg); }
 #prose .model-grid td.dim { color: var(--muted); background: transparent; font-weight: 400; }
 #prose .model-result { margin-top: 1em; border-top: 1px solid var(--border); padding-top: .9em; }
 #prose .model-result p { margin-block: .5em; }

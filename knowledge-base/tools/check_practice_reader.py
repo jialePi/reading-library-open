@@ -38,6 +38,8 @@ def check_display(page, expect):
     rail = page.locator("#rail")
     settings = page.locator("#reading-style")
     expect(toggle).to_have_attribute("aria-expanded", "true")
+    expect(page.locator(".hero .primary")).to_have_css("border-radius", "8px")
+    expect(page.locator(".hero .primary")).to_have_css("background-color", "rgb(94, 106, 210)")
     toggle.click()
     click(page, "第 1 讲 · 输出记录")
     expect(page.locator("#prose h1")).to_have_text("标准输出与执行顺序")
@@ -45,11 +47,14 @@ def check_display(page, expect):
 
     # Start in daylight. A preview must not replace the user's saved choice.
     expect(page.locator("html.day")).to_have_count(1)
+    expect(page.locator("body")).to_have_css("background-color", "rgb(246, 247, 247)")
     click(page, "显示设置")
     settings.get_by_label("深色").check()
     expect(page.locator("html.day")).to_have_count(0)
+    expect(page.locator("body")).to_have_css("background-color", "rgb(1, 1, 2)")
     page.keyboard.press("Escape")
     expect(page.locator("html.day")).to_have_count(1)
+    expect(page.locator("body")).to_have_css("background-color", "rgb(246, 247, 247)")
     expect(rail).to_be_hidden()
     page.keyboard.press("Escape")
     expect(rail).to_be_visible()

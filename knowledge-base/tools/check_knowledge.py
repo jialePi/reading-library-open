@@ -227,7 +227,9 @@ def check_statuses(page, expect):
       Object.assign(row("M02"), {status:"练习中"});
       const holder = document.createElement("div");
       holder.id = "atlas-fixture";
-      document.body.append(holder);
+      // Use the reader's content width. A direct flex child of body collapses
+      // to the padding of the inline-size container.
+      document.querySelector("main").prepend(holder);
       await knowledgeMap.mount(holder, plan);
     }""")
     fixture = page.locator("#atlas-fixture")

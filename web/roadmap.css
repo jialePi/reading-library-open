@@ -7,11 +7,11 @@
 .road h1, .road h2, .road p { margin:0; letter-spacing:0; }
 .road h1 { font-size:clamp(23px,3vw,32px); }
 .road h2 { font-size:18px; line-height:1.5; }
-.road-title span, .road-no, .road-feedback { color:var(--accent); font-weight:650; font-size:14px; }
+.road-title span, .road-no, .road-feedback { color:var(--accent); font-weight: 600; font-size:14px; }
 .road-steps, .road-area { display:grid; gap:18px; margin-block:16px; }
 .road-steps { grid-template-columns:repeat(3,1fr); }
 .road-steps button, .road-area section, .road-quiz, .road-index {
-  background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px;
+  background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-lg); padding:20px;
   min-width:0; text-align:left; color:var(--text);
 }
 .road-steps button { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:4px 12px; position:relative; padding:16px; }
@@ -27,10 +27,8 @@
 .road-area p, .road-quiz label { font-size:15px; line-height:1.75; }
 .road .road-note { color:var(--muted); font-size:13px; line-height:1.7; margin-top:10px; }
 .road-tools button, .road-row button, .road-tags button, .road-track button, .road input:not([type=checkbox]), .road select {
-  background:var(--surface); border-radius:9px; border:1px solid var(--border); color:var(--text);
   font:inherit; font-size:14px; min-height:38px; padding:7px 12px;
 }
-.road-tools button:first-child, .road-row button:first-of-type { background:var(--accent); color:var(--surface); }
 .road-row input { width:130px; min-width:0; flex:auto; }
 .road-index { margin-top:22px; }
 .road-controls { margin-bottom:14px; font-size:14px; }
@@ -44,12 +42,12 @@
 .road-tags { gap:5px; }
 .road-tags button { font-size:12px; padding:4px 8px; min-height:30px; background:var(--accent-soft); color:var(--accent); border-color:transparent; }
 .road button:hover { border-color:var(--accent); }
-.road :focus-visible { outline:3px solid var(--accent); outline-offset:2px; }
-.road-branches { margin:22px 0; padding:18px; border:1px solid var(--border); border-radius:16px; background:var(--surface); }
+.road :focus-visible { outline:3px solid var(--focus); outline-offset:2px; }
+.road-branches { margin:22px 0; padding:18px; border:1px solid var(--border); border-radius:var(--radius-lg); background:var(--surface); }
 .road-filter { font-size:14px; color:var(--muted); }
 .road-track { display:flex; align-items:center; gap:8px; flex-wrap:wrap; padding:10px 0; border-top:1px solid var(--border); }
 .road-track strong { font-size:14px; min-width:6em; }
-.road-track button:not([hidden]) { display:grid; min-width:5em; gap:3px; text-align:left; border-radius:10px; }
+.road-track button:not([hidden]) { display:grid; min-width:5em; gap:3px; text-align:left; border-radius:var(--radius); }
 .road-track small { color:var(--muted); font-size:12px; }
 .road-track [aria-current] { border-color:var(--accent); background:var(--accent-soft); }
 @media(max-width:600px) {

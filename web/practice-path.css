@@ -25,7 +25,7 @@
 .path-stop {
   display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center;
   min-width: 0; padding: 13px 17px 10px; text-align: left; background: var(--surface);
-  border: 1px solid var(--border); border-radius: 15px;
+  border: 1px solid var(--border); border-radius: var(--radius-lg);
   color: var(--ink);
 }
 .path-stop small { font: 13px/1.4 var(--mono); }
@@ -33,35 +33,27 @@
 .path-stop svg {
   grid-column: 1 / -1; justify-self: center;
   width: min(100%, 118px); height: 46px; stroke-width: 1.5; stroke: currentColor;
-  stroke-linejoin: round; stroke-linecap: round; fill: var(--illustration);
+  stroke-linejoin: round; stroke-linecap: round; fill: var(--raised);
 }
-.path-stop:nth-child(1) { --illustration: #9dcbb7; }
-.path-stop:nth-child(2) { --illustration: #eebb80; }
-.path-stop:nth-child(3) { --illustration: #a7b9ea; }
-.path-stop:nth-child(4) { --illustration: #eda99f; }
 .path-stop:hover { border-color: var(--muted); }
 .path-stop[aria-pressed=true] {
-  background: color-mix(in srgb, var(--illustration) 17%, var(--surface));
-  border-color: var(--ink);
-  box-shadow: inset 0 0 0 .5px var(--ink);
+  background: var(--accent-soft);
+  border-color: var(--accent);
 }
 .path-preview {
   background: var(--surface); border: 1px solid var(--border);
-  border-radius: 15px; margin-top: 12px; padding-inline: 22px;
+  border-radius: var(--radius-lg); margin-top: 12px; padding-inline: 22px;
 }
 .path-brief { justify-content: space-between; padding-block: 19px; gap: 14px; scroll-margin-top: 16px; }
 .path-prompt strong, .path-question { font-size: 17px; font-weight: 550; text-wrap: pretty; }
 .path-prompt span { display: block; margin-top: 6px; }
 .path-actions { gap: 8px; }
 .path-actions button, .path-bottom button {
-  border-radius: 999px; border: 1px solid var(--line); font-size: 14px; line-height: 1.5;
-  min-height: 42px; padding: 8px 16px; color: var(--ink); white-space: normal;
-  overflow-wrap: anywhere; max-width: 100%; background: transparent; cursor: pointer;
+  font-size: 14px; line-height: 1.5;
+  min-height: 42px; padding: 8px 16px; white-space: normal;
+  overflow-wrap: anywhere; max-width: 100%;
 }
 .path-actions button:hover, .path-bottom button:hover { border-color: currentColor; }
-.path-actions button.path-play, .path-bottom button.path-write {
-  background: var(--accent); color: var(--button-text); border-color: var(--accent);
-}
 .path-problems { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
 .path-problem {
   display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border);
@@ -78,15 +70,13 @@
 .path-lesson .path-actions { margin-top: 12px; }
 .path-lesson .path-demo { margin-top: 14px; }
 .path-trace {
-  width: 100%; height: 660px; display: block; border: 0; border-radius: 14px;
-  color-scheme: dark;
+  width: 100%; height: 660px; display: block; border: 0; border-radius: var(--radius-lg);
 }
-.day .path-trace { color-scheme: light; }
 .path-bottom { padding-block: 12px; justify-content: space-between; }
 .path-bottom a, .prose .path-bottom a { font-size: 14px; color: var(--muted); }
 @container (max-width: 680px) {
   .path-stops { gap: 7px; }
-  .path-stop { display: flex; flex-direction: column; gap: 5px; padding: 10px 3px; border-radius: 11px; }
+  .path-stop { display: flex; flex-direction: column; gap: 5px; padding: 10px 3px; }
   .path-stop svg { height: 30px; }
   .path-stop strong { font-size: 14px; }
   .path-heading { gap: 6px; margin-bottom: 12px; }

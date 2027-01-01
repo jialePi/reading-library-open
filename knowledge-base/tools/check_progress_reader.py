@@ -17,7 +17,7 @@ def check():
     html = """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <style>""" + "\n".join((WEB / f"{name}.css").read_text(encoding="utf-8")
-                          for name in ("reader", "academy", "progress")) + """</style>
+                          for name in ("reader", "academy", "progress", "theme")) + """</style>
     <main><div id="content"></div></main><script>""" + (WEB / "progress.js").read_text(
         encoding="utf-8") + """</script><script>learningProgress.open()</script></html>"""
     errors = []
