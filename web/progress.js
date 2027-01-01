@@ -1094,7 +1094,7 @@
     content.innerHTML = `
       <section class="progress-hub" aria-labelledby="progress-title">
         <h1 id="progress-title">进度与备份</h1>
-        <p>换设备时，用同一档案名和口令打开加密副本。</p>
+        <p>${window.publishedReader ? "进度保存在当前浏览器。档案名只用于加密备份，无需注册。换设备时先下载加密副本，再到新设备打开文件并确认导入。" : "换设备时，用同一档案名和口令打开加密副本。"}</p>
         <div class="progress-summary" aria-label="这个浏览器里已保存的记录"></div>
         <div class="surface progress-panel">
           <h2>我的学习档案</h2>
@@ -1120,6 +1120,7 @@
           <p id="progress-support">两台设备选择同一专用文件夹，预览后确认写入。</p>
           <button id="progress-directory">选择同步文件夹</button>
           <hr>
+          <section ${window.publishedReader ? "hidden" : ""}>
           <h2>自动同步</h2>
           <p>仅本次会话有效。遇到冲突会暂停并保留各版本。</p>
           <div class="progress-sync-modes" role="radiogroup" aria-label="自动同步方式">
@@ -1137,6 +1138,7 @@
             <button class="primary" id="progress-auto-resolve" hidden>查看并处理冲突</button>
             <button id="progress-auto-stop" hidden>停止自动同步</button>
           </div>
+          </section>
           <p id="progress-notice" role="status" tabindex="-1"></p>
           <div id="progress-preview" hidden>
             <p id="progress-preview-note"></p>
@@ -1376,7 +1378,8 @@
     };
     if (!hasDirPicker) {
       el("directory").hidden = true;
-      el("support").textContent = "当前浏览器请用同步盘传递加密副本，或在下方开启加密中继自动同步。";
+      el("support").textContent = window.publishedReader ? "请用上方的加密副本传递进度。" :
+        "当前浏览器请用同步盘传递加密副本，或在下方开启加密中继自动同步。";
     }
     for (const id of ["lock", "unlock"]) el(id).onclick = () => run(async () => {
       const leaving = id === "lock";

@@ -134,12 +134,12 @@ function stageMenu(groups, selected) {
 }
 
 async function readPlan() {
-  const result = await (await fetch("/api/plan?target=all", {cache: "no-store"})).json();
+  const result = await (await courseRequest("/api/plan?target=all", {cache: "no-store"})).json();
   if (result.error) throw new Error(result.error);
   for (const row of result.rows) row.title = displayTitle(row.title);
   const params = new URLSearchParams(learningGoal);
   const focus = learningGoal.target === "all" ? result :
-    await (await fetch("/api/plan?" + params, {cache:"no-store"})).json();
+    await (await courseRequest("/api/plan?" + params, {cache:"no-store"})).json();
   if (focus.error) throw Error(focus.error);
   if (focus.next) focus.next.title = displayTitle(focus.next.title);
   result.focus = {rows:focus.rows, next:focus.next};
@@ -178,7 +178,7 @@ async function renderHome(id) {
           </div>
           <div class="hero-actions"></div>
         </div>
-        <img src="/workstation.svg" alt="">
+        <img src="./workstation.svg" alt="">
       </section>
       <section class="due-list" hidden></section>
       <div class="home-columns">
@@ -976,7 +976,7 @@ function splitChallenge() {
     const local = pilot.review ? "需复习" : pilot.pass ? "已独立通过，复测 " + pilot.due : "尚无独立通过记录";
     source.textContent = terminal + " 浏览器拆分 · " + local + "。两者考查范围不同，分别保留。";
   }
-  fetch("/api/plan?target=W1", {cache:"no-store"}).then(r => r.json()).then(plan => {
+  courseRequest("/api/plan?target=W1", {cache:"no-store"}).then(r => r.json()).then(plan => {
     const row = plan.rows?.[0];
     terminal = plan.offline || !row ? "离线或终端不可用，无法核对终端成绩。" :
       "终端 W1 · " + row.status + (row.due ? " · 复测 " + row.due : "");

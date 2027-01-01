@@ -156,7 +156,8 @@ window.learningGuide = (() => {
     details.open = !!root.querySelector(":scope > details[open]");
     const summary = node("summary");
     const path = steps.slice(0, 3).map(r => r.id).join(" → ") + (steps.length > 3 ? " …" : "");
-    const status = !plan ? "路线暂不可用" : plan.offline ? "离线 · 仅显示课程顺序" :
+    const status = !plan ? "路线暂不可用" : plan.offline ?
+      (window.publishedReader ? "按课程顺序学习" : "离线 · 仅显示课程顺序") :
       path || "当前目标已通过";
     summary.append(icon("route"), node("strong", "", "学习建议"), node("span", "", status),
       node("span", "guide-toggle", "推荐依据"), icon("right"));
@@ -169,7 +170,8 @@ window.learningGuide = (() => {
     if (lead && !lead.row) fragment.append(card(lead));
     root.classList.toggle("guide-ready", !!lead?.task && !lead.row && !lead.task.unavailable);
     const note = text => details.append(node("p", "", text));
-    if (plan) note("目标 " + goal + " · " + (plan.offline ? "离线时无法核对正式成绩。" :
+    if (plan) note("目标 " + goal + " · " + (plan.offline ?
+      (window.publishedReader ? "本页根据浏览器记录推荐练习，不读取终端成绩。" : "离线时无法核对正式成绩。") :
       "按所选路线先复测，再补练，最后推进尚未通过的先修课。"));
     if (!bank) note("自测题库暂不可用，可先回到模块。");
     function group(label, entries) {

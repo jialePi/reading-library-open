@@ -1,6 +1,8 @@
 "use strict";
 // RELEASE and CORE are supplied by the local, versioned reader.
-const prefix = "reading-library-course-";
+importScripts("./course-data.js");
+const scope = new URL(self.registration.scope);
+const prefix = HOSTED ? "reading-library-app:" + scope.pathname + ":" : "reading-library-course-";
 const name = prefix + RELEASE;
 const core = new Set(CORE.map(path => new URL(path, self.location).href));
 let pack;
@@ -29,57 +31,9 @@ self.addEventListener("activate", event => {
 async function stored(request) {
   return (await caches.open(name)).match(request);
 }
-// This runs only after the local server fails to answer. Never cache a query.
-function courseSearch(q, docs, plan, index) {
-  const term = q.trim().toLowerCase();
-  if (!term || !Array.isArray(index)) return [];
-  const hits = [], seen = new Set();
-  function add(rank, path, title, owner, fragment = "") {
-    const key = JSON.stringify([path, fragment]);
-    if (!Object.hasOwn(docs, path) || path.startsWith("answers/") || seen.has(key)) return;
-    seen.add(key);
-    hits.push({rank, path, title, owner, fragment});
-  }
-  for (const row of plan.rows) {
-    const [path, anchor] = row.page.split("#");
-    if (row.id.toLowerCase() === term || row.title.toLowerCase().includes(term)) {
-      add(0, path, row.id + " · " + row.title, "课程", anchor);
-    }
-  }
-  for (const [path, title, sections] of index) {
-    const name = title.toLowerCase();
-    if (name.includes(term)) add(name.startsWith(term) ? 1 : 2, path, title, path);
-    for (const [text, anchor] of sections) {
-      if (text.toLowerCase().includes(term)) add(text.toLowerCase() === term ? 1 : 3, path, text, title + " · " + path, anchor);
-    }
-  }
-  return hits.sort((a,b) => a.rank - b.rank).slice(0, 60);
-}
-
 async function fallback(url) {
-  const args = url.searchParams;
   if (!pack) pack = (await stored("/offline-pack")).json();
-  const {docs, plan, routes, choices, sections} = await pack;
-  if (url.pathname === "/api/search") {
-    const supported = args.get("scope") === "notes";
-    const hits = supported ? courseSearch(args.get("q") || "", docs, plan, sections) : [];
-    return Response.json({offline:true, indexed:Array.isArray(sections), supported, hits});
-  }
-  if (url.pathname === "/api/doc") {
-    const path = args.get("path");
-    if (Object.hasOwn(docs,path)) return Response.json({path, markdown:docs[path]});
-  }
-  if (url.pathname === "/api/plan") {
-    const goal = args.get("target") || "G1";
-    if (goal === "all") return Response.json(plan);
-    const via = args.get("via");
-    const key = via ? goal + "/" + via : goal;
-    if (Object.hasOwn(routes, key)) {
-      const rows = routes[key].map(id => plan.rows.find(row => row.id === id));
-      return Response.json({...plan, rows, next: rows[0], headings: {}, choices:choices[goal] || []});
-    }
-  }
-  return Response.json({offline:true, error:"本项需要连接本机阅读器。", hits:[]}, {status:503});
+  return courseResponse(url, await pack);
 }
 
 self.addEventListener("fetch", event => {
@@ -94,11 +48,11 @@ self.addEventListener("fetch", event => {
   if (url.origin !== self.location.origin) return;
   // Only a live reader can confirm which release it serves.
   if (url.pathname === "/api/reader-status") return;
-  if (url.pathname.startsWith("/api/")) {
+  if (!HOSTED && url.pathname.startsWith("/api/")) {
     // Do not persist searches, source indexes, private grades or dynamic URLs.
     event.respondWith(fetch(req).catch(() => fallback(url)));
-  } else if (req.mode === "navigate" && url.pathname === "/") {
-    event.respondWith(stored("/").then(saved => saved || fetch(req)));
+  } else if (req.mode === "navigate" && (url.pathname === scope.pathname || url.pathname === scope.pathname + "index.html")) {
+    event.respondWith(stored(scope.href).then(saved => saved || fetch(req)));
   }
 });
 

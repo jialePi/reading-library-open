@@ -550,7 +550,7 @@ window.firstLab = (() => {
     }
     const unavailable = () => failed("unavailable","WorkerError","未收到练习线程的结果。请先保留代码，再重试或改用本机 Python。");
     try {
-      worker = new Worker("/judge-worker.js");
+      worker = new Worker("./judge-worker.js");
       worker.onerror = worker.onmessageerror = unavailable;
       worker.onmessage = event => finish(event.data);
       timer = setTimeout(() => failed("timeout","Timeout","运行超过 3 秒，已停止。请检查循环或递归。"),3000);
@@ -769,7 +769,7 @@ window.firstLab = (() => {
         </section>
       </div>
       <p id="lab-mode"></p>
-      <details class="lab-sandbox" id="lab-sandbox">
+      <details class="lab-sandbox" id="lab-sandbox" ${window.publishedReader ? "hidden" : ""}>
         <summary>连接本机隔离沙箱</summary>
         <p>在本机终端运行以下命令，填入一次性口令。口令仅留在内存中。</p>
         <pre tabindex="0">python3 lab_sandbox.py --serve</pre>
@@ -1165,6 +1165,10 @@ python3 knowledge-base/tools/check_p3_native.py stack.rs</pre>
         return;
       }
       const isSandboxOnly = weeks[week].engine === "sandbox";
+      if (window.publishedReader && isSandboxOnly) {
+        result.textContent = "本关需要本机版的隔离沙箱。可以下载代码，在自己的电脑上运行。";
+        return;
+      }
       const useSandbox = isSandboxOnly || (Boolean(sandbox.caps && sandbox.token) && sandbox.preferPython);
       result.textContent = useSandbox ? "正在本机隔离沙箱运行…" : "正在本机运行…";
       run.disabled = test.disabled = true;
@@ -1182,6 +1186,10 @@ python3 knowledge-base/tools/check_p3_native.py stack.rs</pre>
           window.dispatchEvent(new CustomEvent("lab-attempt",{detail:{...submission,...outcome}}));
         if (data.reason === "unsupported" || data.reason === "unavailable") {
           const reason = data.reason === "unavailable" ? "本次没有判题结果" : "当前练习器无法判断这段写法";
+          if (window.publishedReader) {
+            coach.append(node("p", "", reason + "。可下载原稿并用本机 Python 复查。"));
+            return;
+          }
           const guide = isSandboxOnly ? "，不计入错题或成绩。连接本机隔离沙箱或下载后用本机命令复查。"
             : "，不计入错题或成绩。下载后用本机 Python 3.11+ 复查，或连接本机隔离沙箱。";
           coach.append(node("p", "", reason + guide),

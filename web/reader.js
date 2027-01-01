@@ -87,7 +87,7 @@ async function init() {
   treeFailed = false;
   if (!independentTabs.includes(currentTab)) treeStatus();
   try {
-    const res = await fetch("/api/tree");
+    const res = await courseRequest("/api/tree");
     if (!res.ok) throw new Error("课程加载失败");
     const data = await res.json();
     data.source_courses ??= [];
@@ -512,7 +512,7 @@ window.addEventListener("storage", event => {
 async function renderPlan(restoreFocus = "") {
   history.replaceState({...history.state, preview:{target:studyTarget, via:studyVia}}, "");
   const id = ++requestId;
-  const response = await fetch("/api/plan?" + new URLSearchParams({target: studyTarget, via: studyVia}), {cache: "no-store"});
+  const response = await courseRequest("/api/plan?" + new URLSearchParams({target: studyTarget, via: studyVia}), {cache: "no-store"});
   const data = await response.json();
   if (id !== requestId) return;
   const box = document.getElementById("content");
@@ -533,7 +533,9 @@ async function renderPlan(restoreFocus = "") {
     </div>
     <div id="study-list"></div>`;
   if (data.offline) {
-    box.querySelector(".study-note").textContent = "离线显示原始学习顺序。连接本机阅读器后可读取终端的自评进度。";
+    box.querySelector(".study-note").textContent = window.publishedReader ?
+      "按课程顺序展示。浏览器记录可在「进度与备份」中导出。" :
+      "离线显示原始学习顺序。连接本机阅读器后可读取终端的自评进度。";
   }
   const keep = node("input");
   keep.type = "checkbox";
@@ -939,7 +941,7 @@ async function showSample(source, path) {
   panel.onclose = () => controller.abort();
   panel.showModal();
   try {
-    const response = await fetch("/api/example?" + new URLSearchParams({source, path}), {signal: controller.signal});
+    const response = await courseRequest("/api/example?" + new URLSearchParams({source, path}), {signal: controller.signal});
     if (!response.ok) throw new Error("sample unavailable");
     const data = await response.json();
     if (!panel.open || controller.signal.aborted) return;
@@ -950,7 +952,7 @@ async function showSample(source, path) {
     addCopyTools(code);
     panel.querySelector(".code-tools button").textContent = "复制全文";
   } catch {
-    if (!controller.signal.aborted) status.textContent = "无法预览，请检查本地 knowledge-base 目录中的文件。";
+    if (!controller.signal.aborted) status.textContent = window.publishedReader ? "本页未打包此文件，请到公开仓库查看。" : "无法预览，请检查本地 knowledge-base 目录中的文件。";
   }
 }
 
@@ -972,7 +974,7 @@ async function loadDoc(pathOrEncoded, isEncoded = false, fragment = "", push = t
   if (docPath === "README.md" && !fragment) return renderHome(id);
   setReadingContext(docPath);
   if (history.state?.fromRoad) breadcrumb("阅读讲义", "返回专题路线", () => history.back());
-  const res = await fetch("/api/doc?path=" + encodeURIComponent(docPath));
+  const res = await courseRequest("/api/doc?path=" + encodeURIComponent(docPath));
   if (id !== requestId) return;
   if (!res.ok) {
     document.getElementById("content").textContent = "无法读取文件：" + docPath;
@@ -1061,23 +1063,23 @@ async function loadDoc(pathOrEncoded, isEncoded = false, fragment = "", push = t
       if (["examples/field_notes.html", "examples/four_weeks.html", "examples/lights.html",
            "examples/attention_lab.html", "examples/p1/replay.html", "examples/step_labs.html"].includes(target)) leavePage();
       if (target === "examples/step_labs.html") {
-        location.assign("/step-labs" + (section === "bfs" ? "#bfs" : "#gradient"));
+        location.assign(exercisePage("/step-labs") + (section === "bfs" ? "#bfs" : "#gradient"));
         return;
       }
       if (target === "examples/field_notes.html") {
-        location.assign("/field-notes" + (section === "oral" ? "#oral" : "#trial"));
+        location.assign(exercisePage("/field-notes") + (section === "oral" ? "#oral" : "#trial"));
         return;
       }
       if (target === "examples/four_weeks.html") {
-        location.assign("/four-weeks" + (/^w[1-4]$/.test(section) ? "#" + section : ""));
+        location.assign(exercisePage("/four-weeks") + (/^w[1-4]$/.test(section) ? "#" + section : ""));
         return;
       }
       if (target === "examples/lights.html" || target === "examples/attention_lab.html") {
-        location.assign(target === "examples/lights.html" ? "/lights" : "/attention" + (section === "leak" ? "#leak" : ""));
+        location.assign(target === "examples/lights.html" ? exercisePage("/lights") : exercisePage("/attention") + (section === "leak" ? "#leak" : ""));
         return;
       }
       if (target === "examples/p1/replay.html") {
-        location.assign("/p1-replay");
+        location.assign(exercisePage("/p1-replay"));
         return;
       }
       if (cleanHref && !cleanHref.endsWith(".md")) {
@@ -1170,7 +1172,7 @@ async function runSearch(restoreHit) {
   if (!q) return;
   let data;
   try {
-    const res = await fetch("/api/search?" + new URLSearchParams({scope: noteScope, q}));
+    const res = await courseRequest("/api/search?" + new URLSearchParams({scope: noteScope, q}));
     data = await res.json();
     if (!res.ok && !data.offline) throw new Error("检索失败");
   } catch {
@@ -1203,7 +1205,9 @@ async function runSearch(restoreHit) {
       }, "text-link"));
       return;
     }
-    box.replaceChildren(node("p", "study-note", "离线 · 只查课程编号、讲义标题和小节，最多显示 60 条。恢复本机服务后可全文检索。"));
+    box.replaceChildren(node("p", "study-note", window.publishedReader ?
+      "在本设备检索课程，优先显示编号、标题和小节，最多 60 条。" :
+      "离线 · 只查课程编号、讲义标题和小节，最多显示 60 条。恢复本机服务后可全文检索。"));
     if (!data.hits.length) box.append(node("p", "", "没有结果，请缩短关键词或改用课程编号。"));
     let previous;
     for (const [i,h] of data.hits.entries()) {
@@ -1251,7 +1255,7 @@ async function renderCatalogView() {
   const id = ++requestId;
   const content = document.getElementById("content");
   content.textContent = "正在读取小课…";
-  const res = await fetch("/api/catalog");
+  const res = await courseRequest("/api/catalog");
   const rows = await res.json();
   if (id !== requestId) return;
   if (rows.error) {

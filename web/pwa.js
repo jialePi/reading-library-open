@@ -1,5 +1,7 @@
 "use strict";
 (() => {
+  const hosted = Boolean(window.publishedReader);
+  const home = new URL("./", location.href);
   const info = document.getElementById("offline-info");
   const panel = document.getElementById("offline-panel");
   const status = document.getElementById("offline-status");
@@ -16,7 +18,11 @@
     pending.textContent = release ? "阅读器提供的版本 " + release.slice(0, 12) : "";
   }
   function reconnect(reason) {
-    const local = location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(location.hostname);
+    const local = !hosted && location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(location.hostname);
+    if (hosted) {
+      show("error", reason, "请联网后重试。已下载的课程和浏览器记录会保留。");
+      return;
+    }
     show("error", reason, location.origin + "。");
     if (local) {
       const command = document.createElement("code");
@@ -53,7 +59,7 @@
     "离线资料不完整，请连接阅读器后重试。");
   async function setup() {
     try {
-      const reg = await navigator.serviceWorker.register("/sw.js", {updateViaCache:"none"});
+      const reg = await navigator.serviceWorker.register("./sw.js", {updateViaCache:"none"});
       let controller = navigator.serviceWorker.controller;
       let stale = false;
       let applying = false;
@@ -133,13 +139,13 @@
         }
         update.disabled = true;
         showRelease(null);
-        show("checking", "正在检查更新", "正在连接 " + location.origin + "…");
+        show("checking", "正在检查更新", "正在连接 " + home.href + "…");
         const abort = new AbortController();
         const timer = setTimeout(() => abort.abort(), 20000);
         let connected = false;
         try {
           // A cached page and navigator.onLine say nothing about the local process.
-          const response = await fetch("/api/reader-status", {
+          const response = await fetch(hosted ? "./release.json" : "/api/reader-status", {
             cache: "no-store", redirect: "error", signal: abort.signal
           });
           const data = response.ok ? await response.json().catch(() => null) : null;

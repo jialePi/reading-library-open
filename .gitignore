@@ -117,6 +117,8 @@
 !/web/knowledge.css
 !/web/learn.css
 !/web/pwa.js
+!/web/course-data.js
+!/web/published.js
 !/web/sw.js
 !/web/app.webmanifest
 !/reader_offline.py
@@ -152,6 +154,7 @@
 !/.github/workflows/contributions.yml
 !/.github/workflows/library-full.yml
 !/.github/workflows/library-macos.yml
+!/.github/workflows/publish-reader.yml
 !/CHANGELOG.md
 !/CONTRIBUTING.md
 !/练习与项目.md
