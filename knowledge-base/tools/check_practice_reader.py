@@ -39,7 +39,7 @@ def check_display(page, expect):
     settings = page.locator("#reading-style")
     expect(toggle).to_have_attribute("aria-expanded", "true")
     toggle.click()
-    click(page, "开始学习")
+    click(page, "第 1 讲 · 输出记录")
     expect(page.locator("#prose h1")).to_have_text("标准输出与执行顺序")
     expect(rail).to_be_hidden()
 
@@ -84,7 +84,15 @@ def check_home(page, expect):
     expect(panel).to_contain_text("标准输出与执行顺序")
     expect(panel).not_to_contain_text("优先复测")
     need(not page.evaluate("localStorage.length"), "首次访问不能自动保存记录")
-    click(panel, "开始学习")
+    hero = panel.locator(".hero")
+    expect(hero.locator("h1")).to_have_text("写个程序，统计学习时长")
+    expect(hero.locator(".overline")).to_contain_text("第 1 周")
+    expect(hero.locator(".overline")).not_to_contain_text("G1")
+    expect(hero.locator(".minute-example code")).to_have_text(["10, 0, 25", "10,,25"])
+    expect(hero).to_contain_text("35 分钟")
+    expect(hero).to_contain_text("最长 25 分钟")
+    expect(hero).to_contain_text("第 2 条漏填")
+    click(panel, "第 1 讲 · 输出记录")
     examples = [("见到你了", 'print("见到你了")'), ("05,3", "整数相加　8"),
                 ("4,,9", "（空项）"), ("7,0,2", "最后输出　3 9"),
                 ("3,４", "第 2 项"), ("5,8,8,1", "用 > 留下第 2 条，用 >= 留下第 3 条")]
@@ -157,6 +165,7 @@ def check_home(page, expect):
         click(other, "返回学习首页")
         today = other.locator(".today")
         expect(today).to_contain_text("优先复测 · M05")
+        expect(today.locator(".hero .minute-example, .hero .split-direct, .hero .home-lab")).to_have_count(0)
         expect(today).not_to_contain_text("private-test")
         today.locator(".due-list summary").click()
         today.locator(".due-list details button").click()
@@ -220,7 +229,7 @@ def check_shared_navigation(browser, base, expect):
     for tab in tabs:
         tab.on("pageerror", lambda e: errors.append(str(e)))
         tab.goto(base)
-        click(tab, "开始学习")
+        click(tab, "第 1 讲 · 输出记录")
         expect(tab.locator("#prose h1")).to_have_text("标准输出与执行顺序")
     old, owner = tabs
     click(old, "书签")

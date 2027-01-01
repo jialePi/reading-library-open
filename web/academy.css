@@ -107,7 +107,7 @@ button.text-link:hover { color: var(--ink); text-decoration: underline; text-und
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: center;
   font: 13px/1.6 var(--mono); color: var(--muted); letter-spacing: .035em;
 }
-.overline .goal-label {
+.overline .goal-label, .overline .intro-tag {
   color: var(--ink); border: 1px solid var(--line); padding: 1px 8px;
   border-radius: 20px; font-size: 12px; letter-spacing: .06em;
 }
@@ -116,6 +116,22 @@ button.text-link:hover { color: var(--ink); text-decoration: underline; text-und
   font-weight: 600; letter-spacing: .025em; line-height: 1.35; color: var(--ink); text-wrap: balance;
 }
 .hero p { text-wrap: pretty; max-width: 30em; margin-inline: auto; }
+.minute-example {
+  display: grid; gap: 8px; width: fit-content; max-width: 100%;
+  margin: 16px auto 0; text-align: left; font-size: 14px; line-height: 1.55;
+}
+.minute-example > div {
+  display: grid; grid-template-columns: 6.5em auto 1fr; align-items: baseline; gap: 10px;
+}
+.minute-example code {
+  font: 1em/1.65 var(--mono); text-align: center; color: var(--ink);
+  background: var(--hover); border-radius: 5px; white-space: nowrap;
+}
+.minute-example [aria-hidden], .split-status { color: var(--muted); }
+.minute-example span:last-child { text-wrap: balance; }
+.minute-example + .hero-actions { margin-top: 20px; }
+.split-status { display: block; margin-top: 6px; }
+.course-panel .split-direct { color: var(--muted); font-size: 14px; min-height: 40px; }
 .hero-actions {
   display: flex; justify-content: center; align-items: center; flex-wrap: wrap;
   gap: 8px 22px; margin-top: 28px;
@@ -346,7 +362,9 @@ button.text-link:hover { color: var(--ink); text-decoration: underline; text-und
   .today .section-head { margin: 22px 0 10px; }
   .today .item-link, .today .advanced { min-height: 52px; }
 }
-@media screen and (max-width: 1210px) {
+@media screen and (max-width: 1279px) {
+  .minute-example { font-size: 13px; }
+  .minute-example > div { grid-template-columns: 5.6em auto 1fr; gap: 6px; }
   .hero-actions { display: grid; grid-template-columns: auto auto; justify-items: center; }
   .hero-actions .primary { grid-column: 1 / -1; }
 }
