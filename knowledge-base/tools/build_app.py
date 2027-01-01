@@ -106,12 +106,11 @@ def build(output):
 
     # Include the worker itself, but keep the live version outside its cache.
     core = ["./" if key == "index.html" else "./" + key for key in sorted(files)]
-    digest = hashlib.sha256(reader_offline.worker_source(ROOT, "", core, hosted=True))
-    for key in sorted(files):
-        digest.update(hashlib.sha256(files[key]).digest())
-    release = digest.hexdigest()[:24]
-    files["sw.js"] = reader_offline.worker_source(ROOT, release, core, hosted=True)
-    files["release.json"] = encode({"reader": "reading-library", "release": release})
+    assets = {url: hashlib.sha256(files[key]).hexdigest() for url, key in zip(core, sorted(files))}
+    manifest = b"const ASSETS = " + encode(assets) + b";\n"
+    release = hashlib.sha256(manifest + reader_offline.worker_source(ROOT, "", core, hosted=True)).hexdigest()[:24]
+    files["sw.js"] = manifest + reader_offline.worker_source(ROOT, release, core, hosted=True)
+    files["release.json"] = encode({"reader": "reading-library", "release": release, "assets": assets})
     for key, content in files.items():
         if not re.fullmatch(r"[\w@./-]+", key) or ".." in key.split("/") or key.startswith("/"):
             raise ValueError("Invalid public path")
