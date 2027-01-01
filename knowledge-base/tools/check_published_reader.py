@@ -49,6 +49,13 @@ def verify(browser, base, release):
         return page
 
     desktop = device(1360)
+    # Check the parsed app identity. A relative "./" id resolves to the origin
+    # root even when the manifest and the start URL are in a project directory.
+    devtools = desktop.context.new_cdp_session(desktop)
+    try:
+        assert devtools.send("Page.getAppId")["appId"] == base, "Unexpected application identity"
+    finally:
+        devtools.detach()
     open_menu(desktop, "#offline-info")
     expect(desktop.locator("#offline-status + p")).to_contain_text(release[:12])
     desktop.locator("#app-check").click()
@@ -137,7 +144,8 @@ def main():
         app = Path(folder) / "reading-library-open"
         release = build_app.build(app)
         manifest = json.loads((app / "app.webmanifest").read_bytes())
-        assert manifest["start_url"] == manifest["scope"] == manifest["id"] == "./"
+        assert manifest["start_url"] == manifest["scope"] == "./"
+        assert manifest["id"] == f"/{app.name}/"
         assert all((app / icon["src"]).is_file() for icon in manifest["icons"])
         assert not json.loads((app / "data/tree.json").read_bytes())["book_search"]
         assert not any(path.suffix in (".sqlite", ".py", ".jsonl", ".tgz") for path in app.rglob("*"))

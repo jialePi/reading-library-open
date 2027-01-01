@@ -83,7 +83,8 @@ def build(output):
     for path, file in reader.EXAMPLE_PAGES.items():
         files[path[1:] + ".html"] = (reader.KB / "examples" / file).read_bytes()
     manifest = json.loads((reader.WEB / "app.webmanifest").read_bytes())
-    manifest.update(id="./", scope="./", start_url="./")
+    # The manifest id is resolved against the origin, unlike scope and start_url.
+    manifest.update(id="/reading-library-open/", scope="./", start_url="./")
     for icon in manifest["icons"]:
         icon["src"] = "." + icon["src"]
         files[icon["src"][2:]] = reader_offline.app_icon(int(icon["sizes"].split("x")[0]))
