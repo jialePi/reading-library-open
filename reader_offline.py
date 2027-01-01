@@ -85,6 +85,7 @@ def course_pack(tree, course_file):
     """Follow public Markdown links and the lesson register, never a disk-wide glob."""
     units = study.curriculum()
     paths = {entry["path"] for entry in tree["entries"]}
+    paths.update(item["path"] for group in tree["domains"].values() for item in group)
     paths.update(row["path"] for row in study.lesson_catalog())
     paths.update(tree["transfer"])
     paths.update(u.page.partition("#")[0] for u in units.values())
