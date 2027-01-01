@@ -1,7 +1,47 @@
-"""Exercises for the optional Ollama interface. Called by check_judge.py, with no model or internet."""
+"""Offline tutor checks for check_judge.py and an opt-in loopback acceptance test."""
 from playwright.sync_api import expect
 
 from project_checks import need
+
+
+def check_two_models(page, endpoint, models):
+    """Use the reader's own discovery and chat UI, with two fixed synthetic questions."""
+    need(len(set(models)) == 2 and all(models), "需要两个不同的本机模型标识")
+    page.locator(".tutor-open").click()
+    modal = page.locator("#tutor")
+    modal.locator(".tutor-advanced").evaluate("el => el.open = true")
+    modal.locator("#tutor-endpoint").fill(endpoint)
+    modal.locator("#tutor-discover").click()
+    picker = modal.locator("#tutor-agents")
+    expect(picker).to_be_visible(timeout=10000)
+    available = picker.locator("option:enabled").evaluate_all("opts => opts.map(o => o.value)")
+    need(all(name in available for name in models), "两项都必须出现在可选目录里，未发送问题")
+    material = modal.locator("#tutor-context")
+    question = modal.locator("#tutor-question")
+    samples = [("甲组练习 2,0,5", "零值算一条记录吗？只给一句提示。"),
+               ("乙组练习 3,8,8", "怎样检查首次最大值？只给一句提示。")]
+    for name, (text, prompt) in zip(models, samples, strict=True):
+        picker.select_option(name)
+        expect(modal.locator("#tutor-log")).to_be_empty()
+        expect(material).to_have_value("")
+        expect(question).to_have_value("")
+        material.fill(text)
+        question.fill(prompt)
+        with page.expect_response(lambda r: r.url == endpoint and r.request.method == "POST",
+                                  timeout=65000) as response:
+            modal.get_by_role("button", name="发送到本机").click()
+        reply = response.value
+        body = reply.request.post_data_json
+        messages = body["messages"]
+        need(body["model"] == name and reply.ok and reply.json().get("model") == name,
+             "模型标识与请求或回复不符")
+        need([m["role"] for m in messages] == ["system", "user"] and
+             messages[1]["content"].startswith(f"学习材料：\n{text}\n提问：\n") and
+             messages[1]["content"].endswith("\n" + prompt) and
+             not any(old in str(messages) for pair in samples if pair[0] != text for old in pair),
+             "新助手收到的材料或上下文与本轮不符")
+        expect(modal.locator(".assistant")).to_have_count(1)
+    modal.locator("#tutor-close").click()
 
 
 def check_assistant_picker(page):
@@ -24,7 +64,8 @@ def check_assistant_picker(page):
         calls.append(route.request.post_data_json)
         if len(calls) == 3:
             return route.fulfill(status=503, json={})
-        return route.fulfill(json={"choices": [{"message": {"content": "先找最短反例。"}}]})
+        return route.fulfill(json={"model": calls[-1]["model"],
+                                   "choices": [{"message": {"content": "先找最短反例。"}}]})
 
     page.route(directory, catalog)
     page.route(endpoint, respond)
@@ -112,6 +153,8 @@ def check_assistant_picker(page):
     modal.locator("#tutor-close").click()
     need(page.evaluate("""!/(私有问题甲|复核示例乙|hint-1|review-2)/.test(
          JSON.stringify([localStorage, sessionStorage]))"""), "助手配置或材料被持久化")
+    check_two_models(page, endpoint, ["hint-1", "review-2"])
+    need(len(calls) == 5, "双助手切换应只新增两次模拟请求")
     page.unroute(endpoint, respond)
     page.unroute(directory, catalog)
 
@@ -396,3 +439,52 @@ def check_tutor(page, base):
     expect(panel.get_by_text("回看对应讲义")).to_be_visible()
     expect(panel.get_by_text("追问本机助教")).to_have_count(0)
     print("PASS 本机助教模拟接口、防剧透、回环 OpenAI 适配、多语言与两类错因、停用回退、窄屏与清空")
+
+
+def main():
+    """Only the explicit CLI connects to a running reader and local model service."""
+    import argparse
+    from playwright.sync_api import sync_playwright
+
+    parser = argparse.ArgumentParser(description="用两道虚构题在本机阅读器中核对两次模型请求和回包。")
+    parser.add_argument("--models", nargs=2, required=True, metavar=("FIRST", "SECOND"))
+    parser.add_argument("--api", choices=("ollama", "openai"), default="ollama")
+    parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--reader-port", type=int, default=8765)
+    parser.add_argument("--channel", choices=("msedge", "chrome", "chromium"), default="chromium")
+    args = parser.parse_args()
+    if args.models[0] == args.models[1] or not all(s.strip() for s in args.models):
+        parser.error("请填写两个不同的模型标识")
+    if not all(1 <= port <= 65535 for port in (args.reader_port, args.port)):
+        parser.error("端口应在 1–65535 范围内")
+    base = f"http://localhost:{args.reader_port}/"
+    origin = f"http://127.0.0.1:{args.port}"
+    catalog, chat = (("/api/tags", "/api/chat") if args.api == "ollama"
+                     else ("/v1/models", "/v1/chat/completions"))
+
+    def restrict(route):
+        request = route.request
+        allowed = ((request.method == "GET" and request.url.startswith(base))
+                   or (request.method == "GET" and request.url == origin + catalog)
+                   or (request.method == "POST" and request.url == origin + chat))
+        if allowed:
+            route.continue_()
+        else:
+            route.abort()
+
+    with sync_playwright() as driver:
+        browser = driver.chromium.launch(channel=args.channel)
+        context = browser.new_context(service_workers="block")
+        context.route("**/*", restrict)
+        page = context.new_page()
+        page.goto(base)
+        page.locator("#content .hero").wait_for()
+        page.evaluate("() => loadDoc('知识体系补全/算法推演/window.md')")
+        check_two_models(page, origin + chat, args.models)
+        context.close()
+        browser.close()
+    print("PASS 双模型目录、两次请求与回包标识、阅读器上下文隔离。回答质量另行判断。")
+
+
+if __name__ == "__main__":
+    main()
