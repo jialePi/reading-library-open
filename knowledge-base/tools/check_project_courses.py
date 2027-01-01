@@ -40,7 +40,9 @@ def check_local_source(folder, number, page, text):
     if folder in LABS:
         sample = f"examples/project_labs/{LABS[folder]}_{number}.py"
         blocks = re.findall(r"^```python\n(.*?)^```$", text, re.M | re.S)
-        need(len(blocks) == 1 and reader.read_sample(page, sample) == blocks[0],
+        # Markdown is read in text mode, but preview returns the original file bytes.
+        preview = reader.read_sample(page, sample)
+        need(len(blocks) == 1 and preview is not None and preview.replace("\r\n", "\n") == blocks[0],
              f"{page} 的随课程序、预览或讲义内容不一致")
     else:
         links = re.findall(r"https://github\.com/jialePi/reading-library-open/blob/main/([^\s)#]+)#L(\d+)-L(\d+)", text)
