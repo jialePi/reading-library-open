@@ -406,6 +406,9 @@ EXAMPLE_PAGES = {
 class Handler(http.server.BaseHTTPRequestHandler):
     vendor = {}
 
+    def worker_manifest(self):
+        return reader_offline.worker_manifest(ROOT, KB, STATIC, self.vendor, reader_assets.CDN)
+
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         ip = re.fullmatch(r"127\.0\.0\.1(:[0-9]{1,5})?", self.headers.get("Host", ""))
@@ -428,8 +431,11 @@ class Handler(http.server.BaseHTTPRequestHandler):
             if self.vendor:
                 page = page.replace(reader_assets.CDN, "/vendor/")
             self.send_bytes(page.encode("utf-8"), "text/html; charset=utf-8")
+        elif parsed.path == "/api/reader-status":
+            release, _ = self.worker_manifest()
+            self.send_json({"reader": "reading-library", "release": release})
         elif parsed.path == "/sw.js":
-            self.send_bytes(reader_offline.worker_source(ROOT, KB, STATIC, self.vendor, reader_assets.CDN),
+            self.send_bytes(reader_offline.worker_source(ROOT, *self.worker_manifest()),
                             "text/javascript; charset=utf-8")
         elif parsed.path in ("/icon-192.png", "/icon-512.png"):
             self.send_bytes(reader_offline.app_icon(int(parsed.path[6:9])), "image/png")
@@ -532,7 +538,7 @@ class Handler(http.server.BaseHTTPRequestHandler):
         self.end_headers()
         try:
             self.wfile.write(data)
-        except (BrokenPipeError, ConnectionResetError):
+        except (BrokenPipeError, ConnectionResetError, ConnectionAbortedError):
             pass
 
     def log_message(self, format, *args):

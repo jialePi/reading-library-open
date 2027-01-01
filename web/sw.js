@@ -92,6 +92,8 @@ self.addEventListener("fetch", event => {
     return;
   }
   if (url.origin !== self.location.origin) return;
+  // Only a live reader can confirm which release it serves.
+  if (url.pathname === "/api/reader-status") return;
   if (url.pathname.startsWith("/api/")) {
     // Do not persist searches, source indexes, private grades or dynamic URLs.
     event.respondWith(fetch(req).catch(() => fallback(url)));

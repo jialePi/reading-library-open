@@ -4,10 +4,27 @@
   const panel = document.getElementById("offline-panel");
   const status = document.getElementById("offline-status");
   const version = document.createElement("p");
-  status.after(version);
   const install = document.getElementById("app-install");
   const update = document.getElementById("app-check");
   let offer;
+  const pending = document.createElement("p");
+  pending.id = "offline-pending";
+  pending.hidden = true;
+  status.after(version, pending);
+  function showRelease(release) {
+    pending.hidden = !release;
+    pending.textContent = release ? "阅读器提供的版本 " + release.slice(0, 12) : "";
+  }
+  function reconnect(reason) {
+    const local = location.protocol === "http:" && ["localhost", "127.0.0.1"].includes(location.hostname);
+    show("error", reason, location.origin + "。");
+    if (local) {
+      const command = document.createElement("code");
+      command.textContent = "python reader.py --port " + (location.port || "80");
+      status.append("请确认端口可用，在项目目录运行 ", command, " 并保持终端开启。");
+    } else status.append("请恢复此地址的阅读器服务。");
+    status.append("回到此页点「检查更新」，无需清除站点数据。");
+  }
   function show(state, label, message) {
     info.dataset.state = state;
     update.textContent = state === "waiting" ? "立即更新" : state === "stale" ? "刷新此页" : "检查更新";
@@ -32,8 +49,6 @@
   }
   const ready = () => show("ready", navigator.onLine ? "可离线学习" : "正在离线学习",
     "课程、题库与编程练习已下载。");
-  const waiting = () => show("waiting", "新版已就绪",
-    "请先保存或下载临时草稿。立即更新只刷新当前页面，其他窗口可稍后刷新。");
   const failed = () => show("error", "检查离线状态",
     "离线资料不完整，请连接阅读器后重试。");
   async function setup() {
@@ -42,6 +57,11 @@
       let controller = navigator.serviceWorker.controller;
       let stale = false;
       let applying = false;
+      let activeRelease;
+      function waiting() {
+        show("waiting", "新版已就绪", "请先保存或下载临时草稿。立即更新只刷新当前页面，其他窗口可稍后刷新。");
+        reg.waiting?.postMessage("course-release");
+      }
       function refresh() {
         if (applying) return;
         if (stale) show("stale", "新版已启用", "其他窗口已更新。请保存或下载草稿后刷新此页。");
@@ -49,8 +69,12 @@
         else if (reg.active) ready();
       }
       navigator.serviceWorker.addEventListener("message", event => {
-        if (event.source === reg.active && typeof event.data?.release === "string")
-          version.textContent = "当前课程版本 " + event.data.release.slice(0, 12);
+        const release = event.data?.release;
+        if (stale || typeof release !== "string") return;
+        if (event.source === reg.active) {
+          activeRelease = release;
+          version.textContent = "当前课程版本 " + release.slice(0, 12) + "（本页离线包）";
+        } else if (event.source === reg.waiting) showRelease(release);
       });
       navigator.serviceWorker.ready.then(current => current.active?.postMessage("course-release"));
       function observe() {
@@ -59,7 +83,10 @@
         worker.addEventListener("statechange", () => {
           if (worker.state === "installed" && navigator.serviceWorker.controller && !stale) waiting();
           else if (worker.state === "activated") refresh();
-          else if (worker.state === "redundant" && !reg.active) failed();
+          else if (worker.state === "redundant" && !stale && !reg.waiting) {
+            if (!reg.active) failed();
+            else show("error", "新版下载未完成", "原有离线资料仍可用。请保持阅读器运行，再点「检查更新」。");
+          }
         });
       }
       reg.addEventListener("updatefound", observe);
@@ -100,17 +127,47 @@
           catch { finish(); }
           return;
         }
+        if (reg.installing) {
+          status.textContent = "正在下载离线包，请稍候。";
+          return;
+        }
         update.disabled = true;
+        showRelease(null);
+        show("checking", "正在检查更新", "正在连接 " + location.origin + "…");
+        const abort = new AbortController();
+        const timer = setTimeout(() => abort.abort(), 20000);
+        let connected = false;
         try {
-          await reg.update();
-          if (reg.installing) status.textContent = "正在下载新版，完成后可立即更新。";
-          else if (reg.waiting) waiting();
-          else status.textContent = "已是当前版本。";
-        } catch { status.textContent = "暂时联系不上阅读器，原有离线资料仍可使用。"; }
-        finally { update.disabled = false; }
+          // A cached page and navigator.onLine say nothing about the local process.
+          const response = await fetch("/api/reader-status", {
+            cache: "no-store", redirect: "error", signal: abort.signal
+          });
+          const data = response.ok ? await response.json().catch(() => null) : null;
+          if (stale || reg.waiting) return refresh();
+          if (data?.reader !== "reading-library" || typeof data.release !== "string" || !data.release)
+            return reconnect("未识别到阅读器");
+          connected = true;
+          if (data.release === activeRelease && !reg.installing) {
+            show("ready", "已连接", "本页离线包与阅读器版本一致。");
+            return;
+          }
+          showRelease(data.release);
+          status.textContent = "已连接，正在检查新版离线包…";
+          if (!reg.installing) await reg.update();
+          if (stale || reg.waiting) refresh();
+          else if (reg.installing) status.textContent = "正在下载新版，完成后可立即更新。";
+          else show("error", "尚未完成更新", "请保持阅读器运行，再点「检查更新」。");
+        } catch {
+          if (stale || reg.waiting) refresh();
+          else if (connected) show("error", "无法获取新版离线包", "请确认阅读器仍在运行，再点「检查更新」。");
+          else reconnect("联系不上阅读器");
+        } finally {
+          clearTimeout(timer);
+          update.disabled = false;
+        }
       };
     } catch {
-      failed();
+      reconnect("无法启动离线功能");
       update.onclick = setup;
     }
   }
