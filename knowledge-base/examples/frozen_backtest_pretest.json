@@ -1,0 +1,8 @@
+[
+  {"day": 0, "open_cents": 998, "close_cents": 1000, "available_time": 6},
+  {"day": 1, "open_cents": 1002, "close_cents": 1005, "available_time": 16},
+  {"day": 2, "open_cents": 1007, "close_cents": 1010, "available_time": 26},
+  {"day": 3, "open_cents": 1012, "close_cents": 1008, "available_time": 36},
+  {"day": 4, "open_cents": 1009, "close_cents": 1015, "available_time": 46},
+  {"day": 5, "open_cents": 1017, "close_cents": 1028, "available_time": 56}
+]

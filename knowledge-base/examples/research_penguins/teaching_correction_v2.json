@@ -1,0 +1,15 @@
+{
+  "kind": "library-authored-synthetic-correction-not-source-data",
+  "base_sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+  "revision": "v2",
+  "parent": "v1",
+  "events": [
+    {
+      "event_id": "teach-mass-fix-row-5",
+      "operation": "replace_mass",
+      "row_no": 5,
+      "expected_mass_g": 3450,
+      "new_mass_g": 3550
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+.interval-drill {
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  width: min(39rem, 94vw);
+  max-height: 92dvh;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  line-height: 1.5;
+}
+.interval-drill::backdrop { background: #101622bd; backdrop-filter: blur(6px); }
+.interval-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: .6rem 1rem;
+  z-index: 1;
+}
+.interval-header h2 { margin: 0; font-size: 1.12rem; }
+.interval-panel, .interval-recap { display: grid; gap: .75rem; }
+.interval-panel { padding: 1rem; }
+.interval-panel p { margin: .3em 0; overflow-wrap: anywhere; }
+.interval-values { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: .3rem; }
+.interval-values div, .interval-result, .interval-panel label {
+  border-radius: 9px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.interval-values div { display: grid; text-align: center; padding: .38em 0; }
+.interval-values strong { font: 650 1.25rem var(--mono); }
+.interval-panel fieldset { min-width: 0; margin: 0; padding: 0; border: none; }
+.interval-panel legend { font-weight: 650; }
+.interval-panel label {
+  display: flex;
+  gap: .6rem;
+  cursor: pointer;
+  align-items: center;
+  padding: .55em;
+  margin-top: .25em;
+}
+.interval-panel label:has(:checked) { border-color: var(--text); }
+.interval-panel textarea {
+  width: 100%;
+  min-width: 0;
+  padding: .6rem;
+  font: inherit;
+  color: inherit;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+.interval-action {
+  font: inherit;
+  cursor: pointer;
+  color: var(--bg);
+  background: var(--text);
+  border-radius: 9px;
+  padding: .5em .85em;
+  border: 0;
+}
+.interval-action:disabled { opacity: .5; cursor: default; }
+.interval-result { padding: .8em; overflow-wrap: anywhere; }

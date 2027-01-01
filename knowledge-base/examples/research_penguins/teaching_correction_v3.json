@@ -1,0 +1,14 @@
+{
+  "kind": "library-authored-synthetic-correction-not-source-data",
+  "base_sha256": "144f623143c9360fd77322a4f86acb06dc198814dbd2669724c63e6457b907bd",
+  "revision": "v3",
+  "parent": "v2",
+  "events": [
+    {
+      "event_id": "teach-withdraw-row-154",
+      "operation": "withdraw",
+      "row_no": 154,
+      "expected_mass_g": 5700
+    }
+  ]
+}

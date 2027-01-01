@@ -1,0 +1,12 @@
+session_id	reader_id	split	pages	minutes
+S01	R01	train	1	4
+S02	R01	train	2	6
+S03	R02	train	3	8
+S04	R02	train	3	8
+S05	R03	train	4	10
+S06	R03	train	5	12
+S07	R03	train	4	NA
+S08	R04	valid	1	4
+S09	R04	valid	2	6
+S10	R05	valid	4	10
+S11	R05	valid	5	12

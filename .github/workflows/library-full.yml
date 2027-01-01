@@ -1,0 +1,48 @@
+name: Reading Library full checks
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  library:
+    name: Linux containers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: Build and start the local reader
+        run: docker compose up --build -d --wait --wait-timeout 60 reader
+      - name: Verify bundled typesetting, search and book navigation
+        run: python3 docker/smoke.py
+      - name: Build the offline test environment
+        id: build
+        run: docker compose build test
+      - name: Test course
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: docker compose run --rm test course
+      - name: Test lectures
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: docker compose run --rm test lectures
+      - name: Test examples
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: docker compose run --rm test examples
+      - name: Test projects
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: docker compose run --rm test projects
+      - name: Test reader
+        if: "!cancelled() && steps.build.outcome == 'success'"
+        run: docker compose run --rm test reader
+      - name: Stop the reader
+        if: always()
+        run: docker compose down

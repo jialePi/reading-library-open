@@ -1,0 +1,7 @@
+[package]
+name = "hours_by_id"
+edition = "2024"
+version = "0.1.0"
+
+[dependencies]
+rust_record_summary = { path = "../../rust_record_summary" }

@@ -1,0 +1,60 @@
+/* A notebook in the text column. Keep code in a scrollable pane on narrow screens. */
+#prose .lesson-code {
+  background:var(--surface); padding:0; border-radius:16px;
+  color:var(--ink); font-size:15px; line-height:1.55; scroll-margin-top:1rem;
+}
+.lesson-code > summary { padding:14px 18px; color:var(--ink); }
+.lesson-code > summary span { margin-left:16px; font:12px var(--mono); color:var(--muted); }
+.ll-body { padding:0 18px 16px; }
+.ll-tabs { margin:0 18px 14px; display:grid; grid-template-columns:1fr 1fr; border-radius:12px; padding:4px; background:var(--bg); }
+.ll-signature { font:14px/1.6 var(--mono); overflow-wrap:anywhere; margin-bottom:6px; }
+.ll-goal { font-weight:400; }
+.ll-tabs button { border:1px solid transparent; cursor:pointer; border-radius:10px; padding:8px 6px; font-size:14px; color:var(--muted); }
+.ll-tabs [aria-pressed="true"] { color:var(--ink); background:var(--surface); box-shadow:0 1px 5px #0001; font-weight:600; }
+.ll-editor { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:stretch; border-radius:12px; border:1px solid var(--border); background:var(--bg); overflow:hidden; margin:13px 0; }
+.ll-editor:focus-within { outline:2px solid var(--accent); outline-offset:2px; }
+.ll-editor textarea,.ll-numbers {
+  color:var(--ink); font:14px/1.65 var(--mono); padding:12px 10px;
+  background:transparent; border:0; outline:none; white-space:pre;
+}
+.ll-numbers { color:var(--muted); text-align:right; height:0; min-height:100%; overflow:hidden; user-select:none; border-right:1px solid var(--border); }
+.ll-editor textarea { resize:vertical; min-width:0; min-height:120px; max-height:56vh; tab-size:4; width:100%; }
+.ll-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.ll-row button { color:var(--ink); padding:7px 15px; border-radius:32px; border:1px solid var(--border); font-size:14px; }
+.ll-row button:hover:enabled,.ll-tabs button:hover { border-color:var(--muted); }
+.ll-presets button { padding:4px 10px; font-size:13px; }
+.ll-form { display:flex; gap:10px; margin:10px 0 16px; flex-wrap:wrap; }
+.ll-form label { flex:1 1 80px; min-width:0; color:var(--muted); font-size:13px; }
+.ll-form:not(.ll-graph) label:first-child,.ll-graph label:nth-child(2) { flex-grow:3; flex-basis:155px; }
+.ll-form input { background:var(--surface); color:var(--ink); border:1px solid var(--border); display:block; width:100%; font:14px var(--mono); border-radius:9px; padding:9px; margin-top:4px; }
+.ll-actions button { padding:10px 20px; }
+.ll-actions .ll-test { color:var(--button-text); background:var(--ink); border-color:var(--ink); }
+.ll-note { font-size:13px; color:var(--muted); margin-top:10px; }
+.ll-output:not(:empty) { margin-top:14px; padding-top:14px; border-top:1px solid var(--border); overflow-wrap:anywhere; }
+.ll-fail { color:var(--danger); }
+.ll-pass { color:var(--accent); }
+.ll-output .text-link { display:inline-flex; padding:5px 0; margin-right:15px; font-size:14px; }
+.ll-message { margin-top:4px; }
+.ll-diff { display:grid; grid-template-columns:auto minmax(0,1fr); gap:5px 14px; margin:8px 0 0; font-size:14px; }
+.ll-diff dt { color:var(--muted); }
+.ll-diff dd { margin:0; font-family:var(--mono); white-space:pre-wrap; }
+.ll-replay { margin-top:12px; padding:15px; border-radius:12px; font-size:14px; line-height:1.5; color:var(--ink); background:var(--bg); overflow-wrap:anywhere; }
+.ll-replay .ll-position { margin-left:auto; font:13px var(--mono); }
+.ll-replay .ll-line { text-align:left; display:block; margin:10px 0; padding:9px; background:var(--ink); color:var(--button-text); width:100%; border-radius:8px; font:14px/1.6 var(--mono); white-space:pre-wrap; overflow-wrap:anywhere; }
+.ll-locals { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.ll-locals span { background:var(--surface); padding:5px 8px; border-radius:6px; font:13px/1.4 var(--mono); }
+.ll-replay input { min-width:38px; flex:1; accent-color:var(--ink); }
+.ll-row button:disabled { opacity:.5; cursor:default; }
+@media (max-width:600px) {
+  .lesson-code > summary { padding:12px; }
+  .lesson-code > summary span { display:none; }
+  .ll-body { padding:0 10px 12px; }
+  .ll-tabs { margin:0 10px 10px; }
+  .ll-tabs button { font-size:13px; }
+  .ll-editor textarea,.ll-form input { font-size:16px; }
+  .ll-replay { padding:10px; }
+  .ll-replay .ll-row button { padding:6px 9px; }
+  .ll-presets { gap:6px; }
+  .ll-presets button { min-height:34px; }
+}
+@media print { .lesson-code,.ll-write { display:none; } }

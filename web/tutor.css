@@ -1,0 +1,23 @@
+#tutor {
+  background: var(--surface); width: 38rem; max-width: 94vw; max-height: 92dvh;
+  padding: clamp(12px, 3vw, 22px);
+}
+#tutor p, #tutor-status { color: var(--muted); font-size: 13px; margin: 8px 0; }
+#tutor label { display: block; margin: 8px 0; font-size: 14px; }
+#tutor :is(input, textarea, select) {
+  background: var(--bg); border: 1px solid var(--border); color: var(--text);
+  padding: 7px 10px; border-radius: 6px; font: inherit; max-width: 100%;
+}
+#tutor :is(input, textarea) { display: block; width: 100%; resize: vertical; }
+#tutor-log:not(:empty) { max-height: 32dvh; overflow: auto; padding: 4px; }
+#tutor-log div { white-space: pre-wrap; padding: 8px 12px; border-radius: 8px; }
+#tutor-log .user { background: var(--accent-soft); margin-left: 8%; font-size: 14px; }
+.tutor-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+#tutor button:disabled { opacity: .6; cursor: default; }
+#tutor button[type=submit] { background: var(--accent); color: var(--surface); }
+.tutor-advanced { margin-top: 10px; border-top: 1px solid var(--border); padding-top: 8px; }
+.tutor-advanced summary { color: var(--muted); font-size: 13px; cursor: pointer; }
+.tutor-advanced input { box-sizing: border-box; }
+.tutor-note { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.tutor-note code { overflow-wrap: anywhere; }
+@media print { .tutor-open { display: none !important; } }

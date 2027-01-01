@@ -1,0 +1,43 @@
+.insights { max-width: 860px; padding-bottom: 50px; font-variant-numeric: tabular-nums; }
+.insights h1 { color: var(--ink); outline: none; }
+.insights .insight-period { margin: 5px 0 18px; }
+.insight-report { padding: 24px clamp(14px,3vw,32px) 16px; }
+.insight-totals { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin: 0; gap: 8px; }
+.insight-totals dt, .insight-note { color: var(--muted); font-size: 14px; }
+.insight-totals dd { margin: 0; }
+.insight-totals dd:first-of-type { margin: 6px 0; color: var(--ink); font-size: clamp(19px,2.3vw,28px); font-weight: 700; }
+.insight-week {
+  display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: 4px;
+  padding: 0; margin: 22px 0; list-style: none;
+  color: var(--muted); font-size: 13px; border-bottom: 1px solid var(--border);
+}
+.insight-week li { display: flex; flex-direction: column; align-items: center; justify-content: end; gap: 7px; min-height: 112px; padding-bottom: 14px; }
+.insight-week strong { color: var(--ink); }
+.insight-bar { background: var(--action, #61ad92); border-radius: 5px 5px 0 0; width: 46%; max-width: 48px; }
+.insight-week li:last-child .insight-bar { background: var(--accent); }
+.insights :is(form,label,.insight-options) { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.insights label, .insights form { font-size: 15px; }
+.insights input, .insights select {
+  accent-color: var(--accent); color: var(--ink); border: 1px solid var(--night-border, #b3c9c2); border-radius: 8px;
+  background: var(--night-surface, white); font: inherit; padding: 8px; margin: 0;
+}
+.insights input[type=number] { width: 6em; }
+.insights input[type=checkbox] { width: 17px; height: 17px; }
+.insights .insight-report .primary { padding: 8px 16px; font-size: 15px; }
+.insights .insight-message { font-size: 14px; margin-top: 10px; }
+.insight-options { justify-content: space-between; padding-top: 16px; }
+.insight-options :is(summary,label) { cursor: pointer; }
+.insight-options summary { color: var(--accent); font-size: 15px; }
+.insight-options p { margin-top: 8px; }
+.insights .insight-warning:not(:empty) { color: var(--warning, #8c4b0b); margin-top: 14px; }
+.insight-tasks .section-head { flex-wrap: wrap; }
+.insight-tasks .item-link { padding-block: 16px; }
+@media(max-width:540px) {
+  .insight-week { font-size: 11px; gap: 0; }
+  .insight-totals { grid-template-columns: 1fr 1.2fr 1fr; }
+  .insight-totals dt, .insight-note { font-size: 12px; }
+  .insight-totals dd:first-of-type { font-size: 17px; }
+  .insight-tasks h2 { font-size: 18px; }
+  .insights form { align-items: flex-end; }
+  .insights form label { order: -1; width: 100%; }
+}

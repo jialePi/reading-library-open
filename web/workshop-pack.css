@@ -1,0 +1,79 @@
+/* Static edition of the workshop reader. Keep full table and code access without JS. */
+:root {
+  --bg: #f8f8f6; --surface: #efefed; --text: #222225; --muted: #606166;
+  --border: #dbdbd8; --accent: #222225; --accent-soft: #e9e9e6; --action: #222225;
+}
+:root:not(.day) {
+  color-scheme: dark; --bg: #121314; --surface: #1f2122; --text: #e3e4e4; --muted: #afb4b5;
+  --border: #353839; --accent: #f8f8f6; --accent-soft: #303035; --action: #46464b;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--text); margin: 0 auto;
+  font: 17px/1.86 system-ui, "Noto Sans CJK SC", sans-serif;
+  max-width: 840px; padding: 0 24px 15vh; overflow-wrap: anywhere;
+}
+a { color: var(--accent); text-underline-offset: .22em; }
+a:hover { text-decoration-thickness: 2px; }
+nav {
+  display: flex; align-items: center; gap: 1.25em; padding: 16px 0;
+  border-bottom: 1px solid var(--border); font-size: .87em; color: var(--muted);
+}
+nav a:first-child { margin-right: auto; }
+nav a { color: var(--text); font-weight: 550; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.45; }
+h1 { margin: 1.25em 0 .8em; font-size: 1.8em; letter-spacing: -.025em; }
+h2 { margin: 1.8em 0 .8em; font-size: 1.26em; border-top: 1px solid var(--border); padding-top: 1.25em; }
+h3 { font-size: 1.12em; }
+h1 + p { font-size: 1.03em; }
+.study-note { color: var(--muted); font-size: .9em; }
+pre, code { font: .92em/1.6 ui-monospace, monospace; background: var(--surface); border-radius: 4px; }
+pre { overflow-x: auto; padding: 1em; margin: .4em 0 1.4em; }
+code { padding: .12em .24em; }
+pre code { padding: 0; font-size: inherit; }
+ul, ol { padding-left: 1.5em; }
+li + li { margin-top: .4em; }
+details { padding: .7em 1em; margin: 1.25em 0; border: 1px solid var(--border); border-radius: 7px; }
+summary { color: var(--accent); cursor: pointer; font-weight: 600; }
+button, select, input {
+  background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px;
+  padding: .5em .8em; font: inherit; min-width: 0; accent-color: var(--accent);
+}
+button { font-size: .86em; cursor: pointer; }
+.case-actions, .case-filters { display: flex; gap: .75em; }
+.case-actions { justify-content: space-between; }
+.case-filters { font-size: .9em; margin-top: 1.7em; }
+.case-filters input { flex: 1; }
+.case-filters select { max-width: 42%; }
+.code-tools { display: flex; justify-content: flex-end; }
+.code-tools:empty { display: none; }
+blockquote { margin: 1em 0; padding-left: 1em; border-left: 3px solid var(--accent); }
+.scroll-table, .trace-all { max-width: 100%; overflow-x: auto; }
+.katex { display: inline-block; max-width: 100%; vertical-align: middle; overflow-x: auto; padding: .16em 0; }
+.katex-display { display: block; text-align: center; margin: 1em 0; }
+table { width: 100%; border-collapse: collapse; font-size: .92em; }
+th, td { border-bottom: 1px solid var(--border); padding: .6em .7em; vertical-align: top; text-align: left; }
+th { background: var(--surface); font-weight: 600; }
+@media screen and (max-width: 620px) {
+  body { padding: 0 5.6vw 10vh; font-size: 16px; }
+  nav { gap: .8em; }
+  /* Full-width separators in the closing list of reading links may hang past the margin. */
+  main > p:last-child:has(a) { line-break: anywhere; }
+  h1 { font-size: 1.45em; }
+  details { padding: .6em; }
+  .case-filters { flex-direction: column; }
+  .case-filters select { max-width: 100%; }
+  .scroll-table table, .trace-all table { min-width: 28em; }
+  .workshop-table, .workshop-table tbody, .workshop-table tr, .workshop-table td { display: block; }
+  .workshop-table thead { display: none; }
+  .workshop-table tr { padding: .9em 0; border-bottom: 1px solid var(--border); }
+  .workshop-table td { padding: 0; border: 0; }
+  .workshop-table td:not(:first-child) { color: var(--muted); font-size: .88em; margin-top: .25em; }
+  .workshop-table td:not(:first-child)::before { content: attr(data-label) "　"; }
+}
+@media print {
+  body { font-size: 11pt; padding: 0; background: white; color: black; }
+  nav, button, .code-tools { display: none; }
+  pre { white-space: pre-wrap; }
+  h2, h3 { break-after: avoid; }
+}

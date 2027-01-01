@@ -1,0 +1,331 @@
+id,priority,category,title_plain,status,path
+1,3,一、C 语言与底层编程,"Alistair Moffat — Programming, Problem Solving, and Abstraction with C, Revised Edition, 2013",library_or_purchase,"books/C 语言与底层编程/Alistair Moffat — Programming, Problem Solving, and Abstraction with C, Revised Edition, 2013（书单1）.md"
+2,3,一、C 语言与底层编程,"K. N. King — C Programming: A Modern Approach, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/K. N. King — C Programming- A Modern Approach, 2nd Edition（书单2）.md"
+3,3,一、C 语言与底层编程,"Brian Kernighan & Dennis Ritchie — The C Programming Language, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/Brian Kernighan & Dennis Ritchie — The C Programming Language, 2nd Edition（书单3）.md"
+4,3,一、C 语言与底层编程,"Robert C. Seacord — Effective C, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/Robert C. Seacord — Effective C, 2nd Edition（书单4）.md"
+5,2,一、C 语言与底层编程,"Jens Gustedt — Modern C, 3rd Edition",downloaded_official,"books/C 语言与底层编程/Jens Gustedt — Modern C, 3rd Edition（书单5）.md"
+6,2,一、C 语言与底层编程,"Robert C. Seacord — The CERT C Coding Standard, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/Robert C. Seacord — The CERT C Coding Standard, 2nd Edition（书单6）.md"
+7,2,一、C 语言与底层编程,Peter van der Linden — Expert C Programming: Deep C Secrets,library_or_purchase,books/C 语言与底层编程/Peter van der Linden — Expert C Programming- Deep C Secrets（书单7）.md
+8,2,一、C 语言与底层编程,David Griffiths & Dawn Griffiths — Head First C,library_or_purchase,books/C 语言与底层编程/David Griffiths & Dawn Griffiths — Head First C（书单8）.md
+9,2,一、C 语言与底层编程,Richard Reese — Understanding and Using C Pointers,library_or_purchase,books/C 语言与底层编程/Richard Reese — Understanding and Using C Pointers（书单9）.md
+10,2,一、C 语言与底层编程,Yung-Hsiang Lu — Intermediate C Programming,library_or_purchase,books/C 语言与底层编程/Yung-Hsiang Lu — Intermediate C Programming（书单10）.md
+11,1,一、C 语言与底层编程,"Ben Klemens — 21st Century C, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/Ben Klemens — 21st Century C, 2nd Edition（书单11）.md"
+12,1,一、C 语言与底层编程,"Stephen Prata — C Primer Plus, 6th Edition",library_or_purchase,"books/C 语言与底层编程/Stephen Prata — C Primer Plus, 6th Edition（书单12）.md"
+13,1,一、C 语言与底层编程,"Steve Oualline — Practical C Programming, 3rd Edition",library_or_purchase,"books/C 语言与底层编程/Steve Oualline — Practical C Programming, 3rd Edition（书单13）.md"
+14,1,一、C 语言与底层编程,Kamran Amini — Extreme C,library_or_purchase,books/C 语言与底层编程/Kamran Amini — Extreme C（书单14）.md
+15,1,一、C 语言与底层编程,"Robert Love — Linux System Programming, 2nd Edition",library_or_purchase,"books/C 语言与底层编程/Robert Love — Linux System Programming, 2nd Edition（书单15）.md"
+16,3,二、数据结构与算法基础,"Robert Sedgewick — Algorithms in C, Parts 1–4, 3rd Edition",library_or_purchase,"books/数据结构与算法基础/Robert Sedgewick — Algorithms in C, Parts 1–4, 3rd Edition（书单16）.md"
+17,3,二、数据结构与算法基础,"Robert Sedgewick — Algorithms in C, Part 5: Graph Algorithms, 3rd Edition",library_or_purchase,"books/数据结构与算法基础/Robert Sedgewick — Algorithms in C, Part 5- Graph Algorithms, 3rd Edition（书单17）.md"
+18,3,二、数据结构与算法基础,"Thomas Cormen et al. — Introduction to Algorithms, 4th Edition (CLRS)",library_or_purchase,"books/数据结构与算法基础/Thomas Cormen et al. — Introduction to Algorithms, 4th Edition（CLRS）（书单18）.md"
+19,3,二、数据结构与算法基础,Jon Kleinberg & Éva Tardos — Algorithm Design,library_or_purchase,books/数据结构与算法基础/Jon Kleinberg & Éva Tardos — Algorithm Design（书单19）.md
+20,3,二、数据结构与算法基础,"Steven Skiena — The Algorithm Design Manual, 3rd Edition",library_or_purchase,"books/数据结构与算法基础/Steven Skiena — The Algorithm Design Manual, 3rd Edition（书单20）.md"
+21,3,二、数据结构与算法基础,Jeff Erickson — Algorithms,downloaded_official,books/数据结构与算法基础/Jeff Erickson — Algorithms（书单21）.md
+22,3,二、数据结构与算法基础,"Tim Roughgarden — Algorithms Illuminated, Volumes 1–4",library_or_purchase,"books/数据结构与算法基础/Tim Roughgarden — Algorithms Illuminated, Volumes 1–4（书单22）.md"
+23,2,二、数据结构与算法基础,"Robert Sedgewick & Kevin Wayne — Algorithms, 4th Edition",library_or_purchase,"books/数据结构与算法基础/Robert Sedgewick & Kevin Wayne — Algorithms, 4th Edition（书单23）.md"
+24,2,二、数据结构与算法基础,"Michael Goodrich, Roberto Tamassia & Michael Goldwasser — Data Structures and Algorithms in Python",library_or_purchase,"books/数据结构与算法基础/Michael Goodrich, Roberto Tamassia & Michael Goldwasser — Data Structures and Algorithms in Python（书单24）.md"
+25,2,二、数据结构与算法基础,"Mark Allen Weiss — Data Structures and Algorithm Analysis in C, 2nd Edition",library_or_purchase,"books/数据结构与算法基础/Mark Allen Weiss — Data Structures and Algorithm Analysis in C, 2nd Edition（书单25）.md"
+26,2,二、数据结构与算法基础,"Mark Allen Weiss — Data Structures and Algorithm Analysis in C++, 4th Edition",library_or_purchase,"books/数据结构与算法基础/Mark Allen Weiss — Data Structures and Algorithm Analysis in C++, 4th Edition（书单26）.md"
+27,2,二、数据结构与算法基础,"Alfred Aho, John Hopcroft & Jeffrey Ullman — Data Structures and Algorithms",library_or_purchase,"books/数据结构与算法基础/Alfred Aho, John Hopcroft & Jeffrey Ullman — Data Structures and Algorithms（书单27）.md"
+28,2,二、数据结构与算法基础,"Anany Levitin — Introduction to the Design and Analysis of Algorithms, 3rd Edition",library_or_purchase,"books/数据结构与算法基础/Anany Levitin — Introduction to the Design and Analysis of Algorithms, 3rd Edition（书单28）.md"
+29,2,二、数据结构与算法基础,"Dasgupta, Papadimitriou & Vazirani — Algorithms",official_online_or_manual,"books/数据结构与算法基础/Dasgupta, Papadimitriou & Vazirani — Algorithms（书单29）.md"
+30,2,二、数据结构与算法基础,Mehlhorn & Sanders — Algorithms and Data Structures: The Basic Toolbox,downloaded_official,books/数据结构与算法基础/Mehlhorn & Sanders — Algorithms and Data Structures- The Basic Toolbox（书单30）.md
+31,2,二、数据结构与算法基础,Udi Manber — Introduction to Algorithms: A Creative Approach,library_or_purchase,books/数据结构与算法基础/Udi Manber — Introduction to Algorithms- A Creative Approach（书单31）.md
+32,1,二、数据结构与算法基础,"Grokking Algorithms — Aditya Bhargava, 2nd Edition",library_or_purchase,"books/数据结构与算法基础/Grokking Algorithms — Aditya Bhargava, 2nd Edition（书单32）.md"
+33,1,二、数据结构与算法基础,Narasimha Karumanchi — Data Structures and Algorithms Made Easy,library_or_purchase,books/数据结构与算法基础/Narasimha Karumanchi — Data Structures and Algorithms Made Easy（书单33）.md
+34,1,二、数据结构与算法基础,"Sedgewick & Flajolet — An Introduction to the Analysis of Algorithms, 2nd Edition",library_or_purchase,"books/数据结构与算法基础/Sedgewick & Flajolet — An Introduction to the Analysis of Algorithms, 2nd Edition（书单34）.md"
+35,1,二、数据结构与算法基础,Peter Brass — Advanced Data Structures,library_or_purchase,books/数据结构与算法基础/Peter Brass — Advanced Data Structures（书单35）.md
+36,3,三、竞赛算法与刷题,Antti Laaksonen — Competitive Programmer’s Handbook,downloaded_official,books/竞赛算法与刷题/Antti Laaksonen — Competitive Programmer’s Handbook（书单36）.md
+37,3,三、竞赛算法与刷题,"Steven Halim et al. — Competitive Programming 4, Book 1 & Book 2",library_or_purchase,"books/竞赛算法与刷题/Steven Halim et al. — Competitive Programming 4, Book 1 & Book 2（书单37）.md"
+38,3,三、竞赛算法与刷题,"Guide to Competitive Programming — Antti Laaksonen, 2nd Edition",library_or_purchase,"books/竞赛算法与刷题/Guide to Competitive Programming — Antti Laaksonen, 2nd Edition（书单38）.md"
+39,2,三、竞赛算法与刷题,Skiena & Revilla — Programming Challenges,library_or_purchase,books/竞赛算法与刷题/Skiena & Revilla — Programming Challenges（书单39）.md
+40,2,三、竞赛算法与刷题,"Gayle Laakmann McDowell — Cracking the Coding Interview, 6th Edition",library_or_purchase,"books/竞赛算法与刷题/Gayle Laakmann McDowell — Cracking the Coding Interview, 6th Edition（书单40）.md"
+41,2,三、竞赛算法与刷题,"Aziz, Lee & Prakash — Elements of Programming Interviews",library_or_purchase,"books/竞赛算法与刷题/Aziz, Lee & Prakash — Elements of Programming Interviews（书单41）.md"
+42,2,三、竞赛算法与刷题,Adnan Aziz et al. — Elements of Programming Interviews in Python,library_or_purchase,books/竞赛算法与刷题/Adnan Aziz et al. — Elements of Programming Interviews in Python（书单42）.md
+43,2,三、竞赛算法与刷题,"Xu — System Design Interview, Volumes 1 & 2",library_or_purchase,"books/系统设计面试/Xu — System Design Interview, Volumes 1 & 2（书单43）.md"
+44,1,三、竞赛算法与刷题,Competitive Programmer’s Core Skills — Antti Laaksonen,library_or_purchase,books/竞赛算法与刷题/Competitive Programmer’s Core Skills — Antti Laaksonen（书单44）.md
+45,1,三、竞赛算法与刷题,"Daniel Zingaro — Algorithmic Thinking, 2nd Edition",library_or_purchase,"books/竞赛算法与刷题/Daniel Zingaro — Algorithmic Thinking, 2nd Edition（书单45）.md"
+46,3,四、离散数学、证明与逻辑,"Kenneth Rosen — Discrete Mathematics and Its Applications, 8th Edition",library_or_purchase,"books/离散数学、证明与逻辑/Kenneth Rosen — Discrete Mathematics and Its Applications, 8th Edition（书单46）.md"
+47,3,四、离散数学、证明与逻辑,"Lehman, Leighton & Meyer — Mathematics for Computer Science",downloaded_official,"books/离散数学、证明与逻辑/Lehman, Leighton & Meyer — Mathematics for Computer Science（书单47）.md"
+48,3,四、离散数学、证明与逻辑,"Daniel Velleman — How to Prove It, 3rd Edition",library_or_purchase,"books/离散数学、证明与逻辑/Daniel Velleman — How to Prove It, 3rd Edition（书单48）.md"
+49,2,四、离散数学、证明与逻辑,"Susanna Epp — Discrete Mathematics with Applications, 5th Edition",library_or_purchase,"books/离散数学、证明与逻辑/Susanna Epp — Discrete Mathematics with Applications, 5th Edition（书单49）.md"
+50,2,四、离散数学、证明与逻辑,"Graham, Knuth & Patashnik — Concrete Mathematics, 2nd Edition",library_or_purchase,"books/离散数学、证明与逻辑/Graham, Knuth & Patashnik — Concrete Mathematics, 2nd Edition（书单50）.md"
+51,2,四、离散数学、证明与逻辑,"Richard Hammack — Book of Proof, 3rd Edition",downloaded_official,"books/离散数学、证明与逻辑/Richard Hammack — Book of Proof, 3rd Edition（书单51）.md"
+52,2,四、离散数学、证明与逻辑,Eric Lehman et al. — Mathematics for Computer Science,downloaded_official,books/离散数学、证明与逻辑/Eric Lehman et al. — Mathematics for Computer Science（书单52）.md
+53,1,四、离散数学、证明与逻辑,"Herbert Enderton — A Mathematical Introduction to Logic, 2nd Edition",downloaded_official,"books/离散数学、证明与逻辑/Herbert Enderton — A Mathematical Introduction to Logic, 2nd Edition（书单53）.md"
+54,1,四、离散数学、证明与逻辑,George Pólya — How to Solve It,library_or_purchase,books/离散数学、证明与逻辑/George Pólya — How to Solve It（书单54）.md
+55,1,四、离散数学、证明与逻辑,Raymond Smullyan — To Mock a Mockingbird,library_or_purchase,books/离散数学、证明与逻辑/Raymond Smullyan — To Mock a Mockingbird（书单55）.md
+56,3,五、线性代数、概率、统计与优化,"Gilbert Strang — Introduction to Linear Algebra, 6th Edition",library_or_purchase,"books/线性代数与数值计算/Gilbert Strang — Introduction to Linear Algebra, 6th Edition（书单56）.md"
+57,3,五、线性代数、概率、统计与优化,"Sheldon Axler — Linear Algebra Done Right, 4th Edition",downloaded_official,"books/线性代数与数值计算/Sheldon Axler — Linear Algebra Done Right, 4th Edition（书单57）.md"
+58,3,五、线性代数、概率、统计与优化,"Deisenroth, Faisal & Ong — Mathematics for Machine Learning",downloaded_official,"books/线性代数与数值计算/Deisenroth, Faisal & Ong — Mathematics for Machine Learning（书单58）.md"
+59,3,五、线性代数、概率、统计与优化,"Blitzstein & Hwang — Introduction to Probability, 2nd Edition",official_online_or_manual,"books/概率与统计/Blitzstein & Hwang — Introduction to Probability, 2nd Edition（书单59）.md"
+60,3,五、线性代数、概率、统计与优化,Larry Wasserman — All of Statistics,library_or_purchase,books/概率与统计/Larry Wasserman — All of Statistics（书单60）.md
+61,3,五、线性代数、概率、统计与优化,Boyd & Vandenberghe — Convex Optimization,downloaded_official,books/数学优化/Boyd & Vandenberghe — Convex Optimization（书单61）.md
+62,2,五、线性代数、概率、统计与优化,"Sheldon Ross — A First Course in Probability, 10th Edition",library_or_purchase,"books/概率与统计/Sheldon Ross — A First Course in Probability, 10th Edition（书单62）.md"
+63,2,五、线性代数、概率、统计与优化,"Casella & Berger — Statistical Inference, 2nd Edition",library_or_purchase,"books/概率与统计/Casella & Berger — Statistical Inference, 2nd Edition（书单63）.md"
+64,2,五、线性代数、概率、统计与优化,"Hogg, McKean & Craig — Introduction to Mathematical Statistics",library_or_purchase,"books/概率与统计/Hogg, McKean & Craig — Introduction to Mathematical Statistics（书单64）.md"
+65,2,五、线性代数、概率、统计与优化,Joe Blitzstein — Introduction to Probability,official_online_or_manual,books/概率与统计/Joe Blitzstein — Introduction to Probability（书单65）.md
+66,2,五、线性代数、概率、统计与优化,"Gelman et al. — Bayesian Data Analysis, 3rd Edition",downloaded_official,"books/概率与统计/Gelman et al. — Bayesian Data Analysis, 3rd Edition（书单66）.md"
+67,2,五、线性代数、概率、统计与优化,Kevin Murphy — Probabilistic Machine Learning: An Introduction,downloaded_official,books/概率与统计/Kevin Murphy — Probabilistic Machine Learning- An Introduction（书单67）.md
+68,2,五、线性代数、概率、统计与优化,Kevin Murphy — Probabilistic Machine Learning: Advanced Topics,downloaded_official,books/概率与统计/Kevin Murphy — Probabilistic Machine Learning- Advanced Topics（书单68）.md
+69,2,五、线性代数、概率、统计与优化,"Nocedal & Wright — Numerical Optimization, 2nd Edition",downloaded_official,"books/数学优化/Nocedal & Wright — Numerical Optimization, 2nd Edition（书单69）.md"
+70,2,五、线性代数、概率、统计与优化,Stephen Boyd — Introduction to Applied Linear Algebra,downloaded_official,books/线性代数与数值计算/Stephen Boyd — Introduction to Applied Linear Algebra（书单70）.md
+71,1,五、线性代数、概率、统计与优化,"Bertsekas — Nonlinear Programming, 3rd Edition",library_or_purchase,"books/数学优化/Bertsekas — Nonlinear Programming, 3rd Edition（书单71）.md"
+72,1,五、线性代数、概率、统计与优化,Trefethen & Bau — Numerical Linear Algebra,library_or_purchase,books/线性代数与数值计算/Trefethen & Bau — Numerical Linear Algebra（书单72）.md
+73,1,五、线性代数、概率、统计与优化,"Hastie, Tibshirani & Friedman — The Elements of Statistical Learning, 2nd Edition",downloaded_official,"books/概率与统计/Hastie, Tibshirani & Friedman — The Elements of Statistical Learning, 2nd Edition（书单73）.md"
+74,1,五、线性代数、概率、统计与优化,"James et al. — An Introduction to Statistical Learning, Python Edition",downloaded_official,"books/概率与统计/James et al. — An Introduction to Statistical Learning, Python Edition（书单74）.md"
+75,1,五、线性代数、概率、统计与优化,"David MacKay — Information Theory, Inference, and Learning Algorithms",downloaded_official,"books/信息论/David MacKay — Information Theory, Inference, and Learning Algorithms（书单75）.md"
+76,3,六、人工智能与经典机器学习,"Stuart Russell & Peter Norvig — Artificial Intelligence: A Modern Approach, 4th Edition",library_or_purchase,"books/人工智能与经典机器学习/Stuart Russell & Peter Norvig — Artificial Intelligence- A Modern Approach, 4th Edition（书单76）.md"
+77,3,六、人工智能与经典机器学习,Christopher Bishop & Hugh Bishop — Deep Learning: Foundations and Concepts,downloaded_official,books/人工智能与经典机器学习/Christopher Bishop & Hugh Bishop — Deep Learning- Foundations and Concepts（书单77）.md
+78,3,六、人工智能与经典机器学习,Kevin Murphy — Probabilistic Machine Learning: An Introduction,downloaded_official,books/人工智能与经典机器学习/Kevin Murphy — Probabilistic Machine Learning- An Introduction（书单78）.md
+79,3,六、人工智能与经典机器学习,"Aurélien Géron — Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow, 3rd Edition",library_or_purchase,"books/人工智能与经典机器学习/Aurélien Géron — Hands-On Machine Learning with Scikit-Learn, Keras & TensorFlow, 3rd Edition（书单79）.md"
+80,3,六、人工智能与经典机器学习,Andriy Burkov — The Hundred-Page Machine Learning Book,library_or_purchase,books/人工智能与经典机器学习/Andriy Burkov — The Hundred-Page Machine Learning Book（书单80）.md
+81,2,六、人工智能与经典机器学习,Christopher Bishop — Pattern Recognition and Machine Learning,downloaded_official,books/人工智能与经典机器学习/Christopher Bishop — Pattern Recognition and Machine Learning（书单81）.md
+82,2,六、人工智能与经典机器学习,Tom Mitchell — Machine Learning,library_or_purchase,books/人工智能与经典机器学习/Tom Mitchell — Machine Learning（书单82）.md
+83,2,六、人工智能与经典机器学习,Shai Shalev-Shwartz & Shai Ben-David — Understanding Machine Learning,downloaded_official,books/人工智能与经典机器学习/Shai Shalev-Shwartz & Shai Ben-David — Understanding Machine Learning（书单83）.md
+84,2,六、人工智能与经典机器学习,"Ethem Alpaydin — Introduction to Machine Learning, 4th Edition",library_or_purchase,"books/人工智能与经典机器学习/Ethem Alpaydin — Introduction to Machine Learning, 4th Edition（书单84）.md"
+85,2,六、人工智能与经典机器学习,Trevor Hastie et al. — The Elements of Statistical Learning,downloaded_official,books/人工智能与经典机器学习/Trevor Hastie et al. — The Elements of Statistical Learning（书单85）.md
+86,2,六、人工智能与经典机器学习,Pedro Domingos — The Master Algorithm,library_or_purchase,books/人工智能与经典机器学习/Pedro Domingos — The Master Algorithm（书单86）.md
+87,2,六、人工智能与经典机器学习,"François Chollet — Deep Learning with Python, 2nd Edition",library_or_purchase,"books/人工智能与经典机器学习/François Chollet — Deep Learning with Python, 2nd Edition（书单87）.md"
+88,2,六、人工智能与经典机器学习,Chip Huyen — Designing Machine Learning Systems,library_or_purchase,books/人工智能与经典机器学习/Chip Huyen — Designing Machine Learning Systems（书单88）.md
+89,2,六、人工智能与经典机器学习,Emmanuel Ameisen — Building Machine Learning Powered Applications,library_or_purchase,books/人工智能与经典机器学习/Emmanuel Ameisen — Building Machine Learning Powered Applications（书单89）.md
+90,1,六、人工智能与经典机器学习,Sebastian Raschka et al. — Machine Learning with PyTorch and Scikit-Learn,library_or_purchase,books/人工智能与经典机器学习/Sebastian Raschka et al. — Machine Learning with PyTorch and Scikit-Learn（书单90）.md
+91,1,六、人工智能与经典机器学习,Yuxi Liu — Python Machine Learning by Example,library_or_purchase,books/人工智能与经典机器学习/Yuxi Liu — Python Machine Learning by Example（书单91）.md
+92,1,六、人工智能与经典机器学习,Foster Provost & Tom Fawcett — Data Science for Business,library_or_purchase,books/人工智能与经典机器学习/Foster Provost & Tom Fawcett — Data Science for Business（书单92）.md
+93,3,七、深度学习、Transformer 与 LLM,"Goodfellow, Bengio & Courville — Deep Learning",downloaded_official,"books/深度学习、Transformer 与 LLM/Goodfellow, Bengio & Courville — Deep Learning（书单93）.md"
+94,3,七、深度学习、Transformer 与 LLM,Simon Prince — Understanding Deep Learning,downloaded_official,books/深度学习、Transformer 与 LLM/Simon Prince — Understanding Deep Learning（书单94）.md
+95,3,七、深度学习、Transformer 与 LLM,Aston Zhang et al. — Dive into Deep Learning,downloaded_official,books/深度学习、Transformer 与 LLM/Aston Zhang et al. — Dive into Deep Learning（书单95）.md
+96,3,七、深度学习、Transformer 与 LLM,"Daniel Jurafsky & James Martin — Speech and Language Processing, 3rd Edition, 2026 draft",downloaded_official,"books/深度学习、Transformer 与 LLM/Daniel Jurafsky & James Martin — Speech and Language Processing, 3rd Edition, 2026 draft（书单96）.md"
+97,3,七、深度学习、Transformer 与 LLM,Sebastian Raschka — Build a Large Language Model (From Scratch),library_or_purchase,books/深度学习、Transformer 与 LLM/Sebastian Raschka — Build a Large Language Model (From Scratch)（书单97）.md
+98,3,七、深度学习、Transformer 与 LLM,Jay Alammar & Maarten Grootendorst — Hands-On Large Language Models,library_or_purchase,books/深度学习、Transformer 与 LLM/Jay Alammar & Maarten Grootendorst — Hands-On Large Language Models（书单98）.md
+99,3,七、深度学习、Transformer 与 LLM,"Lewis Tunstall, Leandro von Werra & Thomas Wolf — Natural Language Processing with Transformers, Revised Edition",library_or_purchase,"books/深度学习、Transformer 与 LLM/Lewis Tunstall, Leandro von Werra & Thomas Wolf — Natural Language Processing with Transformers, Revised（书单99）.md"
+100,3,七、深度学习、Transformer 与 LLM,Chip Huyen — AI Engineering: Building Applications with Foundation Models,library_or_purchase,books/深度学习、Transformer 与 LLM/Chip Huyen — AI Engineering- Building Applications with Foundation Models（书单100）.md
+101,2,七、深度学习、Transformer 与 LLM,Eugene Yan — Designing Machine Learning Systems相关公开文章合集,official_online_or_manual,books/深度学习、Transformer 与 LLM/Eugene Yan — Designing Machine Learning Systems相关公开文章合集（书单101）.md
+102,2,七、深度学习、Transformer 与 LLM,Edward Raff — Inside Deep Learning,library_or_purchase,books/深度学习、Transformer 与 LLM/Edward Raff — Inside Deep Learning（书单102）.md
+103,2,七、深度学习、Transformer 与 LLM,"François Chollet — Deep Learning with Python, 3rd Edition",library_or_purchase,"books/深度学习、Transformer 与 LLM/François Chollet — Deep Learning with Python, 3rd Edition（书单103）.md"
+104,2,七、深度学习、Transformer 与 LLM,Eli Stevens et al. — Deep Learning with PyTorch,official_online_or_manual,books/深度学习、Transformer 与 LLM/Eli Stevens et al. — Deep Learning with PyTorch（书单104）.md
+105,2,七、深度学习、Transformer 与 LLM,Seth Weidman — Deep Learning from Scratch,library_or_purchase,books/深度学习、Transformer 与 LLM/Seth Weidman — Deep Learning from Scratch（书单105）.md
+106,2,七、深度学习、Transformer 与 LLM,Ronald Kneusel — How AI Works,library_or_purchase,books/深度学习、Transformer 与 LLM/Ronald Kneusel — How AI Works（书单106）.md
+107,2,七、深度学习、Transformer 与 LLM,"Foster — Generative Deep Learning, 2nd Edition",library_or_purchase,"books/深度学习、Transformer 与 LLM/Foster — Generative Deep Learning, 2nd Edition（书单107）.md"
+108,2,七、深度学习、Transformer 与 LLM,"Denis Rothman — Transformers for Natural Language Processing, 2nd Edition",library_or_purchase,"books/深度学习、Transformer 与 LLM/Denis Rothman — Transformers for Natural Language Processing, 2nd Edition（书单108）.md"
+109,2,七、深度学习、Transformer 与 LLM,Andrej Karpathy — Neural Networks: Zero to Hero配套材料,downloaded_official,books/深度学习、Transformer 与 LLM/Andrej Karpathy — Neural Networks- Zero to Hero配套材料（书单109）.md
+110,2,七、深度学习、Transformer 与 LLM,Stanford CS336 — Language Modeling from Scratch课程材料,downloaded_official,books/深度学习、Transformer 与 LLM/Stanford CS336 — Language Modeling from Scratch课程材料（书单110）.md
+111,2,七、深度学习、Transformer 与 LLM,Stanford CS224N — NLP with Deep Learning 课程材料,downloaded_official,books/深度学习、Transformer 与 LLM/Stanford CS224N — NLP with Deep Learning 课程材料（书单111）.md
+112,2,七、深度学习、Transformer 与 LLM,Stanford CS231n — CNN/视觉课程材料,downloaded_official,books/深度学习、Transformer 与 LLM/Stanford CS231n — CNN-视觉课程材料（书单112）.md
+113,2,七、深度学习、Transformer 与 LLM,Lilian Weng — Transformer、RLHF、Agent 系列文章,downloaded_official,books/深度学习、Transformer 与 LLM/Lilian Weng — Transformer、RLHF、Agent 系列文章（书单113）.md
+114,1,七、深度学习、Transformer 与 LLM,Hands-On Generative AI with Transformers and Diffusion Models,library_or_purchase,books/深度学习、Transformer 与 LLM/Hands-On Generative AI with Transformers and Diffusion Models（书单114）.md
+115,1,七、深度学习、Transformer 与 LLM,Prompt Engineering for Generative AI — Phoenix & Taylor,library_or_purchase,books/深度学习、Transformer 与 LLM/Prompt Engineering for Generative AI — Phoenix & Taylor（书单115）.md
+116,1,七、深度学习、Transformer 与 LLM,Generative AI with LangChain — Ben Auffarth,library_or_purchase,books/深度学习、Transformer 与 LLM/Generative AI with LangChain — Ben Auffarth（书单116）.md
+117,1,七、深度学习、Transformer 与 LLM,Natural Language Processing with PyTorch — Rao & McMahan,library_or_purchase,books/深度学习、Transformer 与 LLM/Natural Language Processing with PyTorch — Rao & McMahan（书单117）.md
+118,1,七、深度学习、Transformer 与 LLM,Neural Network Methods for Natural Language Processing — Yoav Goldberg,library_or_purchase,books/深度学习、Transformer 与 LLM/Neural Network Methods for Natural Language Processing — Yoav Goldberg（书单118）.md
+119,3,八、强化学习、机器人与智能体,"Sutton & Barto — Reinforcement Learning: An Introduction, 2nd Edition",downloaded_official,"books/强化学习、机器人与智能体/Sutton & Barto — Reinforcement Learning- An Introduction, 2nd Edition（书单119）.md"
+120,3,八、强化学习、机器人与智能体,Csaba Szepesvári — Algorithms for Reinforcement Learning,downloaded_official,books/强化学习、机器人与智能体/Csaba Szepesvári — Algorithms for Reinforcement Learning（书单120）.md
+121,2,八、强化学习、机器人与智能体,"Lapan — Deep Reinforcement Learning Hands-On, 3rd Edition",library_or_purchase,"books/强化学习、机器人与智能体/Lapan — Deep Reinforcement Learning Hands-On, 3rd Edition（书单121）.md"
+122,2,八、强化学习、机器人与智能体,Maxim Lapan — Deep Reinforcement Learning Hands-On,library_or_purchase,books/强化学习、机器人与智能体/Maxim Lapan — Deep Reinforcement Learning Hands-On（书单122）.md
+123,2,八、强化学习、机器人与智能体,Bertsekas — Reinforcement Learning and Optimal Control,library_or_purchase,books/强化学习、机器人与智能体/Bertsekas — Reinforcement Learning and Optimal Control（书单123）.md
+124,2,八、强化学习、机器人与智能体,Kochenderfer et al. — Algorithms for Decision Making,downloaded_official,books/强化学习、机器人与智能体/Kochenderfer et al. — Algorithms for Decision Making（书单124）.md
+125,1,八、强化学习、机器人与智能体,Wiering & van Otterlo — Reinforcement Learning: State-of-the-Art,library_or_purchase,books/强化学习、机器人与智能体/Wiering & van Otterlo — Reinforcement Learning- State-of-the-Art（书单125）.md
+126,1,八、强化学习、机器人与智能体,Russell & Norvig — AIMA 的 agent、search、planning 部分,library_or_purchase,books/强化学习、机器人与智能体/Russell & Norvig — AIMA 的 agent、search、planning 部分（书单126）.md
+127,1,八、强化学习、机器人与智能体,Sergey Levine — Berkeley CS285 课程材料,official_online_or_manual,books/强化学习、机器人与智能体/Sergey Levine — Berkeley CS285 课程材料（书单127）.md
+128,3,九、计算机系统、体系结构与操作系统,"Bryant & O’Hallaron — Computer Systems: A Programmer’s Perspective, 3rd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Bryant & O’Hallaron — Computer Systems- A Programmer’s Perspective, 3rd Edition（书单128）.md"
+129,3,九、计算机系统、体系结构与操作系统,Remzi & Andrea Arpaci-Dusseau — Operating Systems: Three Easy Pieces,downloaded_official,books/计算机系统、体系结构与操作系统/Remzi & Andrea Arpaci-Dusseau — Operating Systems- Three Easy Pieces（书单129）.md
+130,3,九、计算机系统、体系结构与操作系统,"Silberschatz, Galvin & Gagne — Operating System Concepts, 10th Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Silberschatz, Galvin & Gagne — Operating System Concepts, 10th Edition（书单130）.md"
+131,3,九、计算机系统、体系结构与操作系统,"Andrew Tanenbaum & Herbert Bos — Modern Operating Systems, 5th Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Andrew Tanenbaum & Herbert Bos — Modern Operating Systems, 5th Edition（书单131）.md"
+132,3,九、计算机系统、体系结构与操作系统,"Patterson & Hennessy — Computer Organization and Design: RISC-V Edition, 2nd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Patterson & Hennessy — Computer Organization and Design- RISC-V Edition, 2nd Edition（书单132）.md"
+133,2,九、计算机系统、体系结构与操作系统,"Hennessy & Patterson — Computer Architecture: A Quantitative Approach, 7th Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Hennessy & Patterson — Computer Architecture- A Quantitative Approach, 7th Edition（书单133）.md"
+134,2,九、计算机系统、体系结构与操作系统,"Robert Love — Linux Kernel Development, 3rd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Robert Love — Linux Kernel Development, 3rd Edition（书单134）.md"
+135,2,九、计算机系统、体系结构与操作系统,Kerrisk — The Linux Programming Interface,library_or_purchase,books/计算机系统、体系结构与操作系统/Kerrisk — The Linux Programming Interface（书单135）.md
+136,2,九、计算机系统、体系结构与操作系统,"Bovet & Cesati — Understanding the Linux Kernel, 3rd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Bovet & Cesati — Understanding the Linux Kernel, 3rd Edition（书单136）.md"
+137,2,九、计算机系统、体系结构与操作系统,Abraham Silberschatz et al. — Operating System Concepts Essentials,library_or_purchase,books/计算机系统、体系结构与操作系统/Abraham Silberschatz et al. — Operating System Concepts Essentials（书单137）.md
+138,2,九、计算机系统、体系结构与操作系统,"Jonathan Corbet et al. — Linux Device Drivers, 3rd Edition",downloaded_official,"books/计算机系统、体系结构与操作系统/Jonathan Corbet et al. — Linux Device Drivers, 3rd Edition（书单138）.md"
+139,2,九、计算机系统、体系结构与操作系统,"No Starch Press — The Linux Command Line, 2nd Edition",downloaded_official,"books/Shell与开发工具/No Starch Press — The Linux Command Line, 2nd Edition（书单139）.md"
+140,2,九、计算机系统、体系结构与操作系统,"Brian Ward — How Linux Works, 3rd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Brian Ward — How Linux Works, 3rd Edition（书单140）.md"
+141,1,九、计算机系统、体系结构与操作系统,"Charles Petzold — Code: The Hidden Language of Computer Hardware and Software, 2nd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Charles Petzold — Code- The Hidden Language of Computer Hardware and Software, 2nd Edition（书单141）.md"
+142,1,九、计算机系统、体系结构与操作系统,"Randall Hyde — The Art of Assembly Language, 2nd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Randall Hyde — The Art of Assembly Language, 2nd Edition（书单142）.md"
+143,1,九、计算机系统、体系结构与操作系统,"Nisan & Schocken — The Elements of Computing Systems, 2nd Edition",library_or_purchase,"books/计算机系统、体系结构与操作系统/Nisan & Schocken — The Elements of Computing Systems, 2nd Edition（书单143）.md"
+144,1,九、计算机系统、体系结构与操作系统,Jonathan Bartlett — Programming from the Ground Up,downloaded_official,books/计算机系统、体系结构与操作系统/Jonathan Bartlett — Programming from the Ground Up（书单144）.md
+145,3,十、计算机网络,"Kurose & Ross — Computer Networking: A Top-Down Approach, 8th Edition",library_or_purchase,"books/计算机网络/Kurose & Ross — Computer Networking- A Top-Down Approach, 8th Edition（书单145）.md"
+146,3,十、计算机网络,"W. Richard Stevens — TCP/IP Illustrated, Volume 1, 2nd Edition",library_or_purchase,"books/计算机网络/W. Richard Stevens — TCP-IP Illustrated, Volume 1, 2nd Edition（书单146）.md"
+147,3,十、计算机网络,"Stevens, Fenner & Rudoff — UNIX Network Programming, Volume 1, 3rd Edition",library_or_purchase,"books/计算机网络/Stevens, Fenner & Rudoff — UNIX Network Programming, Volume 1, 3rd Edition（书单147）.md"
+148,3,十、计算机网络,"Olivier Bonaventure — Computer Networking: Principles, Protocols and Practice",downloaded_official,"books/计算机网络/Olivier Bonaventure — Computer Networking- Principles, Protocols and Practice（书单148）.md"
+149,2,十、计算机网络,"Peterson & Davie — Computer Networks: A Systems Approach, 6th Edition",downloaded_official,"books/计算机网络/Peterson & Davie — Computer Networks- A Systems Approach, 6th Edition（书单149）.md"
+150,2,十、计算机网络,"Andrew Tanenbaum & David Wetherall — Computer Networks, 6th Edition",library_or_purchase,"books/计算机网络/Andrew Tanenbaum & David Wetherall — Computer Networks, 6th Edition（书单150）.md"
+151,2,十、计算机网络,"Kevin Fall & Richard Stevens — TCP/IP Illustrated, Volume 1",library_or_purchase,"books/计算机网络/Kevin Fall & Richard Stevens — TCP-IP Illustrated, Volume 1（书单151）.md"
+152,2,十、计算机网络,Beej Jorgensen — Beej’s Guide to Network Programming,downloaded_official,books/计算机网络/Beej Jorgensen — Beej’s Guide to Network Programming（书单152）.md
+153,2,十、计算机网络,"Douglas Comer — Internetworking with TCP/IP, Volume 1, 6th Edition",library_or_purchase,"books/计算机网络/Douglas Comer — Internetworking with TCP-IP, Volume 1, 6th Edition（书单153）.md"
+154,2,十、计算机网络,Michael Donahoo & Kenneth Calvert — TCP/IP Sockets in C,library_or_purchase,books/计算机网络/Michael Donahoo & Kenneth Calvert — TCP-IP Sockets in C（书单154）.md
+155,1,十、计算机网络,"Radia Perlman — Interconnections, 2nd Edition",library_or_purchase,"books/计算机网络/Radia Perlman — Interconnections, 2nd Edition（书单155）.md"
+156,1,十、计算机网络,"Rich Stevens — Advanced Programming in the UNIX Environment, 3rd Edition",library_or_purchase,"books/计算机网络/Rich Stevens — Advanced Programming in the UNIX Environment, 3rd Edition（书单156）.md"
+157,1,十、计算机网络,"Chris Sanders — Practical Packet Analysis, 3rd Edition",library_or_purchase,"books/计算机网络/Chris Sanders — Practical Packet Analysis, 3rd Edition（书单157）.md"
+158,1,十、计算机网络,James Kurose — Wireshark Labs 配套资料,downloaded_official,books/计算机网络/James Kurose — Wireshark Labs 配套资料（书单158）.md
+159,3,十一、数据库与数据工程,"Ramakrishnan & Gehrke — Database Management Systems, 3rd Edition",library_or_purchase,"books/数据库与数据工程/Ramakrishnan & Gehrke — Database Management Systems, 3rd Edition（书单159）.md"
+160,3,十一、数据库与数据工程,"Silberschatz, Korth & Sudarshan — Database System Concepts, 7th Edition",library_or_purchase,"books/数据库与数据工程/Silberschatz, Korth & Sudarshan — Database System Concepts, 7th Edition（书单160）.md"
+161,3,十一、数据库与数据工程,"Garcia-Molina, Ullman & Widom — Database Systems: The Complete Book, 2nd Edition",library_or_purchase,"books/数据库与数据工程/Garcia-Molina, Ullman & Widom — Database Systems- The Complete Book, 2nd Edition（书单161）.md"
+162,3,十一、数据库与数据工程,Kleppmann — Designing Data-Intensive Applications,library_or_purchase,books/数据库与数据工程/Kleppmann — Designing Data-Intensive Applications（书单162）.md
+163,3,十一、数据库与数据工程,Alex Petrov — Database Internals,library_or_purchase,books/数据库与数据工程/Alex Petrov — Database Internals（书单163）.md
+164,2,十一、数据库与数据工程,Hector Garcia-Molina et al. — Database Systems: The Complete Book,library_or_purchase,books/数据库与数据工程/Hector Garcia-Molina et al. — Database Systems- The Complete Book（书单164）.md
+165,2,十一、数据库与数据工程,"Joe Hellerstein & Michael Stonebraker — Readings in Database Systems, 5th Edition",downloaded_official,"books/数据库与数据工程/Joe Hellerstein & Michael Stonebraker — Readings in Database Systems, 5th Edition（书单165）.md"
+166,2,十一、数据库与数据工程,Markus Winand — SQL Performance Explained,library_or_purchase,books/数据库与数据工程/Markus Winand — SQL Performance Explained（书单166）.md
+167,2,十一、数据库与数据工程,"Anthony DeBarros — Practical SQL, 2nd Edition",library_or_purchase,"books/数据库与数据工程/Anthony DeBarros — Practical SQL, 2nd Edition（书单167）.md"
+168,2,十一、数据库与数据工程,"Alan Beaulieu — Learning SQL, 3rd Edition",library_or_purchase,"books/数据库与数据工程/Alan Beaulieu — Learning SQL, 3rd Edition（书单168）.md"
+169,2,十一、数据库与数据工程,"Bill Karwin — SQL Antipatterns, Volume 1",library_or_purchase,"books/数据库与数据工程/Bill Karwin — SQL Antipatterns, Volume 1（书单169）.md"
+170,2,十一、数据库与数据工程,"Use the Index, Luke! — Markus Winand",official_online_or_manual,"books/数据库与数据工程/Use the Index, Luke! — Markus Winand（书单170）.md"
+171,1,十一、数据库与数据工程,"Martin Kleppmann — Designing Data-Intensive Applications, 2nd Edition (如果正式出版，优先新版)",library_or_purchase,"books/数据库与数据工程/Martin Kleppmann — Designing Data-Intensive Applications, 2nd Edition（如果正式出版，优先新版）（书单171）.md"
+172,1,十一、数据库与数据工程,Reis & Housley — Fundamentals of Data Engineering,library_or_purchase,books/数据库与数据工程/Reis & Housley — Fundamentals of Data Engineering（书单172）.md
+173,1,十一、数据库与数据工程,"Joe Celko — SQL for Smarties, 5th Edition",library_or_purchase,"books/数据库与数据工程/Joe Celko — SQL for Smarties, 5th Edition（书单173）.md"
+174,1,十一、数据库与数据工程,PostgreSQL 官方文档,downloaded_official,books/数据库与数据工程/PostgreSQL 官方文档（书单174）.md
+175,3,十二、Rust,"Klabnik, Nichols & Krycho — The Rust Programming Language, Rust 2024 Edition",downloaded_official,"books/Rust/Klabnik, Nichols & Krycho — The Rust Programming Language, Rust 2024 Edition（书单175）.md"
+176,3,十二、Rust,Jon Gjengset — Rust for Rustaceans,library_or_purchase,books/Rust/Jon Gjengset — Rust for Rustaceans（书单176）.md
+177,3,十二、Rust,"Blandy, Orendorff & Tindall — Programming Rust, 2nd Edition",library_or_purchase,"books/Rust/Blandy, Orendorff & Tindall — Programming Rust, 2nd Edition（书单177）.md"
+178,3,十二、Rust,Mara Bos — Rust Atomics and Locks,downloaded_official,books/Rust/Mara Bos — Rust Atomics and Locks（书单178）.md
+179,3,十二、Rust,Luca Palmieri — Zero To Production In Rust,library_or_purchase,books/Rust/Luca Palmieri — Zero To Production In Rust（书单179）.md
+180,2,十二、Rust,Tim McNamara — Rust in Action,library_or_purchase,books/Rust/Tim McNamara — Rust in Action（书单180）.md
+181,2,十二、Rust,"Maxwell Flitton — Rust Web Programming, 2nd Edition",library_or_purchase,"books/Rust/Maxwell Flitton — Rust Web Programming, 2nd Edition（书单181）.md"
+182,2,十二、Rust,Herbert Wolverson — Hands-on Rust,library_or_purchase,books/Rust/Herbert Wolverson — Hands-on Rust（书单182）.md
+183,2,十二、Rust,Prabhu Eshwarla — Practical System Programming for Rust Developers,library_or_purchase,books/Rust/Prabhu Eshwarla — Practical System Programming for Rust Developers（书单183）.md
+184,2,十二、Rust,"Claus Matzinger — Rust Programming Cookbook, 2nd Edition",library_or_purchase,"books/Rust/Claus Matzinger — Rust Programming Cookbook, 2nd Edition（书单184）.md"
+185,2,十二、Rust,Brenden Matthews — Code Like a Pro in Rust,library_or_purchase,books/Rust/Brenden Matthews — Code Like a Pro in Rust（书单185）.md
+186,2,十二、Rust,Jim Blandy — Programming Rust,library_or_purchase,books/Rust/Jim Blandy — Programming Rust（书单186）.md
+187,1,十二、Rust,Command-Line Rust — Ken Youens-Clark,library_or_purchase,books/Rust/Command-Line Rust — Ken Youens-Clark（书单187）.md
+188,1,十二、Rust,Creative Projects for Rust Programmers — Carlo Milanesi,library_or_purchase,books/Rust/Creative Projects for Rust Programmers — Carlo Milanesi（书单188）.md
+189,1,十二、Rust,Rust API Guidelines,downloaded_official,books/Rust/Rust API Guidelines（书单189）.md
+190,1,十二、Rust,Rustonomicon,downloaded_official,books/Rust/Rustonomicon（书单190）.md
+191,1,十二、Rust,Rust Reference,downloaded_official,books/Rust/Rust Reference（书单191）.md
+192,1,十二、Rust,Async Rust Book,downloaded_official,books/Rust/Async Rust Book（书单192）.md
+193,1,十二、Rust,Comprehensive Rust by Google,downloaded_official,books/Rust/Comprehensive Rust by Google（书单193）.md
+194,1,十二、Rust,Rustlings 练习,downloaded_official,books/Rust/Rustlings 练习（书单194）.md
+195,3,十三、C++与现代工程语言,"Bjarne Stroustrup — A Tour of C++, 3rd Edition",library_or_purchase,"books/C++与现代工程语言/Bjarne Stroustrup — A Tour of C++, 3rd Edition（书单195）.md"
+196,3,十三、C++与现代工程语言,Scott Meyers — Effective Modern C++,library_or_purchase,books/C++与现代工程语言/Scott Meyers — Effective Modern C++（书单196）.md
+197,3,十三、C++与现代工程语言,"Stanley Lippman et al. — C++ Primer, 5th Edition",library_or_purchase,"books/C++与现代工程语言/Stanley Lippman et al. — C++ Primer, 5th Edition（书单197）.md"
+198,2,十三、C++与现代工程语言,"Bjarne Stroustrup — The C++ Programming Language, 4th Edition",library_or_purchase,"books/C++与现代工程语言/Bjarne Stroustrup — The C++ Programming Language, 4th Edition（书单198）.md"
+199,2,十三、C++与现代工程语言,Nicolai Josuttis — C++20: The Complete Guide,library_or_purchase,books/C++与现代工程语言/Nicolai Josuttis — C++20- The Complete Guide（书单199）.md
+200,2,十三、C++与现代工程语言,"Anthony Williams — C++ Concurrency in Action, 2nd Edition",library_or_purchase,"books/C++与现代工程语言/Anthony Williams — C++ Concurrency in Action, 2nd Edition（书单200）.md"
+201,2,十三、C++与现代工程语言,Andrei Alexandrescu — Modern C++ Design,library_or_purchase,books/C++与现代工程语言/Andrei Alexandrescu — Modern C++ Design（书单201）.md
+202,1,十三、C++与现代工程语言,"Marc Gregoire — Professional C++, 6th Edition",downloaded_official,"books/C++与现代工程语言/Marc Gregoire — Professional C++, 6th Edition（书单202）.md"
+203,1,十三、C++与现代工程语言,"David Vandevoorde et al. — C++ Templates, 2nd Edition",library_or_purchase,"books/C++与现代工程语言/David Vandevoorde et al. — C++ Templates, 2nd Edition（书单203）.md"
+204,1,十三、C++与现代工程语言,Jason Turner — C++ Best Practices,library_or_purchase,books/C++与现代工程语言/Jason Turner — C++ Best Practices（书单204）.md
+205,3,十四、编译器、语言理论与程序设计语言,"Aho, Lam, Sethi & Ullman — Compilers: Principles, Techniques, and Tools, 2nd Edition",library_or_purchase,"books/编译器、语言理论与程序设计语言/Aho, Lam, Sethi & Ullman — Compilers- Principles, Techniques, and Tools, 2nd Edition（书单205）.md"
+206,3,十四、编译器、语言理论与程序设计语言,Robert Nystrom — Crafting Interpreters,downloaded_official,books/编译器、语言理论与程序设计语言/Robert Nystrom — Crafting Interpreters（书单206）.md
+207,3,十四、编译器、语言理论与程序设计语言,Benjamin Pierce — Types and Programming Languages,library_or_purchase,books/编译器、语言理论与程序设计语言/Benjamin Pierce — Types and Programming Languages（书单207）.md
+208,2,十四、编译器、语言理论与程序设计语言,Andrew Appel — Modern Compiler Implementation in C,library_or_purchase,books/编译器、语言理论与程序设计语言/Andrew Appel — Modern Compiler Implementation in C（书单208）.md
+209,2,十四、编译器、语言理论与程序设计语言,"Cooper & Torczon — Engineering a Compiler, 3rd Edition",downloaded_official,"books/编译器、语言理论与程序设计语言/Cooper & Torczon — Engineering a Compiler, 3rd Edition（书单209）.md"
+210,2,十四、编译器、语言理论与程序设计语言,Thorsten Ball — Writing an Interpreter in Go,library_or_purchase,books/编译器、语言理论与程序设计语言/Thorsten Ball — Writing an Interpreter in Go（书单210）.md
+211,2,十四、编译器、语言理论与程序设计语言,Thorsten Ball — Writing a Compiler in Go,library_or_purchase,books/编译器、语言理论与程序设计语言/Thorsten Ball — Writing a Compiler in Go（书单211）.md
+212,2,十四、编译器、语言理论与程序设计语言,"Michael Scott — Programming Language Pragmatics, 4th Edition",library_or_purchase,"books/编译器、语言理论与程序设计语言/Michael Scott — Programming Language Pragmatics, 4th Edition（书单212）.md"
+213,2,十四、编译器、语言理论与程序设计语言,Bob Nystrom — Crafting Interpreters,downloaded_official,books/编译器、语言理论与程序设计语言/Bob Nystrom — Crafting Interpreters（书单213）.md
+214,1,十四、编译器、语言理论与程序设计语言,"Friedman & Felleisen — The Little Schemer, 4th Edition",library_or_purchase,"books/编译器、语言理论与程序设计语言/Friedman & Felleisen — The Little Schemer, 4th Edition（书单214）.md"
+215,1,十四、编译器、语言理论与程序设计语言,"Abelson & Sussman — Structure and Interpretation of Computer Programs, 2nd Edition",downloaded_official,"books/编译器、语言理论与程序设计语言/Abelson & Sussman — Structure and Interpretation of Computer Programs, 2nd Edition（书单215）.md"
+216,1,十四、编译器、语言理论与程序设计语言,Harper — Practical Foundations for Programming Languages,official_online_or_manual,books/编译器、语言理论与程序设计语言/Harper — Practical Foundations for Programming Languages（书单216）.md
+217,1,十四、编译器、语言理论与程序设计语言,Pierce et al. — Software Foundations,downloaded_official,books/编译器、语言理论与程序设计语言/Pierce et al. — Software Foundations（书单217）.md
+218,3,十五、分布式系统与云计算,Martin Kleppmann — Designing Data-Intensive Applications,library_or_purchase,books/分布式系统与云计算/Martin Kleppmann — Designing Data-Intensive Applications（书单218）.md
+219,3,十五、分布式系统与云计算,"Tanenbaum & van Steen — Distributed Systems, 4th Edition",official_online_or_manual,"books/分布式系统与云计算/Tanenbaum & van Steen — Distributed Systems, 4th Edition（书单219）.md"
+220,3,十五、分布式系统与云计算,Maarten van Steen — Distributed Systems,official_online_or_manual,books/分布式系统与云计算/Maarten van Steen — Distributed Systems（书单220）.md
+221,3,十五、分布式系统与云计算,"Brendan Burns — Designing Distributed Systems, 2nd Edition",official_online_or_manual,"books/分布式系统与云计算/Brendan Burns — Designing Distributed Systems, 2nd Edition（书单221）.md"
+222,2,十五、分布式系统与云计算,"Coulouris et al. — Distributed Systems: Concepts and Design, 5th Edition",library_or_purchase,"books/分布式系统与云计算/Coulouris et al. — Distributed Systems- Concepts and Design, 5th Edition（书单222）.md"
+223,2,十五、分布式系统与云计算,"Burns, Beda & Hightower — Kubernetes: Up & Running, 3rd Edition",library_or_purchase,"books/分布式系统与云计算/Burns, Beda & Hightower — Kubernetes- Up & Running, 3rd Edition（书单223）.md"
+224,2,十五、分布式系统与云计算,Kelsey Hightower et al. — Kubernetes: Up and Running,library_or_purchase,books/分布式系统与云计算/Kelsey Hightower et al. — Kubernetes- Up and Running（书单224）.md
+225,2,十五、分布式系统与云计算,"Sam Newman — Building Microservices, 2nd Edition",library_or_purchase,"books/分布式系统与云计算/Sam Newman — Building Microservices, 2nd Edition（书单225）.md"
+226,2,十五、分布式系统与云计算,Chris Richardson — Microservices Patterns,library_or_purchase,books/分布式系统与云计算/Chris Richardson — Microservices Patterns（书单226）.md
+227,2,十五、分布式系统与云计算,Kleppmann et al. — distributed systems lecture notes,downloaded_official,books/分布式系统与云计算/Kleppmann et al. — distributed systems lecture notes（书单227）.md
+228,1,十五、分布式系统与云计算,"John Ousterhout — A Philosophy of Software Design, 2nd Edition",library_or_purchase,"books/分布式系统与云计算/John Ousterhout — A Philosophy of Software Design, 2nd Edition（书单228）.md"
+229,1,十五、分布式系统与云计算,Mikito Takada — Distributed Systems for Fun and Profit,downloaded_official,books/分布式系统与云计算/Mikito Takada — Distributed Systems for Fun and Profit（书单229）.md
+230,1,十五、分布式系统与云计算,Brendan Burns — Designing Distributed Systems,downloaded_official,books/分布式系统与云计算/Brendan Burns — Designing Distributed Systems（书单230）.md
+231,3,十六、软件工程与代码质量,Robert C. Martin — Clean Code,library_or_purchase,books/软件工程与代码质量/Robert C. Martin — Clean Code（书单231）.md
+232,3,十六、软件工程与代码质量,"Martin Fowler — Refactoring, 2nd Edition",library_or_purchase,"books/软件工程与代码质量/Martin Fowler — Refactoring, 2nd Edition（书单232）.md"
+233,3,十六、软件工程与代码质量,"David Thomas & Andrew Hunt — The Pragmatic Programmer, 20th Anniversary Edition",library_or_purchase,"books/软件工程与代码质量/David Thomas & Andrew Hunt — The Pragmatic Programmer, 20th Anniversary Edition（书单233）.md"
+234,3,十六、软件工程与代码质量,"John Ousterhout — A Philosophy of Software Design, 2nd Edition",library_or_purchase,"books/软件工程与代码质量/John Ousterhout — A Philosophy of Software Design, 2nd Edition（书单234）.md"
+235,3,十六、软件工程与代码质量,"Steve McConnell — Code Complete, 2nd Edition",library_or_purchase,"books/软件工程与代码质量/Steve McConnell — Code Complete, 2nd Edition（书单235）.md"
+236,2,十六、软件工程与代码质量,Robert C. Martin — Clean Architecture,library_or_purchase,books/软件工程与代码质量/Robert C. Martin — Clean Architecture（书单236）.md
+237,2,十六、软件工程与代码质量,Eric Evans — Domain-Driven Design,library_or_purchase,books/软件工程与代码质量/Eric Evans — Domain-Driven Design（书单237）.md
+238,2,十六、软件工程与代码质量,Kent Beck — Test-Driven Development: By Example,library_or_purchase,books/软件工程与代码质量/Kent Beck — Test-Driven Development- By Example（书单238）.md
+239,2,十六、软件工程与代码质量,Michael Feathers — Working Effectively with Legacy Code,library_or_purchase,books/软件工程与代码质量/Michael Feathers — Working Effectively with Legacy Code（书单239）.md
+240,2,十六、软件工程与代码质量,Gerard Meszaros — xUnit Test Patterns,library_or_purchase,books/软件工程与代码质量/Gerard Meszaros — xUnit Test Patterns（书单240）.md
+241,2,十六、软件工程与代码质量,Titus Winters et al. — Software Engineering at Google,downloaded_official,books/软件工程与代码质量/Titus Winters et al. — Software Engineering at Google（书单241）.md
+242,2,十六、软件工程与代码质量,Chris Hadfield? 不，是 Pete Goodliffe — Code Craft,library_or_purchase,books/软件工程与代码质量/Chris Hadfield- 不，是 Pete Goodliffe — Code Craft（书单242）.md
+243,1,十六、软件工程与代码质量,Gene Kim et al. — The Phoenix Project,library_or_purchase,books/软件工程与代码质量/Gene Kim et al. — The Phoenix Project（书单243）.md
+244,1,十六、软件工程与代码质量,Nicole Forsgren et al. — Accelerate,library_or_purchase,books/软件工程与代码质量/Nicole Forsgren et al. — Accelerate（书单244）.md
+245,1,十六、软件工程与代码质量,Jez Humble & David Farley — Continuous Delivery,library_or_purchase,books/软件工程与代码质量/Jez Humble & David Farley — Continuous Delivery（书单245）.md
+246,1,十六、软件工程与代码质量,"Michael Nygard — Release It!, 2nd Edition",library_or_purchase,"books/软件工程与代码质量/Michael Nygard — Release It!, 2nd Edition（书单246）.md"
+247,3,十七、系统设计与架构,"Alex Xu — System Design Interview, Volume 1",library_or_purchase,"books/系统设计面试/Alex Xu — System Design Interview, Volume 1（书单247）.md"
+248,3,十七、系统设计与架构,"Alex Xu & Sahn Lam — System Design Interview, Volume 2",library_or_purchase,"books/系统设计面试/Alex Xu & Sahn Lam — System Design Interview, Volume 2（书单248）.md"
+249,3,十七、系统设计与架构,Martin Kleppmann — Designing Data-Intensive Applications,library_or_purchase,books/系统设计与架构/Martin Kleppmann — Designing Data-Intensive Applications（书单249）.md
+250,3,十七、系统设计与架构,"Mark Richards & Neal Ford — Fundamentals of Software Architecture, 2nd Edition",library_or_purchase,"books/系统设计与架构/Mark Richards & Neal Ford — Fundamentals of Software Architecture, 2nd Edition（书单250）.md"
+251,2,十七、系统设计与架构,"Len Bass et al. — Software Architecture in Practice, 4th Edition",library_or_purchase,"books/系统设计与架构/Len Bass et al. — Software Architecture in Practice, 4th Edition（书单251）.md"
+252,2,十七、系统设计与架构,Martin Fowler — Patterns of Enterprise Application Architecture,library_or_purchase,books/系统设计与架构/Martin Fowler — Patterns of Enterprise Application Architecture（书单252）.md
+253,2,十七、系统设计与架构,Gamma et al. — Design Patterns,library_or_purchase,books/系统设计与架构/Gamma et al. — Design Patterns（书单253）.md
+254,2,十七、系统设计与架构,Eric Evans — Domain-Driven Design,library_or_purchase,books/系统设计与架构/Eric Evans — Domain-Driven Design（书单254）.md
+255,2,十七、系统设计与架构,"Sam Newman — Building Microservices, 2nd Edition",library_or_purchase,"books/系统设计与架构/Sam Newman — Building Microservices, 2nd Edition（书单255）.md"
+256,2,十七、系统设计与架构,Vaughn Vernon — Implementing Domain-Driven Design,library_or_purchase,books/系统设计与架构/Vaughn Vernon — Implementing Domain-Driven Design（书单256）.md
+257,1,十七、系统设计与架构,Chris Richardson — Microservices Patterns,library_or_purchase,books/系统设计与架构/Chris Richardson — Microservices Patterns（书单257）.md
+258,1,十七、系统设计与架构,"Michael Nygard — Release It!, 2nd Edition",library_or_purchase,"books/系统设计与架构/Michael Nygard — Release It!, 2nd Edition（书单258）.md"
+259,1,十七、系统设计与架构,Robert Nystrom — Game Programming Patterns,downloaded_official,books/系统设计与架构/Robert Nystrom — Game Programming Patterns（书单259）.md
+260,3,十八、安全与逆向工程,"Ross Anderson — Security Engineering, 3rd Edition",downloaded_official,"books/安全与逆向工程/Ross Anderson — Security Engineering, 3rd Edition（书单260）.md"
+261,3,十八、安全与逆向工程,Michael Sikorski & Andrew Honig — Practical Malware Analysis,library_or_purchase,books/逆向分析与内存安全/Michael Sikorski & Andrew Honig — Practical Malware Analysis（书单261）.md
+262,3,十八、安全与逆向工程,"Jon Erickson — Hacking: The Art of Exploitation, 2nd Edition",library_or_purchase,"books/逆向分析与内存安全/Jon Erickson — Hacking- The Art of Exploitation, 2nd Edition（书单262）.md"
+263,3,十八、安全与逆向工程,"Dafydd Stuttard & Marcus Pinto — The Web Application Hacker’s Handbook, 2nd Edition",library_or_purchase,"books/安全与逆向工程/Dafydd Stuttard & Marcus Pinto — The Web Application Hacker’s Handbook, 2nd Edition（书单263）.md"
+264,2,十八、安全与逆向工程,Michal Zalewski — The Tangled Web,library_or_purchase,books/安全与逆向工程/Michal Zalewski — The Tangled Web（书单264）.md
+265,2,十八、安全与逆向工程,Georgia Weidman — Penetration Testing,library_or_purchase,books/安全与逆向工程/Georgia Weidman — Penetration Testing（书单265）.md
+266,2,十八、安全与逆向工程,"Jean-Philippe Aumasson — Serious Cryptography, 2nd Edition",library_or_purchase,"books/密码学/Jean-Philippe Aumasson — Serious Cryptography, 2nd Edition（书单266）.md"
+267,2,十八、安全与逆向工程,"Ferguson, Schneier & Kohno — Cryptography Engineering",library_or_purchase,"books/密码学/Ferguson, Schneier & Kohno — Cryptography Engineering（书单267）.md"
+268,2,十八、安全与逆向工程,"Katz & Lindell — Introduction to Modern Cryptography, 3rd Edition",library_or_purchase,"books/密码学/Katz & Lindell — Introduction to Modern Cryptography, 3rd Edition（书单268）.md"
+269,2,十八、安全与逆向工程,Eldad Eilam — Reversing: Secrets of Reverse Engineering,library_or_purchase,books/逆向分析与内存安全/Eldad Eilam — Reversing- Secrets of Reverse Engineering（书单269）.md
+270,2,十八、安全与逆向工程,Bruce Dang et al. — Practical Reverse Engineering,library_or_purchase,books/逆向分析与内存安全/Bruce Dang et al. — Practical Reverse Engineering（书单270）.md
+271,2,十八、安全与逆向工程,"Chris Eagle — The IDA Pro Book, 2nd Edition",library_or_purchase,"books/逆向分析与内存安全/Chris Eagle — The IDA Pro Book, 2nd Edition（书单271）.md"
+272,1,十八、安全与逆向工程,PortSwigger Web Security Academy,official_online_or_manual,books/安全与逆向工程/PortSwigger Web Security Academy（书单272）.md
+273,1,十八、安全与逆向工程,OWASP Web Security Testing Guide,downloaded_official,books/安全与逆向工程/OWASP Web Security Testing Guide（书单273）.md
+274,1,十八、安全与逆向工程,MITRE ATT&CK documentation,downloaded_official,books/安全与逆向工程/MITRE ATT&CK documentation（书单274）.md
+275,3,十九、Python 与数据科学,"Luciano Ramalho — Fluent Python, 2nd Edition",library_or_purchase,"books/Python 与数据科学/Luciano Ramalho — Fluent Python, 2nd Edition（书单275）.md"
+276,3,十九、Python 与数据科学,"Brett Slatkin — Effective Python, 3rd Edition",library_or_purchase,"books/Python 与数据科学/Brett Slatkin — Effective Python, 3rd Edition（书单276）.md"
+277,3,十九、Python 与数据科学,David Beazley — Python Distilled,library_or_purchase,books/Python 与数据科学/David Beazley — Python Distilled（书单277）.md
+278,3,十九、Python 与数据科学,"Wes McKinney — Python for Data Analysis, 3rd Edition 在线版",official_online_or_manual,"books/Python 与数据科学/Wes McKinney — Python for Data Analysis, 3rd Edition 在线版（书单278）.md"
+279,2,十九、Python 与数据科学,"Matthes — Python Crash Course, 3rd Edition",library_or_purchase,"books/Python 与数据科学/Matthes — Python Crash Course, 3rd Edition（书单279）.md"
+280,2,十九、Python 与数据科学,"David Beazley & Brian Jones — Python Cookbook, 3rd Edition",library_or_purchase,"books/Python 与数据科学/David Beazley & Brian Jones — Python Cookbook, 3rd Edition（书单280）.md"
+281,2,十九、Python 与数据科学,"Harry Percival — Test-Driven Development with Python, 2nd Edition",downloaded_official,"books/Python 与数据科学/Harry Percival — Test-Driven Development with Python, 2nd Edition（书单281）.md"
+282,2,十九、Python 与数据科学,"Jake VanderPlas — Python Data Science Handbook, 2nd Edition",downloaded_official,"books/Python 与数据科学/Jake VanderPlas — Python Data Science Handbook, 2nd Edition（书单282）.md"
+283,2,十九、Python 与数据科学,"Joel Grus — Data Science from Scratch, 2nd Edition",library_or_purchase,"books/Python 与数据科学/Joel Grus — Data Science from Scratch, 2nd Edition（书单283）.md"
+284,2,十九、Python 与数据科学,François Chollet — Deep Learning with Python,library_or_purchase,books/Python 与数据科学/François Chollet — Deep Learning with Python（书单284）.md
+285,1,十九、Python 与数据科学,Serious Python — Julien Danjou,library_or_purchase,books/Python 与数据科学/Serious Python — Julien Danjou（书单285）.md
+286,1,十九、Python 与数据科学,Robust Python — Patrick Viafore,library_or_purchase,books/Python 与数据科学/Robust Python — Patrick Viafore（书单286）.md
+287,1,十九、Python 与数据科学,Architecture Patterns with Python — Percival & Gregory,downloaded_official,books/Python 与数据科学/Architecture Patterns with Python — Percival & Gregory（书单287）.md
+288,1,十九、Python 与数据科学,"High Performance Python — Gorelick & Ozsvald, 2nd Edition",library_or_purchase,"books/Python 与数据科学/High Performance Python — Gorelick & Ozsvald, 2nd Edition（书单288）.md"
+289,3,二十、Git、Linux、Shell 与开发工具,"Scott Chacon & Ben Straub — Pro Git, 2nd Edition",downloaded_official,"books/Git、Linux、Shell 与开发工具/Scott Chacon & Ben Straub — Pro Git, 2nd Edition（书单289）.md"
+290,3,二十、Git、Linux、Shell 与开发工具,"William Shotts — The Linux Command Line, 2nd Edition",downloaded_official,"books/Shell与开发工具/William Shotts — The Linux Command Line, 2nd Edition（书单290）.md"
+291,3,二十、Git、Linux、Shell 与开发工具,"Brian Ward — How Linux Works, 3rd Edition",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Brian Ward — How Linux Works, 3rd Edition（书单291）.md"
+292,2,二十、Git、Linux、Shell 与开发工具,Julia Evans — How Git Works,library_or_purchase,books/Git、Linux、Shell 与开发工具/Julia Evans — How Git Works（书单292）.md
+293,2,二十、Git、Linux、Shell 与开发工具,Julia Evans — Bite Size Bash,library_or_purchase,books/Git、Linux、Shell 与开发工具/Julia Evans — Bite Size Bash（书单293）.md
+294,2,二十、Git、Linux、Shell 与开发工具,"Sobell — A Practical Guide to Linux Commands, Editors, and Shell Programming, 4th Edition",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Sobell — A Practical Guide to Linux Commands, Editors, and Shell Programming, 4th Edition（书单294）.md"
+295,2,二十、Git、Linux、Shell 与开发工具,"Cameron Newham — Learning the bash Shell, 3rd Edition",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Cameron Newham — Learning the bash Shell, 3rd Edition（书单295）.md"
+296,2,二十、Git、Linux、Shell 与开发工具,Robbins & Beebe — Classic Shell Scripting,library_or_purchase,books/Git、Linux、Shell 与开发工具/Robbins & Beebe — Classic Shell Scripting（书单296）.md
+297,2,二十、Git、Linux、Shell 与开发工具,Shotts — The Linux Command Line,downloaded_official,books/Shell与开发工具/Shotts — The Linux Command Line（书单297）.md
+298,1,二十、Git、Linux、Shell 与开发工具,"Vim — Practical Vim, 2nd Edition",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Vim — Practical Vim, 2nd Edition（书单298）.md"
+299,1,二十、Git、Linux、Shell 与开发工具,"Docker — Nigel Poulton, Docker Deep Dive",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Docker — Nigel Poulton, Docker Deep Dive（书单299）.md"
+300,1,二十、Git、Linux、Shell 与开发工具,"Docker — Mouat, Using Docker",library_or_purchase,"books/Git、Linux、Shell 与开发工具/Docker — Mouat, Using Docker（书单300）.md"
+301,3,二十一、加密货币、量化交易与金融,"Andreas Antonopoulos — Mastering Bitcoin, 3rd Edition",downloaded_official,"books/区块链协议/Andreas Antonopoulos — Mastering Bitcoin, 3rd Edition（书单301）.md"
+302,3,二十一、加密货币、量化交易与金融,Andreas Antonopoulos & Gavin Wood — Mastering Ethereum,downloaded_official,books/区块链协议/Andreas Antonopoulos & Gavin Wood — Mastering Ethereum（书单302）.md
+303,3,二十一、加密货币、量化交易与金融,Ernest Chan — Algorithmic Trading,library_or_purchase,books/量化金融与市场机制/Ernest Chan — Algorithmic Trading（书单303）.md
+304,3,二十一、加密货币、量化交易与金融,"Ernest Chan — Quantitative Trading, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Ernest Chan — Quantitative Trading, 2nd Edition（书单304）.md"
+305,3,二十一、加密货币、量化交易与金融,Marcos López de Prado — Advances in Financial Machine Learning,library_or_purchase,books/量化金融与市场机制/Marcos López de Prado — Advances in Financial Machine Learning（书单305）.md
+306,2,二十一、加密货币、量化交易与金融,Yves Hilpisch — Python for Algorithmic Trading,library_or_purchase,books/量化金融与市场机制/Yves Hilpisch — Python for Algorithmic Trading（书单306）.md
+307,2,二十一、加密货币、量化交易与金融,"Yves Hilpisch — Python for Finance, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Yves Hilpisch — Python for Finance, 2nd Edition（书单307）.md"
+308,2,二十一、加密货币、量化交易与金融,"Stefan Jansen — Machine Learning for Algorithmic Trading, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Stefan Jansen — Machine Learning for Algorithmic Trading, 2nd Edition（书单308）.md"
+309,2,二十一、加密货币、量化交易与金融,David Aronson — Evidence-Based Technical Analysis,library_or_purchase,books/量化金融与市场机制/David Aronson — Evidence-Based Technical Analysis（书单309）.md
+310,2,二十一、加密货币、量化交易与金融,Robert Carver — Systematic Trading,library_or_purchase,books/量化金融与市场机制/Robert Carver — Systematic Trading（书单310）.md
+311,2,二十一、加密货币、量化交易与金融,Robert Kissell — The Science of Algorithmic Trading and Portfolio Management,downloaded_official,books/量化金融与市场机制/Robert Kissell — The Science of Algorithmic Trading and Portfolio Management（书单311）.md
+312,2,二十一、加密货币、量化交易与金融,"John Hull — Options, Futures, and Other Derivatives, 11th Edition",library_or_purchase,"books/量化金融与市场机制/John Hull — Options, Futures, and Other Derivatives, 11th Edition（书单312）.md"
+313,2,二十一、加密货币、量化交易与金融,Larry Harris — Trading and Exchanges,library_or_purchase,books/量化金融与市场机制/Larry Harris — Trading and Exchanges（书单313）.md
+314,2,二十一、加密货币、量化交易与金融,"Grinold & Kahn — Active Portfolio Management, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Grinold & Kahn — Active Portfolio Management, 2nd Edition（书单314）.md"
+315,2,二十一、加密货币、量化交易与金融,Antti Ilmanen — Expected Returns,library_or_purchase,books/量化金融与市场机制/Antti Ilmanen — Expected Returns（书单315）.md
+316,1,二十一、加密货币、量化交易与金融,"Perry Kaufman — Trading Systems and Methods, 6th Edition",library_or_purchase,"books/量化金融与市场机制/Perry Kaufman — Trading Systems and Methods, 6th Edition（书单316）.md"
+317,1,二十一、加密货币、量化交易与金融,Barry Johnson — Algorithmic Trading and DMA,library_or_purchase,books/量化金融与市场机制/Barry Johnson — Algorithmic Trading and DMA（书单317）.md
+318,1,二十一、加密货币、量化交易与金融,"Paul Wilmott — Paul Wilmott Introduces Quantitative Finance, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Paul Wilmott — Paul Wilmott Introduces Quantitative Finance, 2nd Edition（书单318）.md"
+319,1,二十一、加密货币、量化交易与金融,"Narang — Inside the Black Box, 2nd Edition",library_or_purchase,"books/量化金融与市场机制/Narang — Inside the Black Box, 2nd Edition（书单319）.md"
+320,1,二十一、加密货币、量化交易与金融,Chan — Machine Trading,library_or_purchase,books/量化金融与市场机制/Chan — Machine Trading（书单320）.md
+321,3,二十二、技术英语、论文与研究能力,"Justin Zobel — Writing for Computer Science, 3rd Edition",library_or_purchase,"books/技术英语、论文与研究能力/Justin Zobel — Writing for Computer Science, 3rd Edition（书单321）.md"
+322,3,二十二、技术英语、论文与研究能力,"Wayne Booth et al. — The Craft of Research, 5th Edition",library_or_purchase,"books/技术英语、论文与研究能力/Wayne Booth et al. — The Craft of Research, 5th Edition（书单322）.md"
+323,3,二十二、技术英语、论文与研究能力,Joshua Schimel — Writing Science,library_or_purchase,books/技术英语、论文与研究能力/Joshua Schimel — Writing Science（书单323）.md
+324,2,二十二、技术英语、论文与研究能力,"Gerald Graff & Cathy Birkenstein — They Say / I Say, 6th Edition",library_or_purchase,"books/技术英语、论文与研究能力/Gerald Graff & Cathy Birkenstein — They Say - I Say, 6th Edition（书单324）.md"
+325,2,二十二、技术英语、论文与研究能力,"Alley — The Craft of Scientific Writing, 4th Edition",library_or_purchase,"books/技术英语、论文与研究能力/Alley — The Craft of Scientific Writing, 4th Edition（书单325）.md"
+326,2,二十二、技术英语、论文与研究能力,"Day & Gastel — How to Write and Publish a Scientific Paper, 9th Edition",library_or_purchase,"books/技术英语、论文与研究能力/Day & Gastel — How to Write and Publish a Scientific Paper, 9th Edition（书单326）.md"
+327,2,二十二、技术英语、论文与研究能力,"Williams & Bizup — Style: Lessons in Clarity and Grace, 13th Edition",library_or_purchase,"books/技术英语、论文与研究能力/Williams & Bizup — Style- Lessons in Clarity and Grace, 13th Edition（书单327）.md"
+328,2,二十二、技术英语、论文与研究能力,"Nicholas Higham — Handbook of Writing for the Mathematical Sciences, 3rd Edition",library_or_purchase,"books/技术英语、论文与研究能力/Nicholas Higham — Handbook of Writing for the Mathematical Sciences, 3rd Edition（书单328）.md"
+329,1,二十二、技术英语、论文与研究能力,Umberto Eco — How to Write a Thesis,library_or_purchase,books/技术英语、论文与研究能力/Umberto Eco — How to Write a Thesis（书单329）.md
+330,1,二十二、技术英语、论文与研究能力,Philip Koopman — How to Write an Abstract 等公开材料,downloaded_official,books/技术英语、论文与研究能力/Philip Koopman — How to Write an Abstract 等公开材料（书单330）.md

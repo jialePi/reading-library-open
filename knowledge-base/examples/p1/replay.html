@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阅读室预约 · 16 步故障推演</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1100px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+button { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover { border-color:var(--ink) }
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+header {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px;
+  font:500 14px/1.5 var(--mono); letter-spacing:.025em;
+}
+header svg { width:26px; height:26px; flex:none }
+header svg rect { fill:var(--ink) }
+
+.brand { display:flex; align-items:center; gap:9px }
+.brand svg path { stroke:white; stroke-width:1.7 }
+#reset { min-height:40px; padding:5px 12px; font:14px/1.5 system-ui,sans-serif }
+.sub { color:var(--muted); font-size:15px }
+#track { display:grid; gap:6px; grid-template-columns:repeat(16,minmax(0,1fr)); margin:24px 0 18px }
+#track button {
+  border:1px solid var(--line); background:transparent; color:var(--muted);
+  padding:6px 0; min-height:40px; border-radius:12px; font:14px/1.6 var(--mono);
+}
+#track button:hover { border-color:var(--ink) }
+#track .right { color:#24554d; background:#dfefeb }
+#track .miss { color:var(--warm); background:#f9e8da }
+#track [aria-current=step] { background:var(--ink); border-color:var(--ink); color:white }
+.grid { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:18px }
+article,aside { border-radius:20px; padding:clamp(16px,2.5vw,28px); min-width:0 }
+article { background:white; border:1px solid var(--line) }
+aside { background:var(--wash) }
+.row,nav { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap }
+.kicker { font:500 14px/1.5 var(--mono); color:var(--muted); margin-bottom:14px }
+.row .kicker { margin-bottom:0 }
+code {
+  display:block; padding:13px 16px; font:500 18px/1.55 var(--mono); background:var(--wash);
+  border-radius:12px; margin-bottom:18px; overflow-wrap:anywhere;
+}
+#choices { display:grid; gap:10px; margin-top:18px }
+#choices button { text-align:left; border-radius:14px; display:flex; align-items:baseline; gap:12px; padding:11px 16px }
+#choices b { font:500 15px var(--mono); color:var(--muted) }
+#choices button.good { border-color:#528174; background:#eaf5f0; color:#24554d }
+#choices button.bad { border-color:#c75c38; background:#fff1e7; color:var(--warm) }
+#hint { margin-top:18px; font-size:15px; min-height:52px }
+#hint.bad { color:var(--warm) }
+#hint.good { color:#24554d }
+.board { background:white; border-radius:15px; padding:16px 18px; margin-top:14px }
+.board strong { font:500 21px/1.4 var(--mono) }
+.seats { display:flex; gap:14px; margin:12px 0 0 }
+.seat { width:50px; height:48px; color:#55585b }
+.seat.used { color:#a4491c }
+aside dl { margin:12px 0 0 }
+aside dl div { display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-bottom:1px solid var(--line); font-size:14px }
+aside dl div:last-child { border-bottom:none }
+dt { color:var(--muted) }
+dd { font:15px/1.5 var(--mono); margin:0; text-align:right; overflow-wrap:anywhere }
+nav { margin:22px 0 }
+#score { font:14px/1.5 var(--mono); color:var(--muted) }
+#next:enabled { background:var(--ink); color:white; border-color:var(--ink); padding-inline:22px }
+#next:enabled:hover { background:black }
+@media(max-width:800px) {
+  .grid { grid-template-columns:minmax(0,1fr) }
+  #track { grid-template-columns:repeat(8,minmax(0,1fr)); gap:5px; margin:18px 0 15px }
+  #track button { border-radius:10px }
+  #hint { min-height:0 }
+  .brand { letter-spacing:0 }
+  nav { gap:5px }
+  nav button,#next:enabled { padding-inline:10px; font-size:14px }
+  #score { font-size:13px }
+}
+@media(max-width:375px) {
+  main { padding-inline:14px }
+  .brand,#reset { font-size:13px }
+  .board { padding:13px }
+  .board strong { font-size:18px }
+  nav #score { order:-1; width:100%; text-align:center }
+  nav button,#next:enabled { padding-inline:14px }
+  .kicker,aside .row small { font-size:13px }
+}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#086556"/><path d="M6 9L15.8 12L26 9V22L16 25L6 22Z M16 12V25" stroke="#e4f8ec" stroke-width="2" stroke-linejoin="round"/></svg>READING LIBRARY　/　P1</div><button id="reset">重新练习</button></header>
+<h1>回复丢了，座位还在吗？</h1>
+<p class="sub">阅读室只有 3 席。每步先看操作前的状态，选出你的判断，再核对实际记录。</p>
+<div id="track" aria-label="选择步骤"></div>
+<div class="grid">
+<article>
+<div id="step" class="kicker"></div>
+<code id="command"></code>
+<h2 id="prompt"></h2>
+<div id="choices"></div>
+<p id="hint" aria-live="polite"></p>
+</article>
+<aside>
+<div class="row"><div class="kicker" id="phase"></div><small>● 空闲　× 已占</small></div>
+<div id="boards"></div>
+<dl>
+<div><dt>活跃预约</dt><dd id="live"></dd></div>
+<div><dt>待确认事件</dt><dd id="pending"></dd></div>
+<div><dt>本步结果</dt><dd id="reply"></dd></div>
+</dl>
+</aside>
+</div>
+<nav><button id="prev">← 上一步</button><span id="score"></span><button id="next">下一步 →</button></nav>
+<footer>本机实测记录 · Python / SQLite / TCP 回环　　选择只保留在当前页面。可随时跳回任意一步，刷新可重练。<br>这是一次固定顺序的回放。在仓库根目录运行 python3 knowledge-base/tools/check_p1.py --demo --play 可试自己的请求顺序。</footer>
+</main>
+<script type="application/json" id="trace">[{"command":"before BOOK A 2","reply":"UNKNOWN","exit":71,"free":3,"shown":3,"live":{},"pending":[]},{"command":"STATUS A","reply":"ABSENT","exit":0,"free":3,"shown":3,"live":{},"pending":[]},{"command":"after BOOK A 2","reply":"UNKNOWN","exit":72,"free":1,"shown":3,"live":{"A":2},"pending":["A"]},{"command":"STATUS A","reply":"BOOKED","exit":0,"free":1,"shown":3,"live":{"A":2},"pending":["A"]},{"command":"BOOK A 2","reply":"BOOKED","exit":0,"free":1,"shown":3,"live":{"A":2},"pending":["A"]},{"command":"BOOK A 1","reply":"CONFLICT","exit":0,"free":1,"shown":3,"live":{"A":2},"pending":["A"]},{"command":"drop","reply":"UNKNOWN","exit":null,"free":1,"shown":1,"live":{"A":2},"pending":["A"]},{"command":"sync","reply":"ACK","exit":null,"free":1,"shown":1,"live":{"A":2},"pending":[]},{"command":"BOOK B 2","reply":"FULL","exit":0,"free":1,"shown":1,"live":{"A":2},"pending":[]},{"command":"after CANCEL C A","reply":"UNKNOWN","exit":72,"free":3,"shown":1,"live":{},"pending":["C"]},{"command":"CANCEL C A","reply":"CANCELLED","exit":0,"free":3,"shown":1,"live":{},"pending":["C"]},{"command":"CANCEL D A","reply":"NOT_ACTIVE","exit":0,"free":3,"shown":1,"live":{},"pending":["C"]},{"command":"BOOK B 2","reply":"FULL","exit":0,"free":3,"shown":1,"live":{},"pending":["C"]},{"command":"BOOK A 2","reply":"BOOKED","exit":0,"free":3,"shown":1,"live":{},"pending":["C"]},{"command":"sync","reply":"ACK","exit":null,"free":3,"shown":3,"live":{},"pending":[]},{"command":"sync","reply":"EMPTY","exit":null,"free":3,"shown":3,"live":{},"pending":[]}]</script>
+<script>
+const get=id=>document.getElementById(id);
+const trace=JSON.parse(get('trace').textContent);
+const items=[
+ ['提交前退出','A 申请 2 席。进程在事务提交前退出，重启后主库剩几席？',['1 席','3 席','0 席'],1,'事务没有提交。重新打开数据库时，扣座、回执和待发事件都没有留下。'],
+ ['查询回执','现在查 A 的原始请求，会读到什么？',['ABSENT，没查到回执','FULL，座位不足','BOOKED，已预约'],0,'这里另有进程退出的证据。单独一次 ABSENT 查询无法排除原请求仍在执行。'],
+ ['提交后退出','A 重试时已提交，回复却没发出。主库和显示屏各剩几席？',['3 和 3','1 和 1','1 和 3'],2,'主库扣了 2 席，同时保存回执和待发事件。显示屏还没收到更新。客户端看到的依然是 UNKNOWN。'],
+ ['查明结果','客户端这次查 A，能确认什么？',['没有提交','已成功预约','余量不足'],1,'回执和扣座在同一事务提交。客户端可以凭原编号查证。'],
+ ['重复请求','A 又原样发来一次。该如何处理？',['返回原回执，余量不变','按当前余量拒绝','再扣 2 席'],0,'同一编号和内容只产生一次业务效果。回复沿用第一次的 BOOKED。'],
+ ['同号改数量','A 把 2 席改成 1 席，仍用原编号。服务怎样处理？',['覆盖原预约','补退 1 席','报告冲突'],2,'原编号已经绑定命令内容。不能把改动过的命令当作原请求重试。'],
+ ['显示端确认丢失','显示端已经应用更新，但确认丢失。主库要保留待发事件吗？',['要，显示端剩 1 席','不用，显示端剩 1 席','要，显示端剩 3 席'],0,'发送方没有收到确认，事件 A 仍在待发队列。显示端已把事件编号和新余量一起提交。'],
+ ['重复投递','再次发送 A 的更新，显示端应怎样处理？',['再减 2','识别重复并确认','把余量恢复为 3'],1,'接收端见过 A，直接确认。主库这时才能标记这条事件已送达。'],
+ ['座位不足','B 要 2 席，目前只剩 1 席。这次请求会留下什么？',['部分预约','什么都不保留','记录 FULL，余量不变'],2,'业务拒绝也有回执。否则同一编号可能在库存恢复后突然成功。'],
+ ['取消后断线','C 取消 A，提交后进程退出。此时主库剩几席？',['3 席','1 席','2 席'],0,'取消事务已返还 2 席，同时移除了活跃预约 A。待发队列新增 C，显示端暂时落后。'],
+ ['重试取消','客户端再次发送 C。会收到什么？',['NOT_ACTIVE','CANCELLED','CONFLICT'],1,'原编号 C 已成功，返回缓存的成功结果。不能把这次重试当成另一笔取消。'],
+ ['另一笔取消','D 也要取消 A，会再返还 2 席吗？',['会，因为编号不同','会，因为 A 有回执','不会，A 已不活跃'],2,'原预约的回执还在，活跃预约已删除。D 的结果是 NOT_ACTIVE。'],
+ ['过去的拒绝','库存已恢复，B 原样重试会怎样？',['仍返回 FULL','成功预约 2 席','改为候补'],0,'FULL 也是已提交的业务结果。新的意图需要新编号。'],
+ ['过去的成功','重放已取消的预约 A，回执与当前状态是什么？',['FULL，只有 1 席','BOOKED，当前没有活跃预约','BOOKED，重新扣 2 席'],1,'回执回答当时发生了什么。当前是否还有预约要看活跃表。'],
+ ['显示追平','投递 C，显示端应增加几席？',['1 席','0 席','2 席'],2,'消费事件 C 的 +2 增量。两库都剩 3 席，待发队列清空。'],
+ ['确认结束','没有待发事件时，再同步一次会怎样？',['EMPTY，状态不变','重复返还','清空全部回执'],0,'发送队列为空，历史回执仍保留。两端在本次有限重试后收敛。']
+];
+let pos=0, answers=[];
+function seat(open){
+ return '<svg viewBox="0 0 52 50" class="seat '+(open?'':'used')+'" aria-hidden="true"><g fill="currentColor" fill-opacity=".13" stroke="currentColor" stroke-width="2.3"><rect x="10" y="3" width="32" height="28" rx="8"/><rect x="5" y="26" width="42" height="13" rx="5"/><path d="M12 39v8M40 39v8"/><path d="'+(open?'M24 15h4v4h-4z':'M21 12l10 10m0-10L21 22')+'"/></g></svg>'
+}
+function board(label,n){
+ return '<div class="board"><div class="row">'+label+'<strong>'+n+' / 3 席空闲</strong></div><div class="seats">'+[0,1,2].map(i=>seat(i<n)).join('')+'</div></div>'
+}
+function show(i){
+ pos=i;
+ const [topic,question,options,correct,reason]=items[i], guess=answers[i], done=guess!==undefined;
+ const row=trace[i], current=done?row:trace[i-1]||{free:3,shown:3,live:{},pending:[]};
+ get('track').replaceChildren(...items.map((item,j)=>{
+   const b=document.createElement('button');
+   b.textContent=String(j+1).padStart(2,'0'); b.title=item[0];
+   if(j===i)b.setAttribute('aria-current','step');
+   if(answers[j]!==undefined)b.className=answers[j]===item[3]?'right':'miss';
+   b.onclick=()=>show(j);return b;
+ }));
+ get('step').textContent='第 '+(i+1)+' / 16 步　·　'+topic;
+ get('command').textContent=row.command;
+ get('prompt').textContent=question;
+ get('choices').replaceChildren(...options.map((opt,j)=>{
+   const b=document.createElement('button');
+   b.innerHTML='<b>'+'ABC'[j]+'</b>'; b.append(opt); b.disabled=done;
+   if(done&&correct===j){b.className='good'; b.append('　✓')}
+   else if(j===guess){b.className='bad'; b.append('　×')}
+   b.onclick=()=>{answers[i]=j;show(i)};return b;
+ }));
+ get('hint').textContent=done?((correct===guess?'答对了。':'再看一次。')+reason):'';
+ get('hint').className=correct===guess?'good':'bad';
+ get('phase').textContent=done?'执行后 · 实测状态':'执行前 · 当前状态';
+ get('boards').innerHTML=board('预约主库',current.free)+board('大厅显示屏',current.shown);
+ get('live').textContent=Object.entries(current.live).map(([id,n])=>id+' × '+n).join(' / ')||'无';
+ get('pending').textContent=current.pending.join(' / ')||'无';
+ get('reply').textContent=done?row.reply+(row.exit?' · 退出 '+row.exit:''):'等待判断';
+ get('prev').disabled=i===0;
+ const count=answers.filter(x=>x!==undefined).length;
+ get('score').textContent='已答 '+count+'/16　正确 '+answers.filter((v,j)=>v===items[j][3]).length;
+ get('next').disabled=!done;
+ get('next').textContent=i<15?'下一步 →':count<16?'补做未答题':'重新练习';
+}
+function move(i){show(i);if(innerWidth<761)get('track').scrollIntoView()}
+get('reset').onclick=()=>{answers=[];show(0)};
+get('prev').onclick=()=>move(pos-1);
+get('next').onclick=()=>{if(pos<15)return move(pos+1);const j=items.findIndex((_,n)=>answers[n]===undefined);if(j<0)answers=[];move(Math.max(0,j))};
+show(0);
+</script>
+</html>

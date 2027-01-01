@@ -1,0 +1,65 @@
+.progress-hub { max-width: 830px; margin: 0 auto 3rem; line-height: 1.65; }
+.progress-hub [hidden] { display: none !important; }
+.progress-hub h1, .progress-hub h2 { color: var(--ink); }
+.progress-hub h2 { font-size: 18px; margin-bottom: 4px; }
+.progress-hub p { margin: .4rem 0 .7rem; }
+.progress-hub .progress-summary {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(85px,1fr)); margin-block: 22px;
+  padding: 15px; border-radius: 12px; background: var(--accent-soft); gap: 12px; text-align: center;
+  font-size: 14px; color: var(--ink);
+}
+.progress-summary strong { font-size: 23px; font-weight: 650; display: block; }
+.progress-panel { padding: clamp(16px, 3.6vw, 28px); margin-bottom: 18px; }
+.progress-panel hr { margin: 22px 0 18px; border: none; border-top: 1px solid var(--border); }
+.progress-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px,100%), 1fr)); gap: 14px; margin: 16px 0; }
+.progress-fields input {
+  margin-top: 5px; display: block; width: 100%; padding: 10px; font: inherit; font-size: 16px;
+  border: 1px solid var(--night-border, #baccc5); border-radius: 8px; color: inherit;
+}
+.progress-hub input { accent-color: var(--accent); }
+.progress-hub :is(.progress-opt, fieldset label) { display: flex; align-items: baseline; gap: 6px; }
+.progress-hub label { font-size: 15px; }
+.progress-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.progress-hub button:not(.text-link) {
+  min-height: 44px; padding: 9px 16px; font-weight: 550; font-size: 15px;
+  border: 1px solid var(--night-border, #c7d7d0); border-radius: 9px;
+}
+.progress-hub button:not(.primary,.text-link) { color: var(--accent); }
+.progress-hub button:not(.primary,.text-link):hover { background: var(--accent-soft); }
+.progress-hub button:disabled { opacity: .65; cursor: wait; }
+.progress-hub fieldset { margin: 14px 0; min-width: 0; border: 1px solid var(--border); border-radius: 10px; }
+.progress-hub fieldset label { padding-block: 6px; }
+.progress-hub fieldset pre { margin: 0; white-space: pre-wrap; max-height: 12rem; overflow-y: auto; }
+#progress-notice:empty { display: none; }
+#progress-notice { margin: 15px 0 0; border-radius: 8px; padding: 12px; color: var(--ink); background: var(--accent-soft); }
+#progress-notice.problem { color: var(--warning, #874317); background: var(--warn-bg, #fff4e5); }
+.progress-hub details { margin-top: 22px; padding: 15px 0; border-top: 1px solid var(--border); }
+.progress-hub summary { color: var(--muted); cursor: pointer; }
+.progress-sync-modes { display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 12px 0; }
+.progress-sync-modes label { display: flex; align-items: baseline; gap: 6px; font-size: 15px; }
+#progress-relay-wrap { margin: 10px 0 12px; }
+#progress-relay-wrap label { display: block; font-size: 15px; }
+#progress-relay-wrap input {
+  margin-top: 5px; display: block; width: 100%; max-width: 100%; box-sizing: border-box;
+  padding: 10px; font: inherit; font-size: 15px;
+  border: 1px solid var(--night-border, #baccc5); border-radius: 8px; color: inherit;
+}
+.progress-hint { font-size: 13px; color: var(--muted); overflow-wrap: anywhere; }
+.progress-hint code { font-size: 12px; overflow-wrap: anywhere; }
+.progress-auto-status:empty { display: none; }
+.progress-auto-status {
+  margin: 12px 0 0; border-radius: 8px; padding: 10px 12px; font-size: 14px;
+  color: var(--ink); background: var(--accent-soft); border: 1px solid var(--border);
+  overflow-wrap: anywhere;
+}
+.progress-auto-status.is-active { border-color: var(--accent); }
+.progress-auto-status.is-conflict,
+.progress-auto-status.is-offline { color: var(--warning, #874317); background: var(--warn-bg, #fff4e5); border-color: var(--warning, #d08c44); }
+button[data-nav="progress"][data-sync-state] { position: relative; }
+button[data-nav="progress"][data-sync-state]::after {
+  content: ""; width: 7px; height: 7px; border-radius: 50%; margin-left: auto;
+  background: var(--muted); flex-shrink: 0;
+}
+button[data-nav="progress"][data-sync-state="idle"]::after,
+button[data-nav="progress"][data-sync-state="syncing"]::after { background: #2f9e66; }
+button[data-nav="progress"][data-sync-state="paused_conflict"]::after { background: #d97706; }

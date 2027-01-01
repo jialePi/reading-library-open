@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>前四周 · 一步一步算</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1060px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button,input {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+input { width:100% }
+button { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover,input:hover { border-color:var(--ink) }
+button[aria-pressed=true] {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+header {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px;
+  font:500 14px/1.5 var(--mono); letter-spacing:.025em;
+}
+header svg { width:26px; height:26px; flex:none }
+header svg rect { fill:var(--ink) }
+
+header span,.controls,.head,.examples { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+header svg path { stroke:white; stroke-width:2.5 }
+header button { font:14px/1.5 system-ui,sans-serif }
+.head { justify-content:space-between }
+.sub { margin-bottom:20px; color:var(--muted); font-size:15px }
+nav { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:24px }
+nav button { white-space:nowrap; font:500 15px/1.4 var(--mono); border-color:var(--line); padding-inline:4px }
+article { background:white; border:1px solid var(--line); border-radius:20px; padding:clamp(16px,3.2vw,30px) }
+label { display:block; margin-bottom:6px; font-size:14px; font-weight:500 }
+label small { font-weight:400 }
+.inputs { display:grid; gap:10px; grid-template-columns:minmax(0,1fr) auto }
+input { display:block; font:16px/1.6 var(--mono) }
+#extra { width:8em }
+.examples { margin:10px 0 14px }
+.examples button,#reset { min-height:38px; font-size:14px; padding:6px 12px }
+.examples button { border-color:transparent; background:var(--wash) }
+.examples button:hover { border-color:var(--edge) }
+#board { display:flex; align-items:start; gap:6px; flex-wrap:wrap; padding:8px 0 14px }
+.cell { color:var(--muted); font:12px/1.8 var(--mono); display:grid; justify-items:center; min-width:42px; max-width:100% }
+.cell b {
+  display:block; min-width:100%; padding:7px 8px; font:500 17px/1.4 var(--mono);
+  border:1px solid var(--line); border-radius:9px; text-align:center; overflow-wrap:anywhere;
+}
+.seen b { background:var(--wash); color:var(--muted) }
+.pending b { background:var(--ink); color:var(--paper); border-color:var(--ink) }
+.cell.now::after { content:"刚查"; color:var(--warm); font:600 12px/1.8 system-ui,sans-serif }
+.cell.now:not(.checked)::after { content:"刚读" }
+.now b { background:#ffe6cf; border-color:#bb6228; color:#803910 }
+.state { background:var(--wash); border-radius:15px; padding:18px 20px; overflow-wrap:anywhere }
+#rule { display:block; margin-bottom:10px }
+#trace { display:flex; flex-wrap:wrap; gap:16px 30px; margin-bottom:12px }
+#trace b { display:block; font:500 21px/1.35 var(--mono) }
+#why { font-size:15px; min-height:3.3em }
+#prompt { font-size:15px; font-weight:600; margin:14px 0 8px }
+#reset { margin-left:auto }
+.head { gap:6px; margin-bottom:4px }
+.split { display:grid; grid-template-columns:minmax(0, 41fr) minmax(0,59fr); gap:20px; align-items:start }
+.program { background:var(--paper); border:1px solid var(--line); border-radius:14px; overflow:hidden }
+.caption { padding:12px 14px; display:flex; gap:6px; flex-wrap:wrap; justify-content:space-between; align-items:baseline }
+#phase { font-size:15px; font-weight:600 }
+#visit { font:13px/1.5 var(--mono) }
+#source { border-block:1px solid var(--line); padding-block:6px }
+#source button {
+  display:grid; grid-template-columns:2.5em minmax(0,1fr); align-items:center;
+  text-align:left; border:0; border-left:3px solid transparent; border-radius:0; width:100%;
+  min-height:34px; font:14px/1.5 var(--mono); letter-spacing:0; padding:6px 8px 6px 0;
+}
+#source button:focus-visible { outline-offset:-2px }
+#source button:enabled:hover { background:var(--wash) }
+#source button[aria-current=step] { background:#ffe6cf; color:#74310e; border-color:#bb6228 }
+#source button:disabled { background:transparent; color:var(--muted) }
+#source span { color:var(--muted); font-size:12px; text-align:center }
+#source button[aria-current=step] span { color:inherit }
+#source code { font:inherit; white-space:pre-wrap; overflow-wrap:anywhere }
+.program > small { display:block; padding:10px 13px; font-size:13px }
+#choices { display:flex; flex-wrap:wrap; gap:8px }
+#choices button { min-height:40px; font:14px/1.4 var(--mono); padding:8px 14px }
+#feedback:not(:empty) { font-size:14px; color:var(--warm); margin-top:8px }
+.controls { border-block:1px solid var(--line); padding:10px 0; margin-bottom:16px }
+#seek { width:auto; flex:2 1 7em; min-width:0; min-height:32px; margin:0 8px; padding:0; cursor:pointer }
+.embedded :is(header,nav,h1,.sub,footer) { display:none }
+.embedded main { padding:0 }
+.embedded article { padding:14px; border-radius:14px }
+@media(max-width:720px) {
+  .split { grid-template-columns:minmax(0,1fr); gap:14px }
+  .program { order:2 }
+  #source button { min-height:35px; font-size:13px }
+}
+@media(max-width:500px) {
+  #seek { flex-basis:100%; margin:0; order:-1 }
+  #choices button { padding-inline:10px }
+  .cell { min-width:36px }
+  .head { margin:8px 0 }
+  .examples { margin:0 }
+  .examples button,#reset { font-size:13px; padding-inline:6px }
+}
+@media(prefers-color-scheme:dark) {
+  :root { color-scheme:dark; --paper:#19191b; --ink:#f1f0eb; --muted:#bdbdb9; --line:#414144;
+    --edge:#77777a; --wash:#343436; --warm:#ffb284 }
+  input,article { background:#242426 }
+  button[aria-pressed=true] { color:var(--paper) }
+  #next:enabled:hover { color:white }
+  button:disabled { color:var(--muted) }
+  header svg path { stroke:var(--paper) }
+}
+#step { color:var(--muted); margin-right:auto; font:14px/1.65 var(--mono) }
+#problem { color:var(--warm); margin-bottom:12px; font-weight:600 }
+#next { padding-inline:26px }
+#next:enabled { color:var(--paper); background:var(--ink); border-color:var(--ink) }
+#next:enabled:hover { background:#000 }
+@media(max-width:640px) {
+  nav { grid-template-columns:repeat(2,minmax(0,1fr)); margin-top:18px }
+  nav button { font-size:14px }
+  #extra { width:5em }
+  .state { padding:14px }
+  #why { min-height:0 }
+  .sub { margin-bottom:14px }
+  #trace { margin-bottom:8px }
+  #prompt { margin:12px 0 8px }
+  #board { padding:6px 0 12px }
+  #trace { gap:12px 18px }
+  #trace b { font-size:21px }
+  .controls button { padding-inline:12px; font-size:14px }
+  #next { padding-inline:20px }
+  .examples { gap:6px }
+  .examples button { padding-inline:8px }
+  #legend { font-size:13px }
+}
+@media(max-width:360px) {
+  main { padding-inline:13px }
+  article { padding:13px }
+  .controls button,#next { padding-inline:10px }
+  #step { font-size:13px }
+  .examples button { padding-inline:5px }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <span><svg viewBox="0 0 36 36" width="30" height="30" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#15564c"/><path d="M8 25h7v-7h7v-7h6" fill="none" stroke="#f6c38f" stroke-width="3.5" stroke-linejoin="round"/></svg>Reading Library　/　前四周</span>
+  <button id="back" hidden>返回讲义</button>
+</header>
+<nav aria-label="选择练习">
+  <button id="w1">01　逐项统计</button><button id="w2">02　数组扩容</button>
+  <button id="w3">03　连续区间</button><button id="w4">04　二分边界</button>
+</nav>
+<h1 id="title"></h1>
+<p id="intro" class="sub"></p>
+<article>
+  <div class="inputs">
+    <div><label for="data" id="label"></label><input id="data" autocomplete="off" spellcheck="false" maxlength="148"></div>
+    <div id="extra" hidden><label for="target">目标值</label><input id="target" maxlength="5" autocomplete="off"></div>
+  </div>
+  <div class="head">
+    <div class="examples" id="presets"></div>
+    <button id="reset">从头推演</button>
+  </div>
+  <p id="problem" role="alert" hidden></p>
+  <div class="controls">
+    <span id="step"></span>
+    <input type="range" id="seek" aria-label="跳到推演步骤" min="0" max="0" value="0">
+    <button id="prev">上一步</button><button id="next">下一步</button>
+  </div>
+  <div class="split">
+    <section class="program" aria-label="代码回放">
+      <div class="caption"><span id="phase"></span><small id="visit"></small></div>
+      <div id="source"></div>
+      <small id="code-tip"></small>
+    </section>
+    <section aria-label="当前状态">
+      <small id="legend"></small>
+      <div id="board"></div>
+      <div class="state" aria-live="polite" aria-atomic="true">
+        <small id="rule"></small>
+        <div id="trace"></div>
+        <p id="why"></p>
+      </div>
+      <p id="prompt"></p>
+      <div id="choices" role="group" aria-labelledby="prompt" hidden>
+        <button id="guess-hi">hi = mid</button>
+        <button id="guess-lo">lo = mid + 1</button>
+      </div>
+      <p id="feedback" role="status"></p>
+    </section>
+  </div>
+</article>
+<footer><button hidden id="resume">返回原来的练习位置</button> 只在当前页面计算，不会运行你输入的代码或记录成绩。可以更改输入，再用纸笔独立做一次。推演结束后，回到当周讲义完成编程题。</footer>
+<noscript>逐步推演需要浏览器启用 JavaScript。也可以直接使用前四周路线里的纸笔练习。</noscript>
+</main>
+<script>
+"use strict";
+
+// Each snapshot describes exactly one visible step. No hidden final answer in the DOM.
+function minutes(raw) {
+  const fields = raw.split(",").map(s => s.replace(/^[\p{White_Space}\x1c-\x1f]+|[\p{White_Space}\x1c-\x1f]+$/gu, ""));
+  const steps = [];
+  let sum = 0;
+  function record(n, why, bad = false) {
+    const last = bad || n === fields.length;
+    const values = bad ? {"整行结果": "拒绝"} : {"已读条数": n, "总分钟": sum};
+    const prompt = bad ? "把不合要求的项改成合法数字，再算一次。" :
+      last ? "把其中一个 0 改成空项，还能得到结果吗？" : "下一项能计入吗？条数和总和会怎样变？";
+    const lines = bad ? [2, 3, 4] : n ? [2, 3, 5, 6] : [1];
+    steps.push({lines, cells: fields.map(v => v || "空"), active: bad ? n : n - 1, seen: n,
+      values, why, prompt: last && !bad && !fields.includes("0") ? "在末尾再加一个逗号，会多一条记录吗？" : prompt});
+  }
+  record(0, "先按英文逗号分开，去掉每项两端的空白。还没有读入数据。");
+  for (let i = 0; i < fields.length; i++) {
+    const s = fields[i];
+    if (!/^[0-9]{1,9}$/.test(s)) {
+      record(i, "第 " + (i + 1) + " 项" + (s ? "不符合 1–9 位半角数字的约定。" : "为空。") +
+        "即使前面的项都合法，也不能返回部分统计。", true);
+      break;
+    }
+    const old = sum;
+    sum += Number(s);
+    record(i + 1, "第 " + (i + 1) + " 项有效。条数加 1，分钟数从 " + old + " 加到 " + sum +
+      (Number(s) === 0 ? "。0 也算一条记录。" : "。"));
+  }
+  return steps;
+}
+
+function grow(n) {
+  let capacity = 1, moved = 0;
+  const steps = [];
+  for (let used = 0; used <= n; used++) {
+    const full = used - 1 === capacity;
+    const old = capacity;
+    if (full) {
+      moved += capacity;
+      capacity *= 2;
+    }
+    const why = !used ? "空表起始只有一个空位。方格内是第几次追加的元素，短横线表示空位。" :
+      full ? "原有 " + old + " 个位置已满。容量翻倍，先搬走 " + old + " 个旧元素，再写入新元素。" :
+      "原来还有空位。这次只写新元素，搬移数不变。";
+    const cells = Array.from({length: capacity}, (_, i) => i < used ? i + 1 : "–");
+    const lines = !used ? [1, 2] : full ? [3, 4, 5, 6, 7] : [3, 4, 7];
+    steps.push({lines, cells, active: used - 1, seen: used, values: {"已追加": used, "容量": capacity, "累计搬移": moved},
+      why, prompt: used < n ? "下一次追加要搬几个旧元素？" : "试试追加 4 次和 5 次。为什么只差一次，累计搬移数却会相差 4？"});
+  }
+  return steps;
+}
+
+function bestSegment(a) {
+  let ending, best;
+  const steps = [];
+  for (let n = 0; n <= a.length; n++) {
+    let why = "至少选一项。还没读到第一个数，两个最大值都未定义，不能先填 0。";
+    if (n) {
+      const x = a[n - 1], joined = (ending ?? 0) + x;
+      ending = n === 1 ? x : Math.max(x, joined);
+      best = n === 1 ? x : Math.max(best, ending);
+      why = n === 1 ? "只有第一项可以选，两个值都是 " + x + "。" :
+        "在这里单独开始得 " + x + "，接上前一段得 " + joined + "。取较大的 " + ending +
+        "，再与历史最大和比较，保留 " + best + "。";
+    }
+    const lines = !n ? [1] : n === 1 ? [2, 3, 4] : [2, 3, 5, 6, 7];
+    steps.push({lines, cells: a, active: n - 1, seen: n, values: {"以当前项结尾的最大和": ending ?? "—", "迄今最大和": best ?? "—"},
+      why, prompt: n === a.length ? "把数都改成负数。必须选一段和允许空段，会得到同一个答案吗？" :
+        n ? "下一项单独开始，还是接上前一段？" : "第一项如果是负数，该保留它还是保留 0？"});
+  }
+  return steps;
+}
+
+function bounds(a, x) {
+  const steps = [];
+  let left;
+  for (const strict of [false, true]) {
+    const test = strict ? "> " : "≥ ";
+    let lo = 0, hi = a.length;
+    function record(active, why, lines) {
+      const done = lo === hi;
+      const values = {"找第一个": test + x, "待查区间": "[" + lo + ", " + hi + ")"};
+      if (left !== undefined) values["左边界"] = left;
+      if (strict && done) values["结果区间"] = "[" + left + ", " + lo + ")";
+      const next = done ? null : Math.floor((lo + hi) / 2);
+      const prompt = !done ? "先猜一步，a[" + next + "] = " + a[next] + "，该更新哪一端？" :
+        strict && left === lo ? "没有匹配项。插入点是 " + lo + (lo === a.length ? "，位于表尾，不能用它取值。" : "，新值应插在下标 " + lo + " 的元素前。") :
+        strict ? "匹配项有 " + (lo - left) + " 个。换一个不存在的目标，两个边界会在哪里？" :
+        "左边界为 " + lo + "。下一轮从全表重新找第一个严格大于目标的位置。";
+      if (done) lines.push(2, 8);
+      steps.push({lines, cells: a, active, seen: lo, values, why, prompt, strict, lo, hi, next});
+    }
+    record(-1, "下标从 0 开始。待查区间包含左端，不含右端。" + (!a.length ? "空表的边界就是 0。" : "中点取两个端点的平均值向下取整。"), [1]);
+    while (lo < hi) {
+      const mid = Math.floor((lo + hi) / 2);
+      const found = strict ? a[mid] > x : a[mid] >= x;
+      if (found) hi = mid;
+      else lo = mid + 1;
+      record(mid, "刚比较下标 " + mid + " 的 " + a[mid] + "，它" + (found ? "满足" : "不满足") + "“" + test + x + "”。" +
+        (found ? "保留它作为候选，右端缩到 " + mid + "。" : "排除它及左侧，左端移到 " + lo + "。"),
+        found ? [2, 3, 4, 6, 7] : [2, 3, 4, 5]);
+    }
+    if (!strict) left = lo;
+  }
+  return steps;
+}
+
+function integer(s) {
+  if (!/^-?[0-9]{1,4}$/.test(s.trim())) throw Error("每项请填一个整数，最多四位数字，用英文逗号隔开。");
+  return Number(s);
+}
+
+function sequence(raw) {
+  const a = raw.trim() ? raw.split(",").map(integer) : [];
+  if (a.length > 12) throw Error("为便于观察，这里最多放 12 项。");
+  return a;
+}
+
+const weeks = [
+  {title: "零分钟算一次学习吗？", intro: "统计一行时长。每一项都要合法，即使前面几项已经算完。",
+   code: [
+     "count = total = 0",
+     "for s in fields:",
+     "    if not valid(s):",
+     "        raise ValueError",
+     "    count += 1",
+     "    total += int(s)"
+   ],
+   label: "每次的分钟数，用英文逗号分隔", rule: "每读一项，先检查，再累计", presets: [["含零", "10, 0, 25"], ["中间缺项", "10,,25"], ["前导零", "001, 2, 0"]],
+   make(raw) {
+     if (raw.split(",").length > 12) throw Error("为便于观察，这里最多放 12 项。");
+     return minutes(raw);
+   }},
+  {title: "追加一个元素，要搬几次？", intro: "容量不足就翻倍。一次搬移只计一个旧元素，新写入的元素另算。",
+   code: [
+     "capacity = 1",
+     "used = moved = 0",
+     "for i in range(n):",
+     "    if used == capacity:",
+     "        moved += capacity",
+     "        capacity *= 2",
+     "    used += 1"
+   ],
+   label: "要追加的次数，填 0 到 16", rule: "容量翻倍时才搬移", presets: [["追加 5 次", "5"], ["刚好填满", "4"], ["再扩一次", "9"]],
+   make(raw) {
+     if (!/^\d+$/.test(raw.trim()) || Number(raw) > 16) throw Error("追加次数请填 0 到 16 的整数。");
+     return grow(Number(raw));
+   }},
+  {title: "从哪一天重新开始？", intro: "每天的变化有正有负。必须连续选至少一天，求这一段能得到的最大总和。",
+   code: [
+     "end = best = None",
+     "for x in a:",
+     "    if end is None:",
+     "        end = best = x",
+     "    else:",
+     "        end = max(x, end+x)",
+     "        best = max(best, end)"
+   ],
+   label: "每天的变化，用英文逗号分隔", rule: "每一步都比较单独开始和接上前段", presets: [["先降后升", "2,-5,4,3"], ["全是负数", "-3,-1,-2"], ["中间有零", "0,-1,0,3"]],
+   make(raw) {
+     const a = sequence(raw);
+     if (!a.length) throw Error("至少要选一天，空表没有答案。");
+     return bestSegment(a);
+   }},
+  {title: "相同的值占了哪些位置？", intro: "在排好序的表中，先找第一个大于或等于目标的位置，再找第一个严格大于目标的位置。",
+   code: [
+     "lo, hi = 0, len(a)",
+     "while lo < hi:",
+     "    mid = (lo + hi) // 2",
+     "    if a[mid] < x:",
+     "        lo = mid + 1",
+     "    else:",
+     "        hi = mid",
+     "return lo"
+   ],
+   label: "从小到大排列，允许相等", rule: "结果区间包含左端，不含右端", presets: [["连续相等", "1,2,2,2,5", "2"], ["目标缺席", "1,2,2,2,5", "3"], ["表尾插入", "1,2,2,2,5", "6"], ["空表", "", "6"]],
+   make(raw, value) {
+     const a = sequence(raw);
+     if (a.some((v, i) => i && v < a[i-1])) throw Error("表里出现了下降。二分之前需要从小到大排列。");
+     return bounds(a, integer(value));
+   }}
+];
+
+const $ = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll("nav button")];
+let week, steps, at;
+function switchWeek(i) {
+  week = weeks[i];
+  tabs.forEach((b, k) => b.setAttribute("aria-pressed", String(k === i)));
+  for (const key of ["title", "intro", "label", "rule"]) $(key).textContent = week[key];
+  $("extra").hidden = i !== 3;
+  $("code-tip").textContent = (i === 0 ? "valid(s) 检查是否为 1–9 位半角数字。" : "") +
+    "点代码行跳到对应步骤，再点循环查看。每步显示本轮更新后的值。";
+  $("source").replaceChildren(...week.code.map((source, index) => {
+    const button = document.createElement("button");
+    const number = document.createElement("span"), code = document.createElement("code");
+    number.textContent = index + 1;
+    code.textContent = source;
+    button.append(number, code);
+    button.onclick = () => jumpToLine(index + 1);
+    return button;
+  }));
+  $("legend").textContent = i === 3 ? "上方为下标，实色为待查，橙色为刚查" : "上方为序号，橙色为刚处理的项";
+  $("presets").replaceChildren(...week.presets.map(([name, data, target]) => {
+    const b = document.createElement("button");
+    b.textContent = name;
+    b.onclick = () => {
+      $("data").value = data;
+      $("target").value = target ?? "";
+      reset();
+    };
+    return b;
+  }));
+  $("presets").firstChild.click();
+}
+function reset() {
+  at = 0;
+  try {
+    steps = week.make($("data").value, $("target").value);
+    $("problem").hidden = true;
+  } catch (e) {
+    steps = [];
+    $("problem").textContent = e.message;
+    $("problem").hidden = false;
+  }
+  render();
+}
+// A snapshot groups one whole iteration. A repeated click cycles within the
+// same pass, so a jump can never silently change a < comparison into <=.
+function visits(line) {
+  const pass = steps[at]?.strict;
+  return steps.flatMap((step, i) => step.strict === pass && step.lines.includes(line) ? [i] : []);
+}
+function jumpToLine(line) {
+  const hits = visits(line);
+  if (!hits.length) return;
+  at = hits.find(i => i > at) ?? hits[0];
+  render(line);
+}
+function renderSource(s, line) {
+  $("phase").textContent = s?.strict === undefined ? "核心步骤" : s.strict ? "第二轮 · 上界" : "第一轮 · 下界";
+  if (week === weeks[3]) $("rule").textContent = s ? $("phase").textContent + "　[lo, hi)" : week.rule;
+  const hits = visits(line);
+  $("visit").textContent = s ? "第 " + line + " 行 · " + (hits.indexOf(at) + 1) + "/" + hits.length : "";
+  [...$("source").children].forEach((button, i) => {
+    if (i === 3 && week === weeks[3]) {
+      button.lastChild.textContent = s?.strict ? "    if a[mid] <= x:" : week.code[i];
+    }
+    button.disabled = !visits(i + 1).length;
+    button.setAttribute("aria-label", "第 " + (i + 1) + " 行，" + button.lastChild.textContent.trim()
+      + (button.disabled ? "，本轮未执行" : "，跳到对应步骤"));
+    if (i + 1 === line) button.setAttribute("aria-current", "step");
+    else button.removeAttribute("aria-current");
+  });
+}
+function predict(which) {
+  const s = steps[at];
+  if (s?.next == null) return;
+  const after = steps[at + 1];
+  const answer = after.hi === s.next ? "hi" : "lo";
+  const correct = which === answer;
+  const button = $("guess-" + which);
+  for (const b of $("choices").children) b.setAttribute("aria-pressed", String(b === button));
+  const target = s.values["找第一个"];
+  const why = answer === "hi" ? "满足条件，保留中点作为候选。" : "不满足条件，排除中点和它左边的元素。";
+  $("feedback").textContent = (correct ? "预测正确。" : "再看比较条件。") +
+    "要找首个 " + target + " 的值。下标 " + s.next + " 处" + why;
+}
+function render(line) {
+  const s = steps[at];
+  renderSource(s, line ?? s?.lines.at(-1));
+  $("feedback").textContent = "";
+  $("choices").hidden = s?.next == null;
+  for (const b of $("choices").children) b.setAttribute("aria-pressed", "false");
+  $("prev").disabled = at === 0;
+  $("next").disabled = at >= steps.length - 1;
+  $("step").textContent = s ? "第 " + at + " / " + (steps.length - 1) + " 步" : "请检查输入";
+  $("seek").max = Math.max(0, steps.length - 1);
+  $("seek").value = at;
+  $("seek").disabled = steps.length < 2;
+  $("seek").setAttribute("aria-valuetext", $("step").textContent);
+  $("board").replaceChildren();
+  $("trace").replaceChildren();
+  $("prompt").textContent = s?.prompt ?? "";
+  $("why").textContent = s?.why ?? "修改上面的输入，就可以重新推演。";
+  if (!s) return;
+  if (!s.cells.length) $("board").textContent = "空表";
+  s.cells.forEach((v, i) => {
+    const cell = document.createElement("div");
+    cell.className = "cell" + (s.active === i ? " now" : i < s.seen ? " seen" : "");
+    if (week === weeks[3]) {
+      cell.classList.add("checked");
+      const pending = s.lo <= i && i < s.hi;
+      cell.classList.add(pending ? "pending" : "seen");
+      cell.title = i === s.active ? "刚比较过" : pending ? "待查" : "已排除";
+    }
+    const label = String(i + (week === weeks[3] ? 0 : 1));
+    cell.setAttribute("role", "img");
+    const prefix = week === weeks[3] ? "下标 " + label : "第 " + label + " 项";
+    const status = cell.title || (s.active === i ? "刚处理" : "");
+    cell.setAttribute("aria-label", prefix + "，值 " + v + (status ? "，" + status : ""));
+    const text = document.createElement("b");
+    text.textContent = v;
+    cell.append(label, text);
+    if (s.active === i) cell.setAttribute("aria-current", "step");
+    $("board").append(cell);
+  });
+  for (const [label, value] of Object.entries(s.values)) {
+    const box = document.createElement("div"), name = document.createElement("small"), v = document.createElement("b");
+    name.textContent = label;
+    v.textContent = value;
+    box.append(name, v);
+    $("trace").append(box);
+  }
+}
+function weekFromHash() {
+  return /^#w[1-4]$/.test(location.hash) ? Number(location.hash[2]) - 1 : 0;
+}
+tabs.forEach((b, i) => b.onclick = () => {
+  const hash = "#" + b.id;
+  if (location.hash !== hash) {
+    try { history.replaceState(history.state, "", hash); }
+    catch { location.replace(hash); } // Some file viewers restrict the History API.
+  }
+  switchWeek(i);
+});
+window.addEventListener("hashchange", () => switchWeek(weekFromHash()));
+$("seek").oninput = () => { at = $("seek").valueAsNumber; render(); };
+$("guess-hi").onclick = () => predict("hi");
+$("guess-lo").onclick = () => predict("lo");
+$("data").oninput = $("target").oninput = $("reset").onclick = reset;
+$("next").onclick = () => { if (at + 1 < steps.length) { at++; render(); } };
+$("prev").onclick = () => { if (at) { at--; render(); } };
+if (location.protocol !== "file:" && document.referrer && new URL(document.referrer).origin === location.origin) {
+  $("back").hidden = $("resume").hidden = false;
+  $("back").onclick = $("resume").onclick = () => history.back();
+}
+if (window.self !== window.top) {
+  document.documentElement.classList.add("embedded");
+  // Observe the content box, not the viewport whose height the host controls.
+  if (location.origin !== "null" && "ResizeObserver" in window) {
+    const main = document.querySelector("main");
+    new ResizeObserver(() => {
+      const height = Math.ceil(main.getBoundingClientRect().height);
+      if (height) parent.postMessage({type: "reading:trace-size", height}, location.origin);
+    }).observe(main);
+  }
+}
+switchWeek(weekFromHash());
+</script>
+</body>
+</html>

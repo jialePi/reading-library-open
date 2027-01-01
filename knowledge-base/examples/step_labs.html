@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>梯度与图搜索 · 逐步推演</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1100px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button,input,select {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+input,select { width:100% }
+button,select { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover,select:hover,input:hover { border-color:var(--ink) }
+button[aria-pressed=true] {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+header {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px;
+  font:500 14px/1.5 var(--mono); letter-spacing:.025em;
+}
+header svg { width:26px; height:26px; flex:none }
+header svg rect { fill:var(--ink) }
+
+header strong { font-weight:500 }
+header button { font-family:system-ui,"PingFang SC","Microsoft YaHei",sans-serif }
+nav,.row { display:flex; align-items:center; flex-wrap:wrap; gap:8px }
+nav button { padding-inline:16px }
+#back { font-size:14px }
+#rule { font-size:15px; color:var(--muted) }
+.workspace {
+  margin:24px 0; background:white; border:1px solid var(--line); border-radius:20px;
+  display:grid; grid-template-columns:minmax(0,53fr) minmax(0,47fr);
+}
+.panel { min-width:0; padding:clamp(16px,2.2vw,26px) }
+figure { margin:0; background:var(--wash); border-radius:20px 0 0 20px }
+figure .row { justify-content:space-between }
+#step { font:14px/1.5 var(--mono); color:var(--muted) }
+svg { width:100%; display:block; font:500 17px var(--mono); fill:var(--muted); margin:12px auto }
+figcaption { color:var(--muted); font-size:14px; margin:5px 0 16px }
+#state { font:500 18px/1.55 var(--mono); overflow-wrap:anywhere }
+#explanation { font-size:15px; margin-top:4px; overflow-wrap:anywhere }
+.fields { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:10px; margin-bottom:8px }
+label { display:block; font-size:14px; font-weight:500; color:var(--muted) }
+select { display:block; margin-top:5px; padding:7px; font-size:16px; color:var(--ink) }
+form { border-block:1px solid var(--line); margin:18px 0; padding:18px 0 }
+form label { color:var(--ink); font-size:16px; margin-bottom:8px }
+form .row { flex-wrap:nowrap; margin-bottom:6px }
+input { flex:1; font:16px/1.5 var(--mono) }
+#feedback { font-size:15px; margin-top:6px; font-weight:600; overflow-wrap:anywhere }
+#feedback.retry { color:var(--warm) }
+#finish { font-weight:600; margin:15px 0 }
+#actions { display:grid; grid-template-columns:auto 1fr auto; gap:8px }
+#actions button { padding-inline:14px }
+#next:enabled { background:var(--ink); color:white; border-color:var(--ink) }
+#next:enabled:hover { background:#000 }
+#tip { margin-top:14px }
+table { width:100%; border-collapse:collapse; margin-top:12px; text-align:left; table-layout:fixed; overflow-wrap:anywhere }
+td,th { padding:9px 10px; border-bottom:1px solid var(--line) }
+td { font:15px/1.6 var(--mono) }
+th { font-size:14px; color:var(--muted); font-weight:500 }
+th:first-child { width:12% }
+tr.current { background:#e9e9e7 }
+#trace { padding-inline:5px }
+@media(max-width:770px) {
+  .workspace { grid-template-columns:minmax(0,1fr); margin-top:18px }
+  figure { border-radius:20px 20px 0 0 }
+  svg { max-width:425px; font-size:19px }
+  header { gap:14px }
+  nav { width:100%; order:3 }
+  nav button { flex:1; font-size:14px; padding-inline:3px }
+  td,th { padding:7px 3px; font-size:13px }
+  #state { font-size:16px }
+  #actions button,form button { font-size:14px; padding-inline:10px }
+  select { padding-inline:3px }
+  #trace { padding:0 }
+  thead tr:has(:nth-child(5)) th:nth-child(2) { width:13% }
+  thead tr:has(:nth-child(5)) th:last-child { width:35% }
+}
+@media(max-width:370px) {
+  .fields { grid-template-columns:minmax(0,1.8fr) minmax(0,1fr) }
+}
+</style>
+</head>
+<body>
+<span id="gradient"></span><span id="bfs"></span>
+<main>
+<header>
+  <strong>计算机自习室　/　逐步推演</strong>
+  <nav aria-label="切换实验">
+    <button data-mode="gradient">梯度更新</button><button data-mode="bfs">图搜索 BFS</button>
+  </nav>
+  <button id="back" hidden>返回讲义</button>
+</header>
+<h1 id="question"></h1>
+<p id="rule"></p>
+<div class="workspace">
+  <figure class="panel">
+    <div class="row"><h2 id="chart"></h2><span id="step"></span></div>
+    <svg id="plot" viewBox="0 0 400 240" role="img"></svg>
+    <figcaption id="legend"></figcaption>
+    <div aria-live="polite" aria-atomic="true">
+      <p id="state"></p>
+      <p id="explanation"></p>
+    </div>
+  </figure>
+  <section class="panel" aria-label="实验设置与预测">
+    <div class="fields" id="gradientFields">
+      <label>起点 (x, y)
+        <select id="point"><option>0, 0</option><option>0, -1</option><option>2, 0</option><option>2, -1</option><option>-2, 1</option></select>
+      </label>
+      <label>步长 α
+        <select id="rate"><option value="0.25">1/4</option><option value="0.5">1/2</option>
+          <option value="0.75">3/4</option><option>1</option><option>0</option></select>
+      </label>
+    </div>
+    <div class="fields" id="bfsFields" hidden>
+      <label>四站有向图
+        <select id="graph">
+          <option value="diamond">两路汇合</option><option value="swap">先访问 2 再访问 1</option>
+          <option value="loop">加回边 2 → 0</option><option value="direct">加直达 0 → 3</option>
+          <option value="cut">孤立 3 号站</option>
+        </select>
+      </label>
+      <label>起点
+        <select id="start"><option>0</option><option>1</option><option>2</option><option>3</option></select>
+      </label>
+    </div>
+    <p class="note">改动任一参数后从第 0 步重算。「重置」保留当前参数。</p>
+    <form id="predict">
+      <label for="guess" id="task"></label>
+      <div class="row">
+        <input id="guess" autocomplete="off" spellcheck="false" maxlength="60" aria-describedby="syntax feedback">
+        <button>核对预测</button>
+      </div>
+      <small id="syntax"></small>
+      <p id="feedback" role="status"></p>
+    </form>
+    <p id="finish" hidden></p>
+    <div id="actions">
+      <button id="prev">上一步</button><button id="next">下一步</button><button id="reset">重置</button>
+    </div>
+    <p class="note" id="tip"></p>
+  </section>
+</div>
+<section id="trace" aria-labelledby="record">
+  <h2 id="record">逐步记录</h2>
+  <table aria-labelledby="record"><thead></thead><tbody></tbody></table>
+</section>
+</main>
+<script>
+"use strict";
+const graphs = {
+  diamond: [[1,2], [3], [3], []],
+  swap: [[2,1], [3], [3], []],
+  loop: [[1,2], [3], [3,0], []],
+  direct: [[1,2,3], [3], [3], []],
+  cut: [[1,2], [], [], []]
+};
+
+function gradient(x, y, rate) {
+  const steps = [];
+  for (let i = 0; i <= 4; i++) {
+    const dx = 2 * (x - 2), dy = 4 * (y + 1);
+    steps.push({x, y, dx, dy, loss: (x - 2)**2 + 2 * (y + 1)**2});
+    x -= rate * dx;
+    y -= rate * dy;
+  }
+  return steps;
+}
+
+function search(graph, start) {
+  const queue = [start], distance = graph.map(() => -1);
+  distance[start] = 0;
+  const steps = [{queue: [...queue], distance: [...distance], added: [start], out: null}];
+  while (queue.length) {
+    const out = queue.shift(), added = [];
+    for (const v of graph[out]) {
+      if (distance[v] !== -1) continue;
+      distance[v] = distance[out] + 1;
+      added.push(v);
+      queue.push(v);
+    }
+    steps.push({out, added, queue: [...queue], distance: [...distance]});
+  }
+  return steps;
+}
+
+function verdict(raw, expected, isGraph) {
+  let answer = raw.trim().replaceAll("，", ",").replaceAll("−", "-");
+  const empty = isGraph && /^(空|\[\s*\])$/.test(answer);
+  if (isGraph && /^\[.*\]$/.test(answer) || !isGraph && /^\(.*\)$/.test(answer)) {
+    answer = answer.slice(1,-1);
+  }
+  const parts = empty ? [] : answer.split(",").map(x => x.trim());
+  const format = isGraph ? /^[0-3]$/ : /^[+-]?(?:\d+\/\d+|\d+(?:\.\d*)?|\.\d+)$/;
+  if ((!isGraph && parts.length !== 2) || parts.some(x => !format.test(x))) return "invalid";
+  const values = parts.map(x => {
+    const [numerator, denominator = 1] = x.split("/");
+    return Number(numerator) / Number(denominator);
+  });
+  if (!values.every(Number.isFinite)) return "invalid";
+  return values.length === expected.length && values.every((x, i) => x === expected[i]) ? "correct" : "retry";
+}
+
+const $ = id => document.getElementById(id);
+const pair = (x, y) => '(' + x + ', ' + y + ')';
+const list = values => '[' + values.join(', ') + ']';
+const active = "#a84318", green = "#086554", ink = "#143735";
+let isGraph, steps, index;
+
+function contours(rows) {
+  // Keep equal units on both axes. The visible range grows only after a large step.
+  const radius = Math.max(2, ...rows.map(s => Math.ceil(Math.max(Math.abs(s.x - 2) / 1.5, Math.abs(s.y + 1)))));
+  const scale = 86 / radius, x = s => 200 + (s.x - 2)*scale, y = s => 116 - (s.y + 1)*scale;
+  const latest = rows.at(-1);
+  const rings = [130,100,70,40,18].map((r,i) =>
+    '<ellipse cx="200" cy="116" rx="'+r+'" ry="'+r/Math.SQRT2+'" fill="hsl(156 44% '+(96-i*3)+'%)" stroke="#a1cfc0"/>').join("");
+  const trajectory = rows.map(s => x(s) + "," + y(s)).join(" ");
+  const old = rows.slice(0,-1).map(s => '<circle cx="'+x(s)+'" cy="'+y(s)+'" r="4" fill="'+ink+'"/>').join("");
+  $("plot").innerHTML = `
+    ${rings}
+    <path d="M71 116 H329 M200 30 V202" stroke="#72938b" stroke-dasharray="4 4"/>
+    <g text-anchor="middle">
+      <text x="31" y="121">${2-1.5*radius}</text><text x="371" y="121">${2+1.5*radius}</text>
+      <text x="200" y="16">${radius-1}</text><text x="200" y="232">${-1-radius}</text>
+      <text x="351" y="102">x</text><text x="224" y="25">y</text>
+    </g>
+    <path d="M71 112v8 M329 112v8 M196 30h8 M196 202h8" stroke="${ink}" stroke-width="2"/>
+    <polyline points="${trajectory}" stroke="${ink}" fill="none" stroke-width="2.5"/>
+    ${old}
+    <circle cx="${x(latest)}" cy="${y(latest)}" r="7" stroke="white" stroke-width="2" fill="${active}"/>
+    <path d="M200 106l10 10-10 10-10-10z" fill="none" stroke="${green}" stroke-width="2.5"/>`;
+  $("plot").setAttribute("aria-label", "各步坐标依次为 " + rows.map(s => pair(s.x,s.y)).join("，"));
+}
+
+function network(graph, state) {
+  const points = [[42,117],[200,42],[200,192],[358,117]];
+  const edges = graph.flatMap((targets, u) => targets.map(v => {
+    const [x,y] = points[u], [a,b] = points[v];
+    const length = Math.hypot(a-x, b-y), dx = (a-x)/length, dy = (b-y)/length;
+    const d = u === 2 && v === 0 ? "M174 201 Q60 228 43 147" :
+      `M${x+27*dx} ${y+27*dy} L${a-30*dx} ${b-30*dy}`;
+    const scan = u === state.out;
+    return `<path d="${d}" fill="none" stroke="${scan ? active : "#829b97"}"
+      stroke-width="3" marker-end="url(#${scan ? "scan" : "edge"})"/>`;
+  }));
+  const nodes = points.map(([x,y], n) => {
+    const seen = state.distance[n] !== -1, waiting = state.queue.includes(n);
+    const color = waiting ? "#c4efde" : seen ? green : "white";
+    return `<g transform="translate(${x} ${y})">
+      ${n === state.out ? '<circle r="30" fill="none" stroke="'+active+'" stroke-width="3"/>' : ""}
+      <circle r="23" fill="${color}" stroke="${seen ? green : "#829b97"}" stroke-width="2"/>
+      <text y="7" text-anchor="middle" font-size="22" fill="${seen && !waiting ? "white" : ink}">${n}</text></g>`;
+  });
+  $("plot").innerHTML = `<defs>
+    <marker id="edge" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#829b97"/></marker>
+    <marker id="scan" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="${active}"/></marker>
+    </defs>` + edges.join("") + nodes.join("");
+  $("plot").setAttribute("aria-label", "有向图。" + graph.map((vs,i) =>
+    i + (vs.length ? " 通往 " + vs.join("、") : " 无出边")).join("。") + "。距离 " + list(state.distance));
+}
+
+function describe(rows) {
+  const now = rows.at(-1), before = rows.at(-2);
+  if (isGraph) {
+    const graph = graphs[$("graph").value];
+    network(graph, now);
+    $("state").textContent = "队列 " + list(now.queue) + "　距离 " + list(now.distance);
+    const skipped = before ? graph[now.out].filter(n => before.distance[n] !== -1) : [];
+    $("explanation").textContent = !before ? "起点入队，距离记 0。其余站记 −1，表示尚未发现。" :
+      `${now.out} 出队。新入队 ${list(now.added)}。` + (skipped.length ? list(skipped) + " 已发现，跳过。" : "");
+    $("finish").textContent = "队列清空。" + (now.distance[3] === -1 ? "从起点无法到达 3。" :
+      "到 3 的最少步数为 " + now.distance[3] + "。");
+  } else {
+    contours(rows);
+    $("state").textContent = "位置 " + pair(now.x,now.y) + "　损失 " + now.loss;
+    const change = !before ? "" : now.loss < before.loss ? "损失下降。" : now.loss > before.loss ? "损失上升。" : "损失不变。";
+    $("explanation").textContent = (before ?
+      pair(before.x,before.y) + " − " + $("rate").value + " × " + pair(before.dx,before.dy) + " = " + pair(now.x,now.y) + "。" + change : "") +
+      "当前梯度 " + pair(now.dx,now.dy) + "。";
+    $("finish").textContent = "已走 4 步。回看每步的损失，换一个步长比较同一起点。";
+  }
+}
+
+function move(to) {
+  index = to;
+  const rows = steps.slice(0,index + 1), done = index === steps.length - 1;
+  $("step").textContent = "第 " + index + " 步";
+  describe(rows);
+  $("guess").value = "";
+  $("feedback").textContent = "";
+  $("predict").hidden = done;
+  $("finish").hidden = !done;
+  $("prev").disabled = index === 0;
+  $("next").disabled = done;
+  const headings = isGraph ? ["步", "出队", "新入队", "当前队列", "各站距离"] : ["步", "位置", "梯度", "损失"];
+  const cells = isGraph ? s => [s.out ?? "—",JSON.stringify(s.added),JSON.stringify(s.queue),JSON.stringify(s.distance)] :
+    s => [pair(s.x,s.y),pair(s.dx,s.dy),s.loss];
+  document.querySelector("thead").innerHTML = '<tr>' + headings.map(x => '<th scope="col">'+x+'</th>').join("") + '</tr>';
+  document.querySelector("tbody").innerHTML = rows.map((s,i) =>
+    '<tr class="'+(i === index ? "current" : "")+'"><th scope="row">'+i+'</th>' +
+    cells(s).map(v => '<td>'+v+'</td>').join("") + '</tr>').join("");
+}
+
+function reset() {
+  if (isGraph) {
+    const graph = graphs[$("graph").value];
+    steps = search(graph, Number($("start").value));
+    $("rule").textContent = "邻接表 " + JSON.stringify(graph) + "。每步从左端取一站，按表中顺序把新发现的站加入队尾，立即标记距离。";
+  } else {
+    const [x,y] = $("point").value.split(",").map(Number);
+    steps = gradient(x,y,Number($("rate").value));
+    $("rule").textContent = "损失 F = (x − 2)² + 2(y + 1)²。梯度为 (2x − 4, 4y + 4)。用当前位置减去步长 α 乘以梯度。";
+  }
+  move(0);
+}
+
+function select(mode) {
+  isGraph = mode === "bfs";
+  for (const button of document.querySelectorAll("nav button")) {
+    button.setAttribute("aria-pressed", String(mode === button.dataset.mode));
+  }
+  $("bfsFields").hidden = !isGraph;
+  $("gradientFields").hidden = isGraph;
+  $("question").textContent = isGraph ? "两路汇合，终点排几次队？" : "沿负梯度走，损失必降吗？";
+  $("chart").textContent = isGraph ? "广度优先搜索" : "损失等高线";
+  $("legend").textContent = isGraph ? "白色未发现，浅绿在队，深绿已出队。橙圈标出刚取出的站。" :
+    "菱形是最低点 (2, −1)，同一椭圆上损失相等。橙点为当前位置，坐标范围随轨迹调整。";
+  $("task").textContent = isGraph ? "下一步结束时，队列里依次是谁？" : "下一步会到哪个位置？";
+  $("syntax").textContent = isGraph ? "站号用逗号隔开。没有站时填「空」或 []。" : "依次填 x 和 y，用逗号隔开。可以填小数或分数。";
+  $("tip").textContent = isGraph ? "试一试　加一条回边。再次遇到起点时，怎样避免走进死循环？" :
+    "试一试　从原点出发，把步长从 1/4 改为 1/2。走两步后，哪个坐标来回变化？";
+  reset();
+}
+
+$("predict").onsubmit = event => {
+  event.preventDefault();
+  const next = steps[index+1];
+  if (!next) return;
+  const result = verdict($("guess").value, isGraph ? next.queue : [next.x, next.y], isGraph);
+  $("feedback").className = result === "correct" ? "" : "retry";
+  $("feedback").textContent = {
+    invalid: isGraph ? "请填 0 到 3 的站号，用逗号隔开，或填「空」。" : "请填两个数，用逗号隔开。分母不能为零。",
+    retry: isGraph ? "再试一次。先划掉队首，再查哪些邻站已经标过距离。" : "再试一次。两个坐标都要用当前点的梯度，注意减去负数时的符号。",
+    correct: "预测相符。点「下一步」核对过程。"
+  }[result];
+};
+$("guess").oninput = () => { $("feedback").textContent = ""; };
+$("prev").onclick = () => {
+  move(index - 1);
+  if (!index) $("next").focus();
+};
+$("next").onclick = () => {
+  move(index + 1);
+  if ($("next").disabled) $("prev").focus();
+};
+$("reset").onclick = reset;
+for (const field of document.querySelectorAll("select")) field.onchange = reset;
+for (const button of document.querySelectorAll("nav button")) {
+  button.onclick = () => {
+    if (button.getAttribute("aria-pressed") === "true") return;
+    history.replaceState(null, "", "#" + button.dataset.mode);
+    select(button.dataset.mode);
+  };
+}
+if (location.protocol !== "file:" && document.referrer && new URL(document.referrer).origin === location.origin) {
+  $("back").hidden = false;
+  $("back").onclick = () => history.back();
+}
+select(location.hash === "#bfs" ? "bfs" : "gradient");
+</script>
+</body>
+</html>

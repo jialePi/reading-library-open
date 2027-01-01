@@ -1,0 +1,112 @@
+/* Keep the optional practice route distinct from formal course credit. */
+.practice-path, .path-lesson {
+  container-type: inline-size;
+  margin: 28px 0 20px;
+  color: var(--ink);
+  line-height: 1.55;
+  font-size: 16px;
+}
+.path-heading, .path-actions, .path-bottom, .path-brief {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.path-heading { margin-bottom: 14px; }
+.path-heading h2 { font-size: 20px; }
+.path-score, .path-calendar, .path-stop small, .path-prompt span, .path-problem small {
+  color: var(--muted);
+  font-size: 13px;
+}
+.path-score { padding-inline: 8px; font-family: var(--mono); }
+.path-calendar { margin-left: auto; min-height: 40px; font-size: 14px; }
+.path-calendar:hover, .path-bottom a:hover { color: var(--ink); text-decoration: underline; }
+.path-stops { display: grid; gap: 12px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.path-stop {
+  display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center;
+  min-width: 0; padding: 13px 17px 10px; text-align: left; background: var(--surface);
+  border: 1px solid var(--border); border-radius: 15px;
+  color: var(--ink);
+}
+.path-stop small { font: 13px/1.4 var(--mono); }
+.path-stop strong { font-size: 16px; font-weight: 550; }
+.path-stop svg {
+  grid-column: 1 / -1; justify-self: center;
+  width: min(100%, 118px); height: 46px; stroke-width: 1.5; stroke: currentColor;
+  stroke-linejoin: round; stroke-linecap: round; fill: var(--illustration);
+}
+.path-stop:nth-child(1) { --illustration: #9dcbb7; }
+.path-stop:nth-child(2) { --illustration: #eebb80; }
+.path-stop:nth-child(3) { --illustration: #a7b9ea; }
+.path-stop:nth-child(4) { --illustration: #eda99f; }
+.path-stop:hover { border-color: var(--muted); }
+.path-stop[aria-pressed=true] {
+  background: color-mix(in srgb, var(--illustration) 17%, var(--surface));
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 .5px var(--ink);
+}
+.path-preview {
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 15px; margin-top: 12px; padding-inline: 22px;
+}
+.path-brief { justify-content: space-between; padding-block: 19px; gap: 14px; scroll-margin-top: 16px; }
+.path-prompt strong, .path-question { font-size: 17px; font-weight: 550; text-wrap: pretty; }
+.path-prompt span { display: block; margin-top: 6px; }
+.path-actions { gap: 8px; }
+.path-actions button, .path-bottom button {
+  border-radius: 999px; border: 1px solid var(--line); font-size: 14px; line-height: 1.5;
+  min-height: 42px; padding: 8px 16px; color: var(--ink); white-space: normal;
+  overflow-wrap: anywhere; max-width: 100%; background: transparent; cursor: pointer;
+}
+.path-actions button:hover, .path-bottom button:hover { border-color: currentColor; }
+.path-actions button.path-play, .path-bottom button.path-write {
+  background: var(--accent); color: var(--button-text); border-color: var(--accent);
+}
+.path-problems { display: grid; grid-template-columns: 1fr 1fr; column-gap: 30px; }
+.path-problem {
+  display: flex; gap: 8px; align-items: center; border-top: 1px solid var(--border);
+  font-size: 14px; min-height: 50px; color: var(--ink); text-align: left;
+}
+.path-problem small { margin-left: auto; }
+.path-problem svg { width: 15px; height: 15px; flex-shrink: 0; }
+.path-problem:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.path-lesson {
+  padding: 14px 0 16px;
+  margin: 8px 0 18px; border-block: 1px solid var(--border);
+  scroll-margin-top: 76px;
+}
+.path-lesson .path-actions { margin-top: 12px; }
+.path-lesson .path-demo { margin-top: 14px; }
+.path-trace {
+  width: 100%; height: 660px; display: block; border: 0; border-radius: 14px;
+  color-scheme: dark;
+}
+.day .path-trace { color-scheme: light; }
+.path-bottom { padding-block: 12px; justify-content: space-between; }
+.path-bottom a, .prose .path-bottom a { font-size: 14px; color: var(--muted); }
+@container (max-width: 680px) {
+  .path-stops { gap: 7px; }
+  .path-stop { display: flex; flex-direction: column; gap: 5px; padding: 10px 3px; border-radius: 11px; }
+  .path-stop svg { height: 30px; }
+  .path-stop strong { font-size: 14px; }
+  .path-heading { gap: 6px; margin-bottom: 12px; }
+  .path-heading h2 { font-size: 18px; }
+  .path-score { padding: 0; font-size: 12px; }
+  .path-preview { padding-inline: 14px; }
+  .path-brief { padding-block: 15px; }
+  .path-actions button, .path-bottom button { padding-inline: 13px; }
+  .path-problems { grid-template-columns: 1fr; }
+  .path-prompt strong, .path-question { font-size: 16px; }
+  .path-bottom { gap: 6px; }
+}
+@container (max-width: 350px) {
+  .path-heading { flex-wrap: wrap; }
+  .path-score { order: 1; width: 100%; }
+  .path-stop strong { font-size: 13px; }
+  .path-actions { gap: 5px; }
+  .path-actions button { padding-inline: 10px; }
+}
+@container (max-width: 265px) {
+  .path-stops { grid-template-columns: 1fr 1fr; }
+}
+@media print { .practice-path, .path-lesson { display: none; } }

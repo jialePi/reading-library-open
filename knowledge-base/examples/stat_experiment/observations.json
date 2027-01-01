@@ -1,0 +1,13 @@
+{
+  "study": "Six synthetic volunteers; complete random assignment of exactly three to treatment, one recorded realization. No probability sampling from a larger population.",
+  "outcome": "Completed the specified task during the observation window: 1=yes, 0=no",
+  "assigned_treatment": ["u1", "u3", "u5"],
+  "rows": [
+    {"id": "u1", "outcome": 1},
+    {"id": "u2", "outcome": 0},
+    {"id": "u3", "outcome": 1},
+    {"id": "u4", "outcome": 0},
+    {"id": "u5", "outcome": 1},
+    {"id": "u6", "outcome": 1}
+  ]
+}

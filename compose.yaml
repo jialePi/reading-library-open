@@ -1,0 +1,18 @@
+services:
+  reader:
+    build:
+      context: .
+      target: reader
+    ports:
+      - "127.0.0.1:${READER_PORT:-8765}:8765"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  test:
+    profiles: [test]
+    build:
+      context: .
+      target: test
+    init: true
+    network_mode: none
+    shm_size: 1gb

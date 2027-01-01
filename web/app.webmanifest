@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "Reading Library · 计算机科学自学库",
+  "short_name": "Reading Library",
+  "lang": "zh-CN",
+  "description": "从第一行 Python 到独立项目，离线读课、做练习、复习错题。",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#f8f8f6",
+  "background_color": "#f8f8f6",
+  "icons": [
+    {"src": "/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}

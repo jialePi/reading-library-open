@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M11 · 这一行能读到谁？</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1100px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button,input,select {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+input,select { width:100% }
+button,select,summary { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover,select:hover,input:hover { border-color:var(--ink) }
+button[aria-pressed=true],button.primary {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+button.primary { padding-inline:22px }
+button.primary:enabled:hover { background:#000 }
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+summary { font-weight:500; padding-block:10px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--edge) }
+header {
+  display:flex; align-items:center; flex-wrap:wrap; justify-content:space-between; gap:10px;
+  font:500 14px/1.5 var(--mono); letter-spacing:.025em;
+}
+header svg { width:26px; height:26px; flex:none }
+header svg rect { fill:var(--ink) }
+
+.mark,.spread,.buttons { display:flex; gap:8px; align-items:center; flex-wrap:wrap }
+.mark svg path { fill:white }
+.mark svg path:last-child { fill:#c5c5c7 }
+.spread { justify-content:space-between }
+.small { color:var(--muted); font-size:14px }
+.lead { color:var(--muted); font-size:15px }
+.quiet { font-size:14px; min-height:38px; padding:6px 12px }
+#back { font-family:system-ui,sans-serif }
+#badge,#status { font:13px/1.6 var(--mono); color:var(--muted) }
+#badge { border:1px solid var(--line); border-radius:999px; padding:3px 10px }
+nav { margin:24px 0 18px; display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+nav button { border-color:var(--line); padding-inline:6px; font-size:clamp(13px,3.6vw,15px) }
+
+nav b { color:var(--muted); margin-right:12px; font:500 14px var(--mono) }
+nav button[aria-pressed=true] b { color:#cacacc }
+.workspace { display:grid; grid-template-columns:minmax(0,41fr) minmax(0,59fr); gap:18px; align-items:start }
+.panel { min-width:0; border:1px solid var(--line); background:white; border-radius:20px; padding:clamp(16px,2.2vw,26px) }
+.number { color:var(--muted); font:500 14px var(--mono); margin-right:8px }
+select { padding:7px 8px }
+form input,.kv select,#query { font-family:var(--mono) }
+.fields { display:grid; grid-template-columns:1.3fr 1fr; gap:10px; margin-top:15px }
+label,.labels { color:var(--muted); font-size:14px; font-weight:500 }
+label { display:block; margin:0 0 5px }
+.kv,.labels { display:grid; gap:8px; align-items:center; grid-template-columns:minmax(0,1.15fr) repeat(2,minmax(0,1fr)); padding:6px 8px }
+.labels { padding-bottom:0; margin-top:9px }
+.kv { border:1px solid transparent; border-radius:10px; margin-top:4px }
+.kv.current { background:var(--wash); border-color:var(--edge) }
+.kv.later { background:#f7f7f6 }
+.tag { display:inline-flex; align-items:center; gap:7px; white-space:nowrap; font-size:14px }
+.index {
+  display:inline-grid; place-items:center; width:25px; height:25px;
+  border:1px solid var(--edge); color:var(--ink); background:white; border-radius:50%;
+  font:500 15px var(--mono);
+}
+.current .index { background:var(--ink); color:white; border-color:var(--ink) }
+#mode { font-size:16px; margin-bottom:8px }
+.mode { margin-top:12px }
+.guide { margin-top:15px; padding-top:13px; border-top:1px solid var(--line); font-size:14px; color:var(--muted) }
+.guide p+p { margin-top:7px }
+.guide b { color:var(--ink) }
+#steps { display:grid; gap:7px; margin:15px 0; grid-template-columns:repeat(4,minmax(0,1fr)) }
+#steps button { padding:5px 3px; font-size:14px }
+#steps button[aria-pressed=true] { color:var(--ink); background:var(--wash); border-color:var(--ink) }
+#task { font-weight:500 }
+form { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px; margin-top:7px }
+#feedback { font-size:14px; color:var(--ink); font-weight:500 }
+#feedback:not(:empty) { margin-top:7px }
+#feedback.warm { color:var(--warm) }
+table { width:100%; table-layout:fixed; border-spacing:5px; font-size:14px; margin:8px 0 4px }
+#matrix :is(th,td) { border-radius:7px; padding:6px 1px; text-align:center; font-weight:560 }
+#matrix th { color:var(--muted) }
+#matrix th:first-child { width:20% }
+#matrix .pick th,#matrix .pick .read { color:white; background:var(--ink) }
+.read { color:var(--ink); background:#e3e4e1 }
+.blocked { background:#fafaf9; color:var(--muted) }
+.leak,.open { background:#fff0de; color:var(--warm) }
+.pick td { box-shadow:inset 0 0 0 2px var(--ink) }
+.pick .leak,.pick .open { box-shadow:inset 0 0 0 2px #c57038 }
+.pick .blocked { box-shadow:inset 0 0 0 2px #a3a3a5 }
+#rule { font-size:14px; margin:6px 0 15px; color:var(--muted) }
+#trace { font-size:15px }
+#equation { color:var(--muted); font:14px/1.65 var(--mono); margin-bottom:8px }
+.lane { display:flex; align-items:center; gap:12px; padding:10px 0; border-bottom:1px solid var(--line) }
+.lane .index { flex-shrink:0 }
+.lane .future { color:var(--warm); border-color:#ebbc95; background:#fff0de }
+.lane div { min-width:0; flex:1 }
+.lane small { display:block }
+.lane b { font:500 16px/1.5 var(--mono) }
+#bar { display:flex; overflow:hidden; margin-top:12px; border-radius:7px; background:var(--wash); height:32px }
+#bar span { display:grid; place-items:center; font-size:14px; font-weight:700; overflow:hidden; color:white }
+#bar span+span { box-shadow:inset 1px 0 rgba(255,255,255,.7) }
+.pos0 { background:#16665e }
+.pos1 { background:#426285 }
+.pos2 { background:#705688 }
+.discard { background:repeating-linear-gradient(125deg,#87411a 0 5px,#a35520 5px 10px) }
+#legend { font-size:14px; margin-top:6px; color:var(--muted) }
+#total { margin-top:14px; border-radius:12px; background:var(--ink); color:white; padding:14px 16px; overflow-wrap:anywhere }
+#total small { color:#dddddf }
+#total b { font:500 26px/1.32 var(--mono) }
+#explain { margin-top:12px; font-size:15px }
+#controls { margin-top:16px; border-top:1px solid var(--line); padding-top:15px }
+#controls .primary { flex:1 }
+#probe { margin-top:14px }
+#probe p { font-size:15px; margin:8px 0 12px }
+#probe table { border-collapse:collapse; font-size:15px }
+#probe :is(th,td) { padding:8px 4px; text-align:center; border-bottom:1px solid var(--line); overflow-wrap:anywhere }
+#probe :is(th,td):first-child { text-align:left; width:29% }
+#probe .active { color:var(--ink); font-weight:600; background:var(--wash) }
+#probe .buttons { margin-top:10px }
+#probe button { min-width:0; flex:1 }
+.extra { margin-top:16px; font-size:15px }
+.extra p { margin:8px 0 }
+
+@media(max-width:870px) {
+  .workspace { grid-template-columns:minmax(0,1fr) }
+  nav b { margin-right:6px }
+  .kv { padding:4px 7px }
+  .fields { margin-top:10px }
+}
+@media(max-width:540px) {
+  .guide,nav b { display:none }
+  .workspace { gap:14px }
+  .kv,.labels { gap:5px; padding-left:4px; padding-right:4px }
+  select { padding:5px 3px }
+  .tag { font-size:13px; gap:4px }
+  #steps { gap:4px }
+  #steps button { font-size:13px }
+  .lane { gap:7px; font-size:14px }
+  .lane b { font-size:15px }
+  #probe table { font-size:13px }
+  #probe :is(th,td) { padding:7px 2px }
+  #probe .buttons button { font-size:14px; padding:7px 4px }
+  #matrix { border-spacing:3px; font-size:13px }
+}
+@media(max-width:370px) {
+  main { padding-inline:14px }
+  header { font-size:13px; gap:6px }
+  .panel { padding:13px }
+  .mark { gap:5px }
+  .kv,.labels { grid-template-columns:minmax(0,1.05fr) repeat(2,minmax(0,1fr)) }
+  #status { font-size:12px }
+}
+@media(max-width:420px) {
+  h1 { margin-top:20px }
+  button { font-size:14px; padding-inline:12px }
+  nav { gap:5px; margin:18px 0 15px }
+  nav button { font-size:clamp(13px,3.6vw,15px); padding-inline:2px }
+}
+</style>
+</head>
+<body>
+<main id="leak">
+<header>
+  <div class="mark">
+    <svg width="31" height="31" viewBox="0 0 34 34" aria-hidden="true">
+      <rect width="34" height="34" rx="9" fill="#143f3d"/>
+      <path fill="#f3c28c" d="M7 7h5v5H7zm0 8h5v5H7zm8 0h5v5h-5z"/>
+      <path fill="#a0ebce" d="M7 23h5v5H7zm8 0h5v5h-5zm8 0h5v5h-5z"/>
+    </svg>
+    <span>Reading Library　/　M11</span>
+  </div>
+  <button id="back" class="quiet" hidden>返回讲义</button>
+  <small id="badge">单头注意力</small>
+</header>
+<h1>这一行能读到谁？</h1>
+<p class="lead">给三个位置分配权重。先猜输出，再检验后文能不能改变前面的结果。</p>
+<nav aria-label="选择实验起点">
+  <button id="basic"><b>01</b>两个键竞争</button>
+  <button id="leakScene"><b>02</b>分母偷看</button>
+  <button id="reverse"><b>03</b>负查询</button>
+</nav>
+<div class="workspace">
+  <section class="panel" aria-labelledby="inputs">
+    <div class="spread">
+      <h2 id="inputs"><span class="number">01</span>调整输入</h2>
+      <button id="reset" class="quiet">恢复本题</button>
+    </div>
+    <div class="fields">
+      <div><label for="row">读哪一行</label>
+        <select id="row">
+          <option value="0">位置 0</option><option value="1">位置 1</option><option value="2">位置 2</option>
+        </select>
+      </div>
+      <div><label for="query">查询 Q</label><select id="query"></select></div>
+    </div>
+    <div class="labels" aria-hidden="true"><span>位置</span><span>键 K</span><span>值 V</span></div>
+    <div id="kvRows"></div>
+    <label for="mode" class="mode">怎样处理后文</label>
+    <select id="mode">
+      <option value="causal">先遮挡，再归一化</option>
+      <option value="late">先归一化，再清零（故障）</option>
+      <option value="open">全部参与（无掩码）</option>
+    </select>
+    <p class="small">切换位置时沿用同一个 Q。改动任一输入，当前步骤会同步重算。</p>
+    <div class="guide">
+      <p><b>查询与键</b>　Q 和每个 K 的乘积决定分数，分数越高，分到的权重越多。</p>
+      <p><b>值</b>　把每个 V 乘上相应权重，再加起来。权重最大的位置也未必贡献最多。</p>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="resultHeading">
+    <div class="spread">
+      <h2 id="resultHeading"><span class="number">02</span>逐步核算</h2>
+      <small id="status" role="status"></small>
+    </div>
+    <div id="steps" role="group" aria-label="核算步骤">
+      <button id="step0">可见性</button><button id="step1">分数</button>
+      <button id="step2">权重</button><button id="step3">输出</button>
+    </div>
+    <div id="trace">
+      <section id="start">
+        <p id="task"></p>
+        <table id="matrix" aria-label="不同查询位置能够读取的键和值">
+          <thead><tr><th scope="col">行</th><th scope="col">位置 0</th><th scope="col">位置 1</th><th scope="col">位置 2</th></tr></thead>
+          <tbody id="matrixBody"></tbody>
+        </table>
+        <p id="rule"></p>
+        <label for="guess">预测输出，可填小数或分数</label>
+        <form id="guessForm">
+          <input id="guess" type="text" maxlength="24" autocomplete="off" spellcheck="false" aria-describedby="feedback" placeholder="写下你的结果">
+          <button>核对预测</button>
+        </form>
+        <p id="feedback" role="status"></p>
+      </section>
+      <section id="mathView" hidden>
+        <h3 id="formula"></h3>
+        <p id="equation"></p>
+        <div id="lanes"></div>
+        <div id="barView">
+          <div id="bar" aria-hidden="true"></div>
+          <div id="legend"></div>
+        </div>
+        <div id="total" aria-live="polite" aria-atomic="true"></div>
+        <p id="explain"></p>
+      </section>
+    </div>
+    <div id="controls" class="buttons">
+      <button id="prev">上一步</button>
+      <button id="next" class="primary">算分数</button>
+    </div>
+  </section>
+</div>
+<section class="panel" id="probe" hidden aria-labelledby="probeHeading">
+  <h2 id="probeHeading"><span class="number">03</span>后文扰动试验</h2>
+  <p id="probeQuestion"></p>
+  <div id="experiment">
+    <details id="results">
+      <summary>展开三种规则的对照结果</summary>
+      <table aria-label="每次只改位置 2 的一个量，各规则下的输出">
+        <thead><tr><th scope="col">输入</th><th scope="col">先遮挡</th><th scope="col">后清零</th><th scope="col">全读</th></tr></thead>
+        <tbody id="comparison"></tbody>
+      </table>
+      <p id="diagnosis"></p>
+      <div class="buttons">
+        <button id="swapKey" class="quiet"></button>
+        <button id="swapValue" class="quiet"></button>
+      </div>
+      <p class="small">按钮会把这次改动带回输入区。再试另一种改动前，先恢复本题，保证每次只改一项。</p>
+    </details>
+  </div>
+</section>
+<details class="extra">
+  <summary>手算规则与舍入</summary>
+  <p>查询 Q、键 K、值 V 在这里各只有一个数。一般的注意力分数是点积除以 √d，这里宽度 d 为 1，分数就是 Q × K。只算选定的一行。</p>
+  <p>对参加归一化的每个分数 s 取 exp(s)，用这一项除以所有这些项之和，就得到 Softmax 权重。最后将实际保留的权重与各个值对应相乘，再相加。</p>
+  <p>ln 是自然对数，exp 是它的反函数。exp(0) = 1，exp(ln 3) = 3，exp(−ln 3) = 1/3。查询为 2 时，exp(2 × ln 3) = 9。</p>
+  <p>为避免指数过大，程序从每个参与的分数中减去共同最大值。分子和分母都乘以同一个正数，权重不变。界面用平移前的数方便手算，小数最多显示四位，计算一直使用未舍入值。预测允许绝对误差不超过 0.001。</p>
+</details>
+<footer>只展示一个注意力头的汇总，不含投影层、残差、训练或下一词元预测。这里的三个位置是手工指定的数字。页面只在本地计算，不记录成绩。</footer>
+<noscript>交互推演需要浏览器启用 JavaScript。也可以展开手算规则，用纸笔完成。</noscript>
+</main>
+<script>
+"use strict";
+const modes = ["causal", "late", "open"];
+const keyValues = [-Math.log(3), -Math.log(2), 0, Math.log(2), Math.log(3), Math.log(6)];
+const scenes = {
+  basic: {row: 1, query: 1, keys: [0, Math.log(3), Math.log(6)], values: [2, 6, 100], mode: "causal"},
+  leakScene: {row: 1, query: 1, keys: [0, 0, Math.log(6)], values: [2, 6, 100], mode: "late"},
+  reverse: {row: 2, query: -1, keys: [Math.log(2), 0, Math.log(2)], values: [-4, 2, 8], mode: "causal"}
+};
+
+function access(row, column, mode) {
+  if (column <= row) return "read";
+  return {causal: "blocked", late: "leak", open: "open"}[mode];
+}
+
+function attention({row, query, keys, values, mode}) {
+  const roles = keys.map((_, j) => access(row, j, mode));
+  // null 表示没有参与计算，和分数为 0 不同。
+  const scores = keys.map((k, j) => roles[j] === "blocked" ? null : query * k);
+  const peak = Math.max(...scores.filter(s => s !== null));
+  const exps = scores.map(s => s === null ? 0 : Math.exp(s - peak));
+  const sum = xs => xs.reduce((a, b) => a + b, 0);
+  const normalizer = sum(exps);
+  const raw = exps.map(e => e / normalizer);
+  const weights = raw.map((a, j) => roles[j] === "leak" ? 0 : a);
+  const terms = weights.map((a, j) => a * values[j]);
+  return {roles, scores, peak, exps, normalizer, raw, weights, terms,
+          mass: sum(weights), output: sum(terms)};
+}
+
+// 两次干预都从同一份原输入出发，互不串接。
+function compare(state) {
+  if (state.row === 2) return [];
+  const key = state.keys[2] === 0 ? Math.log(6) : 0;
+  const value = state.values[2] === 0 ? 6 : -state.values[2];
+  const withKey = {...state, keys: [state.keys[0], state.keys[1], key]};
+  const withValue = {...state, values: [state.values[0], state.values[1], value]};
+  return [state, withKey, withValue].map(input => ({
+    input, outputs: modes.map(mode => attention({...input, mode}).output)
+  }));
+}
+
+function prediction(text, expected) {
+  const clean = text.trim().replaceAll("−", "-");
+  if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:\/\d+)?$/.test(clean)) return "invalid";
+  const [n, d = 1] = clean.split("/").map(Number);
+  if (!d || !Number.isFinite(n) || !Number.isFinite(d)) return "invalid";
+  return Math.abs(n / d - expected) <= 0.001 + 1e-12 ? "correct" : "retry";
+}
+
+const $ = id => document.getElementById(id);
+const keyLabels = ["−ln 3", "−ln 2", "0", "ln 2", "ln 3", "ln 6"];
+const valueChoices = [-100, -8, -6, -4, -3, -2, -1, 0, 1, 2, 3, 4, 6, 8, 100];
+const roleLabels = {read: "可读", blocked: "遮挡", leak: "进分母", open: "越界读"};
+const modeLabels = {causal: "先遮挡", late: "后清零", open: "全读"};
+let scene = "basic";
+let stage = 0;
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+function fmt(x) { return String(Number(x.toFixed(4))).replace("-", "−"); }
+function keyLabel(x) { return keyLabels[keyValues.indexOf(x)]; }
+function factor(x) { return x < 0 ? "(" + fmt(x) + ")" : fmt(x); }
+
+function addOptions(control, values, label) {
+  for (const value of values) {
+    const opt = el("option", label(value));
+    opt.value = String(value);
+    control.append(opt);
+  }
+}
+
+function makeInputs() {
+  addOptions($("query"), [-2, -1, 0, 1, 2], fmt);
+  for (let j = 0; j < 3; j++) {
+    const row = el("div", undefined, "kv");
+    row.id = "row" + j;
+    const caption = el("div", undefined, "tag");
+    const role = el("span");
+    role.id = "role" + j;
+    caption.append(el("span", j, "index"), role);
+    const k = el("select"), v = el("select");
+    k.id = "k" + j;
+    v.id = "v" + j;
+    k.setAttribute("aria-label", "位置 " + j + " 的键 K");
+    v.setAttribute("aria-label", "位置 " + j + " 的值 V");
+    addOptions(k, keyValues, keyLabel);
+    addOptions(v, valueChoices, fmt);
+    row.append(caption, k, v);
+    $("kvRows").append(row);
+  }
+}
+
+function readState() {
+  const vector = prefix => [0, 1, 2].map(i => Number($(prefix + i).value));
+  return {row: Number($("row").value), query: Number($("query").value),
+          keys: vector("k"), values: vector("v"), mode: $("mode").value};
+}
+
+function setState(state) {
+  $("row").value = state.row;
+  $("query").value = state.query;
+  $("mode").value = state.mode;
+  state.keys.forEach((k, i) => { $("k" + i).value = k; });
+  state.values.forEach((v, i) => { $("v" + i).value = v; });
+}
+
+function clearGuess() {
+  $("guess").value = "";
+  $("feedback").textContent = "";
+}
+
+function selectScene(id) {
+  scene = id;
+  stage = 0;
+  setState(scenes[id]);
+  clearGuess();
+  for (const key of Object.keys(scenes)) $(key).setAttribute("aria-pressed", String(key === id));
+  render();
+}
+
+function drawMatrix(state) {
+  const {row, mode, query} = state;
+  $("matrixBody").replaceChildren();
+  for (let i = 0; i < 3; i++) {
+    const tr = el("tr", undefined, i === row ? "pick" : "");
+    const th = el("th", i === row ? "选 " + i : i);
+    th.scope = "row";
+    tr.append(th);
+    for (let j = 0; j < 3; j++) {
+      const role = access(i, j, mode);
+      tr.append(el("td", roleLabels[role], role));
+    }
+    $("matrixBody").append(tr);
+  }
+  let message = "因果规则允许读取本行和前文。";
+  if (row === 2) message += "当前已是末行，三种设置都读到全部位置。";
+  else if (mode === "causal") message += "遮住的位置不参与分母，分数为 0 的可见位置仍要参与。";
+  else if (mode === "late") message += "此处故意让后文参与分母，再清零它的权重，不重新归一化。";
+  else message += "此处取消限制，后文的键和值都参与。";
+  $("task").textContent = "查询 Q = " + fmt(query) + "，位置 " + row + " 的输出是多少？";
+  $("rule").textContent = message;
+}
+
+function addLane(position, role, line1, line2, result) {
+  const lane = el("div", undefined, "lane");
+  const label = el("span", position, "index" + (role === "read" ? "" : " future"));
+  const terms = el("div");
+  terms.append(el("span", line1), el("small", line2));
+  lane.append(label, terms, el("b", result));
+  $("lanes").append(lane);
+}
+
+function drawBar(a) {
+  $("bar").replaceChildren();
+  const notes = [];
+  a.raw.forEach((share, j) => {
+    if (share === 0) return;
+    const discarded = a.roles[j] === "leak";
+    const segment = el("span", share >= 0.105 ? String(j) : "", discarded ? "discard" : "pos" + j);
+    segment.style.width = share * 100 + "%";
+    $("bar").append(segment);
+    notes.push("位置 " + j + " 占 " + fmt(share * 100) + "%" + (discarded ? "（斜纹，清零）" : ""));
+  });
+  $("legend").textContent = notes.join("，");
+}
+
+function drawTotal(label, value, equation) {
+  const top = el("div", undefined, "spread");
+  top.append(el("small", label), el("b", fmt(value)));
+  $("total").replaceChildren(top, el("div", equation));
+}
+
+function drawCalculation(s, a) {
+  const {row, query, keys, values, mode} = s;
+  // 选项内的指数很小，手算展示用平移前的量。权重和输出均由稳定形式得到。
+  const hand = a.scores.map(x => x === null ? 0 : Math.exp(x));
+  const z = hand.reduce((sum, x) => sum + x, 0);
+  const present = hand.filter(x => x > 0).map(fmt).join(" + ");
+  const leak = mode === "late" && row < 2;
+  const first = stage === 1, second = stage === 2;
+  $("formula").textContent = first ? "分数 s = Q × K" : second ? "归一化权重 = exp(s) ÷ Z" : "输出 = 各个权重与值的乘积之和";
+  $("equation").textContent = first ? "宽度为 1。先相乘，再取指数。exp(0) = 1。" :
+    second ? "指数和 Z = " + present + " ≈ " + fmt(z) : "位置 " + row + " · 保留的权重和为 " + fmt(a.mass);
+  $("lanes").replaceChildren();
+  for (let j = 0; j < 3; j++) {
+    const role = a.roles[j];
+    if (role === "blocked") {
+      addLane(j, role, "先遮挡后文", "不参与分母和汇总", "—");
+    } else if (first) {
+      const k = keys[j] < 0 ? "(" + keyLabel(keys[j]) + ")" : keyLabel(keys[j]);
+      addLane(j, role, fmt(query) + " × " + k, "分数 s ≈ " + fmt(a.scores[j]), "exp(s) ≈ " + fmt(hand[j]));
+    } else if (second) {
+      const note = role === "leak" ? "分到 " + fmt(a.raw[j]) + " 后清零" :
+        role === "open" ? "后文也保留" : "保留权重";
+      addLane(j, role, fmt(hand[j]) + " ÷ " + fmt(z), note, fmt(a.weights[j]));
+    } else {
+      const note = role === "leak" ? "后文权重已清零" : "权重 × 值";
+      addLane(j, role, fmt(a.weights[j]) + " × " + factor(values[j]), note, fmt(a.terms[j]));
+    }
+  }
+  $("barView").hidden = first;
+  if (!first) drawBar(a);
+  let why;
+  if (first) {
+    drawTotal("指数和 Z", z, present);
+    why = query === 0 ? "查询为 0。参与的分数都等于 0，键有多大也无法改变分配。" :
+      query < 0 ? "查询为负，键越小，乘积越大。下一步先判断谁应当分到更大权重。" :
+      "查询为正，键越大，分数越高。指数和将成为下一步的分母。";
+    if (leak) why += " 注意后文的指数也被加进去了。";
+  } else if (second) {
+    drawTotal("保留的权重和", a.mass, a.weights.map(fmt).join(" + "));
+    why = leak ? "清零前的总和是 1。后文分走了 " + fmt(1 - a.mass) + "，清零后这部分没有还给前文。" :
+      "总和为 1。接着把每项权重乘上对应的值。";
+    if (mode === "open" && row < 2) why += " 总和正确，仍可能让未来信息进入输出。";
+  } else {
+    drawTotal("位置 " + row + " 的输出", a.output, a.terms.map(factor).join(" + "));
+    const reference = attention({...s, mode: "causal"});
+    if (row === 2) why = "已到最后一行，没有后文可挡。只测最后一行，查不出错误的掩码。";
+    else if (leak) why = "先遮挡本应得到 " + fmt(reference.output) + "。这里后文只改变分母，结果相当于把该数乘以 " + fmt(a.mass) + "。";
+    else if (mode === "open") why = "先遮挡时输出为 " + fmt(reference.output) + "。当前后文既能分走权重，也能贡献自己的值。";
+    else why = "后文没有分到权重。试着单独改动后文的键或值，再检查当前行。";
+  }
+  $("explain").textContent = why;
+}
+
+function drawProbe(state) {
+  const trials = compare(state);
+  $("experiment").hidden = trials.length === 0;
+  if (!trials.length) {
+    $("results").open = false;
+    $("probeQuestion").textContent = "位置 2 后面没有可改的词。先把读取位置改为 0 或 1，再做试验。";
+    return;
+  }
+  const key = keyLabel(trials[1].input.keys[2]);
+  const value = fmt(trials[2].input.values[2]);
+  $("probeQuestion").textContent = "看位置 " + state.row + "。从原输入各做一次改动，把位置 2 的键换成 " +
+    key + "，或把它的值换成 " + value + "。先猜哪种规则的输出会变。";
+  $("comparison").replaceChildren();
+  const labels = ["原输入", "键改 " + key, "值改 " + value];
+  trials.forEach(({outputs}, i) => {
+    const tr = el("tr");
+    const th = el("th", labels[i]);
+    th.scope = "row";
+    tr.append(th);
+    outputs.forEach((v, j) => tr.append(el("td", fmt(v), modes[j] === state.mode ? "active" : "")));
+    $("comparison").append(tr);
+  });
+  const changed = Math.abs(trials[0].outputs[1] - trials[1].outputs[1]) > 1e-10;
+  let note = "先遮挡时，两次改动都不影响当前行。";
+  if (state.query === 0) note += "Q 为 0，改键时三个规则的分数都不变。再把 Q 改成 1。";
+  else if (!changed) note += "前缀加权和恰好是 0，分母改变也看不出差别。换一个可见的值再试。";
+  else note += "后清零时，只换未来的值看不出异常，换未来的键却能改变结果。";
+  $("diagnosis").textContent = note + "全读时，未来的值直接参与汇总。";
+  $("swapKey").textContent = "只改键为 " + key;
+  $("swapValue").textContent = "只改值为 " + value;
+  function apply(input) {
+    setState(input);
+    clearGuess();
+    render();
+    $("step3").focus();
+  }
+  $("swapKey").onclick = () => apply(trials[1].input);
+  $("swapValue").onclick = () => apply(trials[2].input);
+}
+
+function render() {
+  const state = readState();
+  const a = attention(state);
+  for (let j = 0; j < 3; j++) {
+    $("role" + j).textContent = ["前文", "当前", "后文"][Math.sign(j - state.row) + 1];
+    $("row" + j).className = "kv" + (j === state.row ? " current" : j > state.row ? " later" : "");
+  }
+  for (let i = 0; i < 4; i++) $("step" + i).setAttribute("aria-pressed", String(i === stage));
+  $("status").textContent = "位置 " + state.row + " · " + modeLabels[state.mode];
+  $("start").hidden = stage !== 0;
+  $("mathView").hidden = stage === 0;
+  $("probe").hidden = stage !== 3;
+  if (stage === 0) drawMatrix(state);
+  else drawCalculation(state, a);
+  if (stage === 3) drawProbe(state);
+  else $("results").open = false;
+  $("prev").disabled = stage === 0;
+  $("next").textContent = ["算分数", "分配权重", "算输出", "盖住结果，再预测"][stage];
+}
+
+makeInputs();
+for (const key of Object.keys(scenes)) $(key).onclick = () => selectScene(key);
+$("reset").onclick = () => selectScene(scene);
+for (const input of document.querySelectorAll("select")) {
+  input.onchange = () => { clearGuess(); render(); };
+}
+$("guess").oninput = () => { $("feedback").textContent = ""; };
+$("guessForm").onsubmit = event => {
+  event.preventDefault();
+  const verdict = prediction($("guess").value, attention(readState()).output);
+  $("feedback").className = verdict === "correct" ? "" : "warm";
+  $("feedback").textContent = {
+    invalid: "请填数字或分数，分母要是正整数。负号写在最前面。",
+    correct: "预测相符。接下来核对每个位置贡献了多少。",
+    retry: "还不相符。先查哪些位置进了分母，再查哪些值实际参与了汇总。"
+  }[verdict];
+};
+function move(to) {
+  stage = to;
+  if (stage === 0) clearGuess();
+  render();
+}
+for (let i = 0; i < 4; i++) $("step" + i).onclick = () => move(i);
+$("prev").onclick = () => {
+  move(Math.max(0, stage - 1));
+  if (stage === 0) $("guess").focus();
+};
+$("next").onclick = () => {
+  move((stage + 1) % 4);
+  if (stage === 0) $("guess").focus();
+};
+if (location.protocol !== "file:" && document.referrer && new URL(document.referrer).origin === location.origin) {
+  $("badge").hidden = true;
+  $("back").hidden = false;
+  $("back").onclick = () => history.back();
+}
+selectScene(location.hash === "#leak" ? "leakScene" : location.hash === "#reverse" ? "reverse" : "basic");
+</script>
+</body>
+</html>

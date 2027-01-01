@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M05 · 一只按钮改变两盏灯</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1100px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button,input {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+input { width:100% }
+button,summary { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover,input:hover { border-color:var(--ink) }
+button[aria-pressed=true],button.primary {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+button.primary { padding-inline:22px }
+button.primary:enabled:hover { background:#000 }
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+summary { font-weight:500; padding-block:10px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--edge) }
+
+header span {
+  display:inline-block; font:14px/1.5 var(--mono); letter-spacing:.04em;
+  padding:4px 12px; border-radius:999px; border:1px solid var(--edge);
+}
+main > p { color:var(--muted); font-size:15px; max-width:55em }
+p + p { margin-top:.6em }
+nav { margin:24px 0 18px; display:grid; gap:8px; grid-template-columns:repeat(3,minmax(0,1fr)) }
+nav button { border-color:var(--line); padding-inline:6px; font-size:clamp(13px,3.6vw,15px) }
+
+.layout { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:18px; align-items:start }
+section { padding:clamp(16px,2.2vw,26px); border:1px solid var(--line); border-radius:20px; background:white; min-width:0 }
+#question { margin-top:8px }
+svg { display:block; width:100%; max-height:300px; margin:8px auto 0; background:var(--wash); border-radius:16px; padding:8px }
+svg text { text-anchor:middle; font:600 19px var(--mono); fill:var(--ink) }
+.wire { stroke:#aaa9a5; stroke-width:2.5 }
+.wire.on { stroke:var(--ink); stroke-width:5 }
+.bulb { fill:white; stroke:#858589; stroke-width:1.5 }
+.bulb.on { fill:#ffd665; stroke:#805000 }
+.offtarget { fill:none; stroke:#ae3c16; stroke-width:2.3; stroke-dasharray:4 3 }
+.legend { display:flex; gap:10px; flex-wrap:wrap; align-items:center; color:var(--muted); font-size:14px; margin:8px 0 12px }
+.legend i { display:inline-block; width:14px; height:14px; border-radius:50%; vertical-align:-2px; margin-right:4px }
+.lit { background:#ffd665; border:1px solid #805000 }
+.diff { border:2px dashed #ae3c16 }
+.legend .pressed { background:var(--ink); height:4px; border-radius:1px; vertical-align:3px }
+#switches { display:grid; grid-template-columns:repeat(3,1fr); gap:8px }
+#switches:has(:nth-child(4):last-child) { grid-template-columns:repeat(2,1fr) }
+#switches button { display:flex; gap:4px; align-items:center; flex-wrap:wrap; justify-content:space-between; font:600 16px/1.5 var(--mono) }
+#switches small { font-weight:400; color:inherit }
+.measure { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:16px 0 }
+.measure div { border-top:1px solid var(--line); padding-top:6px; overflow-wrap:anywhere }
+.measure strong { font:500 22px/1.3 var(--mono); display:block; margin-top:2px; letter-spacing:.04em }
+#status { background:var(--wash); border-radius:14px; padding:14px 16px; margin:12px 0 }
+.actions,.options { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0 }
+label { display:inline-flex; align-items:center; gap:6px; min-height:42px; cursor:pointer; padding:0 7px; border:1px solid var(--line); border-radius:12px }
+input { accent-color:var(--ink); width:18px; height:18px; min-height:18px; padding:0; margin:0; border-radius:4px }
+
+details { border-top:1px solid var(--line); padding:4px 0 }
+details[open] { padding-bottom:12px }
+ol { padding-left:1.5em }
+li + li { margin-top:6px }
+#checks { margin-top:8px; font-size:15px }
+#solutions { display:grid; gap:8px; margin:12px 0 }
+#solutions button { text-align:left; border-radius:12px }
+.results { margin-top:14px }
+
+@media(max-width:850px) {
+  .layout { grid-template-columns:minmax(0,1fr) }
+}
+@media(max-width:520px) {
+  #switches button { justify-content:center; padding:7px 4px; font-size:15px }
+  #switches small { font-size:13px }
+  .measure strong { font-size:19px }
+  #question { font-size:15px }
+  .options { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
+  .options label { justify-content:center; min-height:44px }
+}
+@media(max-width:360px) {
+  .layout section { padding:13px }
+  #switches button { font-size:14px; gap:3px }
+  .legend { font-size:13px; gap:7px }
+}
+@media(max-width:420px) {
+  h1 { margin-top:20px }
+  button { font-size:14px; padding-inline:12px }
+  nav { gap:5px; margin:18px 0 15px }
+  nav button { font-size:clamp(13px,3.6vw,15px); padding-inline:2px }
+}
+</style>
+</head>
+<body>
+<main>
+<header><span>M05　离散数学</span><h1>一只按钮改变两盏灯</h1></header>
+<p>从全灭出发，选中一条线，它两端的灯就会翻转。再点一次取消这次选择，费用也会退回。先猜结果，再动手。</p>
+<nav aria-label="选择实验">
+<button type="button">1　断线</button>
+<button type="button">2　树</button>
+<button type="button">3　环</button>
+</nav>
+<div class="layout">
+<section aria-labelledby="scenario">
+  <h2 id="scenario"></h2>
+  <p id="question"></p>
+  <svg viewBox="0 0 368 176" role="img" aria-label="六盏灯的连线与当前亮灭，具体名单在下方"></svg>
+  <div class="legend"><span><i class="lit"></i>亮灯</span><span><i class="diff"></i>与目标不同</span><span><i class="pressed"></i>已选择</span></div>
+  <div id="switches" aria-label="选择或取消一条连线"></div>
+  <div class="measure">
+    <div><small>目标亮灯</small><strong id="wanted"></strong></div>
+    <div><small>当前亮灯</small><strong id="lit"></strong></div>
+    <div><small>还需翻转奇数次</small><strong id="mismatch"></strong></div>
+    <div><small>已选按钮 / 总费用</small><strong id="spent"></strong></div>
+  </div>
+  <p role="status" id="status"></p>
+  <div class="actions"><button id="undo">撤回一步</button><button id="clear">取消所有选择</button></div>
+  <details>
+    <summary>自己换一个目标</summary>
+    <p class="note">勾选最后要亮的灯。保留当前选择，观察差异怎样变化。</p>
+    <div class="options"></div>
+    <button id="reset">恢复本题初始条件</button>
+  </details>
+</section>
+<section aria-labelledby="reason">
+  <h2 id="reason">从尝试走向证明</h2>
+  <p class="note">把当前亮灭与目标不同的灯圈起来。能沿连线走到一起的灯是一组，也叫连通分量。</p>
+  <div id="checks"></div>
+  <p id="predict"></p>
+  <ol id="steps" aria-live="polite"></ol>
+  <div class="actions"><button id="step" class="primary">推一步</button><button id="again">重读推导</button></div>
+  <details id="key">
+    <summary>核对所有方案和最低费用</summary>
+    <p id="count"></p>
+    <div id="solutions"></div>
+    <p class="note">从全灭算起。每只按钮只选或不选，顺序不计。这里只枚举六盏灯的小例子。每多一只按钮，候选集合数就翻倍。</p>
+  </details>
+  <details>
+    <summary>合上实验，自己证明</summary>
+    <p id="extension"></p>
+    <details><summary>只看核对要点</summary><p id="rubric"></p></details>
+  </details>
+</section>
+</div>
+<footer>换实验会清空当前选择。页面在本机计算，不保存作答。回到 M05 精练后，选第 1 组练不变式，第 2 组练树上的构造，第 3、4 组练计数与最优性。</footer>
+</main>
+<script>
+"use strict";
+const names = "ABCDEF";
+const prices = {AB:2, BC:3, CD:2, DE:1, EF:2, AC:8};
+const labs = [
+  {title:"总共差两盏，能做到吗？", edges:["AB","BC","CD","EF"], goal:"AF",
+   intro:"D 和 E 之间断开了。目标只有 A、F 亮。任意点几次，观察两组虚线圈的个数。",
+   predict:"每组的圈数会变，奇偶性也能变吗？",
+   extension:"保持断线。从初始目标 AF 出发，把 F 换成 C，能否达到只有 A、C 亮？给一组按钮，说明每组恰好满足什么条件。",
+   rubric:"按 AB 和 BC，B 被翻两次。第一组有两个目标，第二组为零。要排除其他不可能的目标，应逐组检查奇偶性。"},
+  {title:"从只有一条边的灯开始", edges:["AB","BC","CD","DE","EF"], goal:"BF",
+   intro:"把 DE 接回去，形成一条链。只让 B 和 F 亮。先想一下，唯一连着 A 的按钮能不能按？",
+   predict:"从左到右依次决定每条边，把 F 留到最后。第一条边必须选，还是必须不选？",
+   extension:"沿用这条链，给两盏不同的灯指定亮灯目标。证明选中它们之间的整段路径一定可行，而且没有第二套方案。",
+   rubric:"路径中间的点各翻两次，两端各翻一次。最左侧叶子强制决定第一条边，去掉叶子后重复此论证，所有边都被唯一决定。"},
+  {title:"按钮最少，费用也最低吗？", edges:["AB","BC","CD","DE","EF","AC"], goal:"AC",
+   intro:"给链加上 AC，从全灭重新开始，只让 A、C 亮。先试一个按钮的解，再找一个更便宜的解。",
+   predict:"先决定 AC 选还是不选。固定这个选择以后，剩下的问题和上一关有什么关系？",
+   extension:"回到只亮 A 和 C 的初始任务，只改变 AC 的费用。它等于多少时两套方案同价？若改成 4，哪套更便宜？",
+   rubric:"AB 加 BC 共 5，AC 为 5 时同价。改为 4 后只选 AC 更便宜。换目标时要重新比较，不能套用这个阈值。"}
+];
+function flip(set, edge) {
+  for (const point of edge) {
+    if (set.has(point)) set.delete(point);
+    else set.add(point);
+  }
+}
+const ordered = set => [...names].filter(name => set.has(name)).join("");
+function evaluate(lab, chosen, target) {
+  const on = new Set();
+  let cost = 0;
+  for (const edge of chosen) {
+    flip(on, edge);
+    cost += prices[edge];
+  }
+  const diff = new Set(target);
+  flip(diff, on);
+  const groups = lab.edges.includes("DE") ? ["ABCDEF"] : ["ABCD","EF"];
+  const counts = groups.map(group => [...group].filter(id => diff.has(id)).length);
+  return {lit:ordered(on), mismatch:ordered(diff), cost, groups, counts};
+}
+function solve(lab, target) {
+  const answers = [];
+  for (let mask=0; mask < 2 ** lab.edges.length; mask++) {
+    const chosen = lab.edges.filter((_, i) => (mask >> i) & 1);
+    const result = evaluate(lab, chosen, target);
+    if (!result.mismatch) answers.push({chosen,cost:result.cost});
+  }
+  return answers.sort((a,b) => a.cost - b.cost);
+}
+// Force each path edge from left to right. AC, when present, is the free choice.
+function reason(lab, target) {
+  const {groups,counts} = evaluate(lab, [], target);
+  const bad = groups.filter((_, i) => counts[i] % 2);
+  const steps = ["先从全灭重新推。各组初始圈数为 " + groups.map((g,i) => g + " 有 " + counts[i] + " 个").join("，") + "。"];
+  if (bad.length) {
+    return steps.concat(["一条边两端都在同组。翻转后圈数只能加二、减二或不变。",
+      bad.join("、") + " 中的圈数为奇数，无法降到零。无论试多少次都没有方案。"]);
+  }
+  steps.push("每组圈数均为偶数。接下来要真正构造方案，才能说明这样就够了。");
+  for (const chord of lab.edges.includes("AC") ? [false,true] : [false]) {
+    const chosen = new Set(), diff = new Set(target);
+    if (chord) { chosen.add("AC"); flip(diff, "AC"); }
+    if (lab.edges.includes("AC")) steps.push((chord ? "重新从全灭开始，先选 AC。" : "先假定不选 AC。") +
+      "剩下可用的边连成一条链。现在还差 " + (ordered(diff) || "零盏灯") + "。");
+    for (const group of groups) {
+      for (let i=0; i<group.length-1; i++) {
+        const a = group[i], edge = a + group[i+1], use = diff.has(a);
+        if (use) { chosen.add(edge); flip(diff, edge); }
+        steps.push(a + (use ? " 有圈，只能选 " : " 无圈，不能选 ") + edge +
+          "。划掉 " + a + "，剩下的圈为 " + (ordered(diff) || "零") + "。");
+      }
+      steps.push("只剩 " + group.at(-1) + " 要确认。这一组始终有偶数个圈，所以它必然没有圈。");
+    }
+    steps.push("得到 " + ([...chosen].join("、") || "空集合") + "，费用 " + evaluate(lab,chosen,target).cost + "。");
+  }
+  if (lab.edges.includes("AC")) steps.push("AC 的两种选择已经全部试完，每次选定后，其余边都被强制确定。比较两种费用就能判断哪套最省。");
+  return steps;
+}
+const $ = id => document.getElementById(id);
+const tabs = [...document.querySelectorAll("nav button")];
+const graph = document.querySelector("svg");
+const positions = {A:[29,50],B:[91,125],C:[153,50],D:[215,50],E:[277,125],F:[339,50]};
+let lab, target, selected, previous, steps;
+function draw(result) {
+  graph.replaceChildren();
+  function add(tag, attrs) {
+    const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+    for (const [key,value] of Object.entries(attrs)) node.setAttribute(key,value);
+    graph.append(node);
+    return node;
+  }
+  for (const edge of lab.edges) {
+    const [x1,y1] = positions[edge[0]], [x2,y2] = positions[edge[1]];
+    add("line",{x1,y1,x2,y2,class:selected.has(edge) ? "wire on" : "wire"});
+  }
+  for (const name of names) {
+    const [cx,cy] = positions[name];
+    add("circle",{cx,cy,r:19,class:result.lit.includes(name) ? "bulb on" : "bulb"});
+    if (result.mismatch.includes(name)) add("circle",{cx,cy,r:25,class:"offtarget"});
+    add("text",{x:cx,y:cy+6}).textContent = name;
+  }
+}
+function update() {
+  const result = evaluate(lab, selected, target);
+  draw(result);
+  $("wanted").textContent = target || "全灭";
+  $("lit").textContent = result.lit || "全灭";
+  $("mismatch").textContent = result.mismatch || "无";
+  $("spent").textContent = selected.size + " / " + result.cost;
+  $("undo").disabled = !previous.length;
+  $("clear").disabled = !selected.size;
+  for (const button of $("switches").children) {
+    button.setAttribute("aria-pressed",String(selected.has(button.value)));
+  }
+  const message = result.mismatch ? "还差 " + result.mismatch + "。下一步能让几个圈消失？" :
+    "已达到目标，费用 " + result.cost + "。还有不同的选择吗？";
+  $("status").textContent = "现在" + (result.lit ? "亮着 " + result.lit : "全灭") + "。" + message;
+  $("checks").textContent = result.groups.map((group,i) => group + " 有 " + result.counts[i] + " 个圈（" +
+    (result.counts[i] % 2 ? "奇" : "偶") + "）").join("，") + "。";
+}
+function setGoal(goal) {
+  target = goal;
+  $("question").textContent = goal === lab.goal ? lab.intro :
+    "自选目标为" + (goal ? "只亮 " + goal : "全灭") + "。尝试操作，逐组检查可行性。";
+  for (const input of document.querySelectorAll(".options input")) input.checked = goal.includes(input.value);
+  steps = reason(lab, target);
+  $("steps").replaceChildren();
+  $("step").disabled = false;
+  $("again").disabled = true;
+  $("step").textContent = "推一步";
+  $("key").open = false;
+  $("solutions").replaceChildren();
+  const answers = solve(lab, target);
+  $("count").textContent = answers.length ?
+    "共 " + answers.length + " 套，最低费用 " + answers[0].cost + "。点一套可以在图上核对。" :
+    "无解。请用分量的奇偶性解释原因，再改动目标试一次。";
+  for (const item of answers) {
+    const control = document.createElement("button");
+    control.textContent = (item.chosen.join("、") || "都不选") + "　费用 " + item.cost;
+    control.onclick = () => { previous.push(new Set(selected)); selected = new Set(item.chosen); update(); };
+    $("solutions").append(control);
+  }
+  update();
+}
+function start(index) {
+  lab = labs[index];
+  selected = new Set();
+  previous = [];
+  for (const d of document.querySelectorAll("details")) d.open = false;
+  tabs.forEach((button,i) => button.setAttribute("aria-pressed",String(i === index)));
+  $("scenario").textContent = lab.title;
+  $("predict").textContent = lab.predict;
+  $("extension").textContent = lab.extension;
+  $("rubric").textContent = lab.rubric;
+  $("switches").replaceChildren();
+  for (const edge of lab.edges) {
+    const button = document.createElement("button"), fee = document.createElement("small");
+    button.value = edge;
+    button.textContent = edge;
+    fee.textContent = "费 " + prices[edge];
+    button.append(fee);
+    button.onclick = () => {
+      previous.push(new Set(selected));
+      if (selected.has(edge)) selected.delete(edge);
+      else selected.add(edge);
+      update();
+    };
+    $("switches").append(button);
+  }
+  setGoal(lab.goal);
+}
+tabs.forEach((button,i) => button.onclick = () => start(i));
+for (const name of names) {
+  const input = document.createElement("input"), label = document.createElement("label");
+  input.type = "checkbox";
+  input.value = name;
+  input.onchange = () => setGoal(Array.from(document.querySelectorAll(".options :checked"), n => n.value).join(""));
+  label.append(input,name);
+  document.querySelector(".options").append(label);
+}
+$("reset").onclick = () => start(labs.indexOf(lab));
+$("undo").onclick = () => { if (previous.length) selected = previous.pop(); update(); };
+$("clear").onclick = () => { previous.push(new Set(selected)); selected.clear(); update(); };
+$("step").onclick = () => {
+  const next = document.createElement("li");
+  next.textContent = steps[$("steps").childElementCount];
+  $("steps").append(next);
+  const remaining = steps.length - $("steps").childElementCount;
+  $("step").textContent = remaining ? "再推一步 · 还剩 " + remaining : "推导完成";
+  $("step").disabled = !remaining;
+  $("again").disabled = false;
+  // Keep the new step next to the controls, even on a short display.
+  $("again").scrollIntoView({block:"nearest"});
+};
+$("again").onclick = () => setGoal(target);
+start(0);
+</script>
+</body>
+</html>

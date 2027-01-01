@@ -1,0 +1,10 @@
+changelog:
+  categories:
+    - title: 修复
+      labels: ["bug"]
+    - title: 课程与阅读器
+      labels: ["enhancement","accessibility"]
+    - title: 学习指南
+      labels: ["documentation"]
+    - title: 其他维护
+      labels: ["*"]

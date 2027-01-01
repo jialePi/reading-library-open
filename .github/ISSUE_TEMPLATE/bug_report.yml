@@ -1,0 +1,32 @@
+name: "报告问题"
+description: "提供能重现问题的最小步骤。"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "只用模拟进度和最小示例。请勿上传教材、个人学习记录、下载记录或本机索引。"
+  - type: input
+    id: area
+    attributes:
+      label: "课程入口、书目编号或阅读器操作"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "复现步骤"
+      description: "给出从首页开始的路径、出错步骤和最小示例。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "预期结果和实际结果"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "提交号、标签或版本"
+    validations:
+      required: false

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 244" width="1200" height="244" role="img" aria-labelledby="t">
+  <title id="t">Reading Library · COMPUTER SCIENCE</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".45"><stop stop-color="#101c3b"/><stop offset="1" stop-color="#284561"/></linearGradient>
+    <pattern id="points" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="1" fill="#91e3e5" opacity=".19"/></pattern>
+    <clipPath id="page"><rect width="1200" height="244" rx="21"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)">
+    <rect width="1200" height="244" fill="url(#sky)"/>
+    <rect x="605" width="595" height="244" fill="url(#points)"/>
+    <circle cx="942" cy="121" r="203" fill="#91e3e5" opacity=".055"/>
+    <circle cx="942" cy="121" r="178" stroke="#91e3e5" opacity=".19" fill="none"/>
+    <g font-family="system-ui, -apple-system, 'Segoe UI', sans-serif">
+      <g transform="translate(60 67)" fill="#ffbe72"><rect y="5" width="7" height="12" rx="2"/><rect x="12" width="7" height="17" rx="2"/><rect x="24" y="3" width="7" height="14" rx="2"/></g>
+      <text x="109" y="83" font-size="19" font-weight="650" fill="#91e3e5" letter-spacing="3">COMPUTER SCIENCE</text>
+      <text x="55" y="174" fill="#f6f7fc" font-size="76" font-weight="750" letter-spacing="-3">Reading Library</text>
+    </g>
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M696 177C834 159 743 55 887 61S1100 176 1166 99" stroke="#70c4cc" stroke-width="2" stroke-dasharray="4 8" fill="none"/>
+      <path d="M794 81l144 37 152-37v99l-152 36-144-36z" fill="#0e243f" stroke="#77d5e2" stroke-width="5"/>
+      <path d="M802 78q66-29 136 21 73-49 144-21v97q-73-26-144 31-65-53-136-31z" fill="#94ced9"/>
+      <path d="M807 66q61-26 131 27 68-52 139-27v98q-70-22-139 33-66-55-131-33z" fill="#d6f3f2"/>
+      <path d="M821 50q65-6 117 43v104q-49-48-117-44z" fill="#faf7ea"/>
+      <path d="M1055 48q-72-2-117 45v104q48-49 117-48z" fill="#ecfafb"/>
+      <path d="M938 95v99" stroke="#6698aa" stroke-width="3"/>
+      <path d="M840 83q37 1 74 28m-74-8q40 4 74 28m-74-7q20 2 42 12M963 110q31-23 69-29m-69 50q28-20 57-26m-57 46q18-14 40-20" fill="none" stroke-width="5" stroke="#6ca2aa"/>
+      <path d="M1009 53q10-3 26-4v69l-13-9-13 16z" fill="#eb7b49"/>
+      <path d="M938 61q-3-24-18-40m30 45 19-34m-43 40-28-18" stroke="#ffce89" stroke-width="4"/>
+      <path transform="translate(759 86) scale(1.4)" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffce89"/>
+      <path transform="translate(713 132) scale(0.6)" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffce89"/>
+      <path transform="translate(1108 54) scale(1.5)" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffce89"/>
+      <path transform="translate(1148 163) scale(0.8)" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffce89"/>
+      <path transform="translate(842 207) scale(0.7)" d="M0 -10Q1 -1 10 0Q1 1 0 10Q-1 1 -10 0Q-1 -1 0 -10" fill="#ffce89"/>
+    </g>
+  </g>
+</svg>

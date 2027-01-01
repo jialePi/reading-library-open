@@ -1,0 +1,9 @@
+{
+  "design": "Independent teaching cases, selected to expose workload dependence; not a representative workload sample or preregistered study.",
+  "capacities": [3, 4],
+  "traces": {
+    "reuse": [1, 2, 3, 1, 4, 1],
+    "scan": [1, 2, 3, 4, 5, 6],
+    "cycle": [1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5]
+  }
+}

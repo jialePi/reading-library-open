@@ -1,0 +1,7 @@
+session_id	reader_id	split	pages	minutes
+S12	R06	test	1	4
+S13	R06	test	2	6
+S14	R06	test	5	12
+S15	R07	test	5	8
+S16	R08	test	1	8
+S17	R09	test	3	NA

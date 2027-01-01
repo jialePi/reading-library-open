@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>试学与回放记录 · 计算机自习室</title>
+<style>
+:root {
+  color-scheme: light;
+  --paper:#f8f8f6; --ink:#222225; --muted:#656568; --line:#dfdfdc;
+  --edge:#c8c8c5; --wash:#f1f1ef; --warm:#91421e;
+  --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+}
+* { box-sizing:border-box }
+[hidden] { display:none !important }
+body {
+  margin:0; background:var(--paper); color:var(--ink);
+  font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; accent-color:var(--ink);
+}
+main { margin:auto; max-width:1100px; padding:clamp(20px,4vw,48px) clamp(16px,5vw,50px) 52px }
+h1,h2,h3,p { margin:0 }
+h1,h2,h3 { text-wrap:balance }
+p { text-wrap:pretty }
+h1 { margin:24px 0 8px; font-size:clamp(24px,3.4vw,34px); font-weight:600; letter-spacing:-.025em; line-height:1.35 }
+h2 { font-size:19px; font-weight:600; line-height:1.5 }
+h3 { font-size:16px; font-weight:600; line-height:1.55 }
+small,footer,.note { font-size:14px; color:var(--muted) }
+footer { margin-top:24px; border-top:1px solid var(--line); padding-top:16px }
+button,input,select,textarea {
+  color:inherit; font:inherit; min-height:44px; min-width:0;
+  border:1px solid var(--edge); background:white; border-radius:12px; padding:8px 12px;
+}
+input,select,textarea { width:100% }
+button,select,summary { cursor:pointer }
+button {
+  font-size:15px; line-height:1.45; font-weight:500; border-radius:999px;
+  letter-spacing:.025em; padding-inline:16px; background:transparent;
+}
+button:enabled:hover,select:hover,input:hover,textarea:hover { border-color:var(--ink) }
+button.primary {
+  background:var(--ink); border-color:var(--ink); color:white;
+}
+button.primary { padding-inline:22px }
+button.primary:enabled:hover { background:#000 }
+button:disabled { background:var(--wash); border-color:transparent; color:#69696e; cursor:default }
+:focus-visible { outline:2px solid var(--ink); outline-offset:3px }
+summary { font-weight:500; padding-block:10px; text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--edge) }
+
+header small { color:var(--ink); font:500 14px/1.5 var(--mono); letter-spacing:.03em }
+header p { font-size:15px }
+p { margin-top:6px; color:var(--muted); font-size:14px }
+nav,.controls,.row { display:flex; align-items:center; flex-wrap:wrap; gap:10px }
+.row { justify-content:space-between }
+nav { margin:24px 0 18px; gap:6px }
+nav a {
+  flex:1; text-align:center; text-decoration:none; font-weight:500; padding:9px 12px; color:var(--ink);
+  border:1px solid var(--line); border-radius:999px; min-height:44px;
+}
+nav a:hover { border-color:var(--ink) }
+nav a[aria-current] { background:var(--ink); color:white; border-color:var(--ink) }
+label { display:grid; gap:5px; font-size:14px; font-weight:500; min-width:0 }
+label input,label textarea,label select { font-size:16px; font-weight:400 }
+input[type=date],input[type=time],input[type=number],.stamp input,#audioInfo { font-family:var(--mono) }
+textarea { resize:vertical; display:block }
+.card { padding:clamp(16px,3vw,26px); background:white; border:1px solid var(--line); border-radius:20px; min-width:0 }
+.work aside button[aria-current] small { color:#d7d7d9 }
+.work aside button:enabled:hover { border-color:var(--ink) }
+.grid { display:grid; gap:14px; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.times { grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.full { grid-column:1/-1; }
+.work { display:grid; grid-template-columns:minmax(210px,27%) minmax(0,1fr); align-items:start; gap:16px; margin-top:16px; }
+.work aside { display:grid; gap:7px; }
+.work aside button { text-align:left; padding:12px 14px; border-radius:15px; border-color:var(--line); color:var(--ink); }
+.work aside button[aria-current] { border-color:var(--ink); background:var(--ink); color:white; }
+.work aside small { display:block; font-weight:400; font-size:13px; margin-top:5px; }
+#start { max-width:100%; }
+.callout { padding:12px 14px; margin:12px 0; background:var(--wash); color:var(--ink); border-radius:14px; font-size:14px; }
+.warn { color:var(--warm); background:#fff1e7; }
+#startInfo { flex:1 1 340px; }
+#sessions { margin-top:16px; }
+#sessions .grid + .grid { margin-top:14px; }
+#progress,#reviewProgress { font-weight:650; color:var(--ink); font:500 14px/1.6 var(--mono); }
+#player { width:100%; height:46px; display:block; margin-top:10px; }
+#rubric { display:grid; gap:12px; }
+.rate { display:grid; grid-template-columns:minmax(0,1fr) minmax(115px, .5fr); gap:13px; }
+.stamp { display:flex; align-items:end; gap:8px; flex-wrap:wrap; }
+.stamp label { flex:1 1 96px; }
+.stamp button { min-height:44px; }
+.player { position:sticky; top:0; z-index:1; background:#fff; border:1px solid var(--line); padding:12px; border-radius:18px; margin:16px 0; }
+.player #audioInfo { overflow-wrap:anywhere; font-size:13px; }
+
+footer h2 { font-size:17px; }
+footer .controls { margin:10px 0; }
+#notice { color:var(--warm); font-size:14px; }
+summary { font-size:14px; }
+pre { white-space:pre-wrap; overflow-wrap:anywhere; margin:10px 0 0; background:white; border:1px solid var(--line); padding:14px; border-radius:8px; font:14px/1.65 var(--mono); }
+
+@media(max-width:985px) {
+  .times { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:720px) {
+  #trial > .row label { flex:1 1 130px; }
+  .work { grid-template-columns:minmax(0,1fr); }
+  .work aside { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .work aside button { padding:9px; }
+  .work aside small { font-size:13px; }
+  .rate { grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+  .stamp { grid-column:1/-1; }
+  .rate>label { grid-column:1/-1; }
+  .player { padding:8px 10px; }
+  nav { margin:18px 0 14px; }
+  nav a { font-size:clamp(13px,3.6vw,15px); padding-inline:4px; }
+}
+@media(max-width:420px) {
+  #sessions .grid:not(.times),#blockers { grid-template-columns:1fr; }
+  #trial > .row label { flex-basis:150px }
+  .player { position:static; }
+  .controls button { font-size:14px; padding-inline:14px; }
+}
+@media print {
+  body { background:white; }
+  nav,button,.player,footer,.work aside { display:none; }
+  .work { display:block; }
+  #sessions>div { display:block !important; page-break-inside:avoid; }
+  .card { break-inside:avoid; }
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+<small>计算机自习室　/　本机工具</small>
+<h1>试学与回放记录</h1>
+<p>按实际情况填写。录音只在本机播放，记录不会上传或影响成绩。离开前请下载草稿，刷新后页面会清空。</p>
+</header>
+<nav aria-label="记录类型">
+  <a href="#trial" id="trialTab">第一周试学与复测</a>
+  <a href="#oral" id="oralTab">第 24 篇口头回放</a>
+</nav>
+<section id="trial" aria-labelledby="trialTab">
+  <div class="card row">
+    <div id="startInfo">
+      <h2>三次试学，三次复测</h2>
+      <p>暂通过当天记为第 0 天。复测按当地日期计算，提前做的题只算练习。真人与模拟请分开填表、分别下载。</p>
+      <p id="reviewProgress"></p>
+    </div>
+    <label>本份试学记录的来源<select id="origin" data-save>
+      <option value="">请选择</option><option>真人试学（自报）</option><option>模拟试学</option>
+    </select></label>
+    <label>暂通过日<input type="date" id="start" data-save></label>
+  </div>
+  <div class="work">
+    <aside id="steps" aria-label="六次记录"></aside>
+    <div class="card">
+      <div class="row"><h2 id="heading"></h2><span id="progress"></span></div>
+      <p id="guide"></p>
+      <div id="sessions"></div>
+      <div id="sessionInfo" class="callout" role="status"></div>
+      <div class="controls">
+        <button type="button" id="prev">上一项</button>
+        <button type="button" id="next" class="primary">下一项</button>
+      </div>
+      <p>已记录只表示填完一份尝试。重做前请下载原草稿。正式成绩、复习和延期安排以学习路线为准。</p>
+    </div>
+  </div>
+</section>
+<section id="oral" aria-labelledby="oralTab" hidden>
+  <h2>回放团队短文本分享方案</h2>
+  <p>先按讲义录下第一次 20 分钟陈述，再选择音频。按下「记下此刻」标出你听到判断的位置，可点「回听」复查。没提到的项选 0 分，理由写明遗漏。</p>
+  <p>每项满分 2 分。答错或没提得 0 分，方向正确得 1 分，有具体推理和反例得 2 分。</p>
+  <div class="player">
+    <div class="row">
+      <button type="button" id="choose">选择本机录音</button>
+      <input id="file" type="file" accept="audio/*" hidden>
+      <span id="audioInfo">尚未选择音频</span>
+    </div>
+    <audio id="player" controls preload="metadata"></audio>
+  </div>
+  <div id="rubric"></div>
+  <div class="card" style="margin-top:12px">
+    <h3>最后核对两条重做条件</h3>
+    <div class="grid" id="blockers" style="margin-top:10px"></div>
+    <div id="result" class="callout" role="status"></div>
+    <p>建议通过线为 8 分。任一重做条件成立时，即使总分达标也需重做。仅汇总本人填写的判断，页面无法验证音频内容。</p>
+  </div>
+</section>
+<footer>
+  <h2>保存与分享</h2>
+  <p>本机草稿含日期、时间点和文字记录，不含录音。导入后需重新选择对应录音。请勿在文字里填写身份信息。</p>
+  <div class="controls">
+    <button type="button" id="draft" class="primary">下载本机草稿</button>
+    <button type="button" id="read">导入草稿</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+    <button type="button" id="summary">下载匿名汇总</button>
+  </div>
+  <div id="notice" role="status"></div>
+  <details><summary>预览匿名汇总 · 隐去日期、时间点、录音和全部自由文本</summary><pre id="preview"></pre></details>
+</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const prompts = [
+  ["第 1 次 · 模仿", "运行两行加法前，把字符串里的 2 改成 03。先记下你预计看到的两行输出。",0],
+  ["第 2 次 · 填空与修改", "填好循环后改成找第一个零。分别预测 7,00,0 和末项为空的 7,00, 会发生什么。",0],
+  ["第 3 次 · 独写与迁移", "合上示例，独立写出 summarize 和 first_peak。用一组没见过的并列最大值和一条末项为空的输入验证。",0],
+  ["次日 · 闭卷重写", "换一组并列值，闭卷重写两个函数。先解释第一个最大值的位置，再检查坏末项。",1],
+  ["第 7 天 · 改题", "改为统计最大值出现次数，再举一个能推翻错误做法的反例。",7],
+  ["第 30 天 · 混合抽测", "做基础复测 W1 新题，重做一道旧错题。记录测试依据和需要再练的地方。",30]
+];
+const rubric = [
+  ["需求边界","公开范围、撤回 5 秒的起点和在途请求的处理"],
+  ["单位重算","读取峰值、正文留存和带宽的算式与假设"],
+  ["路径修订","创建、公开读取、所有者撤回和读取权限由谁决定"],
+  ["故障取舍","旧缓存、权威库不可用时的拒绝和可用性代价"],
+  ["验证计划","模型与测量的区别，峰值和撤回时限的测试办法"]
+];
+const modes = ["独立完成","借助提示","看解后练习","未完成"];
+const val = id => $(id).value.trim();
+const given = id => val(id) !== "" && $(id).validity.valid;
+let current = 0, dirty = false, audioURL = null;
+const player = $("player");
+
+function localDay() {
+  const t = new Date();
+  return [t.getFullYear(),String(t.getMonth()+1).padStart(2,"0"),String(t.getDate()).padStart(2,"0")].join("-");
+}
+function plus(day, offset) {
+  const d = new Date(day+"T00:00:00Z");
+  d.setUTCDate(d.getUTCDate()+offset);
+  return d.toISOString().slice(0,10);
+}
+function field(id, title, type, options, placeholder = "") {
+  const label = document.createElement("label");
+  label.append(title);
+  const el = document.createElement(type==="note" ? "textarea" : type==="choice" ? "select" : "input");
+  el.id=id; el.dataset.save="";
+  if(type==="choice") {
+    el.add(new Option("请选择",""));
+    options.forEach(item => el.add(new Option(item,item)));
+  } else if(type==="note") {
+    el.rows=2; el.maxLength=1500; el.placeholder=placeholder;
+  } else {
+    el.type=type;
+    if(type==="number") { el.min=0; el.max=options; el.step=1; el.placeholder=placeholder; }
+  }
+  label.append(el);
+  return label;
+}
+function box(cls) {
+  const d=document.createElement("div");
+  d.className=cls;
+  return d;
+}
+function button(title, fun) {
+  const b=document.createElement("button");
+  b.type="button"; b.textContent=title; b.onclick=fun;
+  return b;
+}
+
+prompts.forEach(([title,,offset],i)=>{
+  const tab=button(title, ()=>showStep(i));
+  tab.append(document.createElement("small"));
+  $("steps").append(tab);
+  const row=box(""); row.hidden=i!==0;
+  const top=box("grid"), times=box("grid times"), notes=box("grid");
+  top.append(field("day"+i,"实际练习日期","date"),field("mode"+i,"完成情况","choice",modes));
+  times.append(field("elapsed"+i,"总用时（分钟）","number",1440),
+    field("setup"+i,"安装（分钟）","number",1440,"没有填 0"),
+    field("rest"+i,"休息（分钟）","number",1440,"没有填 0"));
+  const hints=field("hints"+i,"提示或求助次数","number",9999,"没有填 0");
+  const predicted=field("before"+i,"换题后的预期与理由","note",null,"先写预测，再运行程序");
+  const issue=field("issue"+i,"卡点及提示来源","note",null,"没有填无，遇到困难记下首次失败的输入");
+  const actual=field("after"+i,"实测结果或停笔位置","note",null,"写明对错与原因。复测时附评分和下次计划");
+  for (const x of [issue,predicted,actual]) x.className="full";
+  times.append(hints);
+  notes.append(predicted,actual,issue);
+  if (offset) {
+    const result=field("outcome"+i,"本次复测自评","choice",["闭卷通过","闭卷未通过","仅练习"]);
+    result.className="full";
+    const rule=document.createElement("small");
+    rule.textContent="闭卷通过要求独立作答，四项合计至少 7 分，实现和验证各 2 分，且无关键错误。求助或看解只记练习。";
+    result.append(rule);
+    notes.append(result);
+  }
+  row.append(top,times,notes);
+  $("sessions").append(row);
+});
+function showStep(i) {
+  current=i;
+  $("heading").textContent=prompts[i][0];
+  $("guide").textContent=prompts[i][1];
+  Array.from($("sessions").children).forEach((node,j)=>{
+    node.hidden=i!==j;
+    const tab=$("steps").children[j];
+    if (i===j) tab.setAttribute("aria-current","step");
+    else tab.removeAttribute("aria-current");
+  });
+  $("prev").disabled=!i; $("next").disabled=i===5;
+  refresh();
+}
+function moveStep(offset) {
+  showStep(current+offset);
+  $("heading").scrollIntoView({block:"start"});
+}
+$("prev").onclick=()=>moveStep(-1);
+$("next").onclick=()=>moveStep(1);
+
+function trialRows() {
+  const today=localDay();
+  const start=given("start") ? val("start") : "";
+  let lastTrial="", lastReview=start, blocked="";
+  return prompts.map(([title,_,offset],i)=>{
+    const day=val("day"+i), mode=val("mode"+i), hints=val("hints"+i);
+    const due=offset && start ? [plus(start,offset),plus(lastReview,1)].sort().pop() : "";
+    const clock=["elapsed","setup","rest"].every(k=>given(k+i));
+    const net=clock ? Number(val("elapsed"+i))-Number(val("setup"+i))-Number(val("rest"+i)) : null;
+    const length=net>0 ? net+" 分钟 · "+(net<30?"不足 30 分钟":net>45?"超过 45 分钟":"30–45 分钟内") : "";
+    let state="";
+    if (offset && !start) state="待填有效暂通过日";
+    else if (day && !given("day"+i)) state="检查日期，不能填未来";
+    else if (day && due && day<due) state="提前练习，未计入复测";
+    else if (day && !offset && day<lastTrial) state="请核对试学先后顺序";
+    else if (day && !offset && start && day>start) state="试学日晚于暂通过日";
+    else if (!day) state=blocked || (due ? (due<=today?"已到期":"未到期") : "尚未记录");
+    else if (!clock || !given("hints"+i)) state="请填整数分钟和提示次数";
+    else if (net<=0) state="净用时须大于零";
+    else if (mode==="独立完成" && Number(hints)>0) state="使用过提示，请修改完成情况";
+    else if (mode==="借助提示" && Number(hints)===0) state="请核对求助次数";
+    else if (!mode || !["before","after","issue"].every(k=>given(k+i))) state="待补齐记录";
+    let result="", advice="", passed=false;
+    if (!state && !offset) lastTrial=day;
+    if (!state && offset) {
+      const outcome=val("outcome"+i);
+      const helped=Number(hints)>0 || mode==="借助提示" || mode==="看解后练习";
+      if (helped || outcome==="仅练习") result="仅练习，需换题闭卷重做";
+      else if (!outcome) result="待填复测自评";
+      else if (mode!=="独立完成" && outcome==="闭卷通过") result="未完成，请核对复测自评";
+      else {
+        result=(day>plus(start,offset)?"延期补测":"如期复测")+" · "+outcome;
+        if (blocked) result+=" · "+blocked+"，本次不推进";
+        else if (outcome==="闭卷未通过") {
+          advice="需复习。"+plus(day,1)+" 起换题重试，重新暂通过后另建记录。";
+          blocked="前次未通过，重试后重新安排";
+        } else {
+          lastReview=day;
+          passed=true;
+        }
+      }
+    }
+    if (offset && !passed && !blocked) blocked="待补前次复测";
+    return {title,day,due,length,hints,mode,state,result,advice,passed};
+  });
+}
+
+function timestamp(t) {
+  return String(Math.floor(t/60)).padStart(2,"0")+":"+String(Math.floor(t%60)).padStart(2,"0");
+}
+function seconds(s) {
+  if (!/^\d{1,5}:[0-5]\d$/.test(s)) return NaN;
+  const [m,t]=s.split(":").map(Number); return 60*m+t;
+}
+const ready=()=>Boolean(audioURL && Number.isFinite(player.duration) && player.duration>0 && !player.error);
+rubric.forEach(([name,criteria],i)=>{
+  const row=box("card rate");
+  const title=document.createElement("h3"); title.textContent=(i+1)+" · "+name;
+  const detail=document.createElement("p"); detail.textContent=criteria;
+  const intro=box("full"); intro.append(title,detail);
+  const stamp=box("stamp");
+  const mark=button("记下此刻",()=>{
+    $("stamp"+i).value=timestamp(player.currentTime);
+    dirty=true; refresh();
+  });
+  const back=button("回听",()=>{
+    player.currentTime=seconds(val("stamp"+i));
+    player.play().catch(()=>{ $("audioInfo").textContent="请在播放器中手动播放。"; });
+  });
+  mark.id="mark"+i; back.id="back"+i;
+  for (const b of [mark,back]) b.setAttribute("aria-label",name+" · "+b.textContent);
+  const moment=field("stamp"+i,"时间点（分:秒）","text");
+  $("rubric").append(row);
+  moment.lastChild.placeholder="如 03:12"; moment.lastChild.maxLength=8;
+  stamp.append(moment,mark,back);
+  const reason=field("why"+i,"评分理由","note",null,"记下具体判断、推理或遗漏，勿写个人信息");
+  reason.className="full";
+  row.append(intro,stamp,field("score"+i,"自评分","choice",["0","1","2"]),reason);
+});
+["撤回时限过后仍允许返回旧正文？","把估算说成了实测结果？"].forEach((title,i)=>{
+  $("blockers").append(field("redo"+i,title,"choice",["是","否"]));
+});
+$("choose").onclick=()=>$("file").click();
+function detach() {
+  player.pause();
+  player.removeAttribute("src"); player.load();
+  if (audioURL) URL.revokeObjectURL(audioURL);
+  audioURL=null;
+  $("audioInfo").textContent="尚未选择音频";
+}
+$("file").onchange=()=>{
+  const file=$("file").files[0];
+  if (!file) return;
+  detach();
+  audioURL=URL.createObjectURL(file);
+  player.src=audioURL; $("audioInfo").textContent="正在读取音频";
+  $("file").value="";
+};
+player.onloadedmetadata=()=>{
+  if (ready()) $("audioInfo").textContent="录音时长 "+timestamp(player.duration)+" · 请确认与记录对应";
+  refresh();
+};
+player.onerror=()=>{
+  if (audioURL) $("audioInfo").textContent="无法播放，请改用浏览器支持的音频。";
+  refresh();
+};
+function grade() {
+  const scores=rubric.map((_,i)=>val("score"+i));
+  const invalid=[],missing=[];
+  rubric.forEach(([name],i)=>{
+    const t=seconds(val("stamp"+i));
+    const canSeek=ready() && t>=0 && t<player.duration;
+    $("mark"+i).disabled=!ready();
+    $("back"+i).disabled=!canSeek;
+    if(val("stamp"+i) && (!Number.isFinite(t) || (ready()&&!canSeek))) invalid.push(name);
+    if(!scores[i] || !val("why"+i) || (!val("stamp"+i) && scores[i]!=="0")) missing.push(name);
+  });
+  const redo=[val("redo0"),val("redo1")];
+  const forced=redo.includes("是");
+  const done=ready() && !missing.length && !invalid.length && redo.every(Boolean);
+  const total=scores.reduce((n,v)=>n+Number(v),0);
+  let msg="";
+  if (!ready()) msg="待选择可回放的音频";
+  else if (invalid.length) msg="检查时间点格式或录音长度 · "+invalid.join("、");
+  else if (missing.length) msg="待补充分数、时间点或理由 · "+missing.join("、");
+  else if (!done) msg="请核对两条重做条件";
+  else msg=total+" / 10 · "+(forced ? "触发重做条件，必须重做" : total<8 ? "建议重做" : "达到建议通过线");
+  if(forced && !done) msg="触发重做条件。"+msg;
+  $("result").textContent=msg;
+  $("result").classList.toggle("warn",Boolean(forced || invalid.length || (done && total<8)));
+  return done ? [msg,"各项自评分　"+scores.join("、"),"触发重做条件　"+redo.join("、")] : ["评分记录待补齐"];
+}
+
+function refresh() {
+  const today=localDay();
+  document.querySelectorAll("input[type=date]").forEach(el=>el.max=today);
+  const rows=trialRows();
+  const reviewed=rows.filter(r=>!r.state);
+  const source=val("origin") || "来源待选";
+  const progress=source+" · 按序闭卷通过 "+rows.filter(r=>r.passed).length+" / 3（自评）";
+  $("reviewProgress").textContent=progress;
+  $("progress").textContent="已记录 "+reviewed.length+" / 6";
+  rows.forEach((r,i)=>{
+    $("steps").children[i].querySelector("small").textContent=(r.due ? r.due+" · " : "")+(r.state||r.result||"已记录");
+  });
+  const row=rows[current];
+  $("sessionInfo").textContent=[row.due ? "最早复测日 "+row.due : "",row.length,row.state||row.result||"此项已记录，内容待人工核对",row.advice].filter(Boolean).join("　");
+  $("sessionInfo").classList.toggle("warn",Boolean(row.day && (row.state || (row.result && !row.passed))));
+  $("preview").textContent=[
+    "第一周试学与复测 · 未经独立核实",progress,
+    ...rows.map(r=>r.title+"　"+(r.state || [r.length,"求助 "+Number(r.hints)+" 次",r.mode,r.result].filter(Boolean).join(" · "))),
+    "","第 24 篇 · 回放自评",...grade(),
+    "","不记录身份、日期、文件名、音频、文字笔记或时间点。"
+  ].join("\n");
+}
+function display() {
+  const oral=location.hash==="#oral";
+  $("oral").hidden=!oral; $("trial").hidden=oral;
+  for (const el of [$("trialTab"),$("oralTab")]) el.removeAttribute("aria-current");
+  $(oral?"oralTab":"trialTab").setAttribute("aria-current","page");
+  if (!oral) player.pause();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",display);
+document.addEventListener("input",event=>{
+  if(event.target.hasAttribute("data-save")) {dirty=true; refresh();}
+});
+window.addEventListener("focus",refresh);
+
+function download(name,content,type) {
+  const link=document.createElement("a");
+  link.href=URL.createObjectURL(new Blob([content],{type}));
+  link.download=name; link.click();
+  setTimeout(()=>URL.revokeObjectURL(link.href),1500);
+}
+const fields=Array.from(document.querySelectorAll("[data-save]"));
+$("draft").onclick=()=>{
+  const values=Object.fromEntries(fields.map(el=>[el.id,el.value]));
+  download("试学草稿-仅本机.json",JSON.stringify({version:1,values},null,2),"application/json");
+  dirty=false;
+};
+$("summary").onclick=()=>{
+  refresh();
+  download("试学匿名汇总.txt",$("preview").textContent,"text/plain;charset=utf-8");
+};
+$("read").onclick=()=>$("importFile").click();
+$("importFile").onchange=async()=>{
+  const file=$("importFile").files[0];
+  $("importFile").value="";
+  if(!file) return;
+  try {
+    if (file.size>500000) throw Error();
+    const data=JSON.parse(await file.text());
+    if(data.version!==1 || !data.values || typeof data.values!=="object") throw Error();
+    const entries=fields.map(el=>{
+      const value=data.values[el.id];
+      // 旧草稿没有试学来源和复测自评。保持空白，不能从完成情况推断通过。
+      if (value===undefined && (el.id==="origin" || el.id.startsWith("outcome"))) return "";
+      if (typeof value!=="string" || value.length>1500) throw Error();
+      const copy=el.cloneNode(true);
+      copy.value=value;
+      if(copy.value!==value || (copy.maxLength>0 && value.length>copy.maxLength)) throw Error();
+      return value;
+    });
+    if(dirty && !confirm("导入会替换当前记录。已下载原草稿吗？")) return;
+    detach();
+    fields.forEach((el,i)=>el.value=entries[i]);
+    dirty=false; showStep(0);
+    $("notice").textContent="已恢复草稿。请核对日期，回放时重新选择对应录音。";
+  } catch {
+    $("notice").textContent="无法导入，请选择本页下载的有效 JSON 草稿。当前记录保留。";
+  }
+};
+window.addEventListener("beforeunload",e=>{
+  if(dirty) {e.preventDefault(); e.returnValue=true;}
+});
+display(); showStep(0);
+</script>
+</body>
+</html>
