@@ -214,7 +214,8 @@ async function renderHome(id) {
   const footer = node("div", "home-footer");
   footer.append(action("打开错题本", () => switchTab("review"), "text-link", "right"),
     action("薄弱项 · 精练回练", () => drills.review(), "text-link", "right"),
-    action("梯度与图搜索", () => loadDoc("知识体系补全/梯度与图搜索.md"), "text-link", "right"));
+    action("梯度与图搜索", () => loadDoc("知识体系补全/梯度与图搜索.md"), "text-link", "right"),
+    action("研读书目索引", () => loadDoc("研读书目索引.md"), "text-link", "right"));
   content.querySelector(".today").append(footer);
 
   let plan;
