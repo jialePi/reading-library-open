@@ -86,7 +86,7 @@ def check_local_places(browser, base, expect):
             })"""), f"{width} 定位链接造成溢出")
             return url
 
-        page.locator(".atlas-entry").first.click()
+        page.get_by_role("button", name="查看课程地图", exact=True).first.click()
         page.locator(".kg-map select").first.select_option("M10")
         atlas = copy(page.locator(".kg-copy"), "map=M10")
         page.evaluate("path => loadDoc(path)", lesson)
@@ -455,7 +455,8 @@ def check_algorithm_studio(browser, base, expect):
     page.wait_for_function("navigator.serviceWorker.controller !== null")
     context.set_offline(True)
     need(page.reload().from_service_worker, "算法推演未离线启动")
-    page.locator(".atlas-entry").click()
+    page.get_by_role("button", name="查看课程地图", exact=True).click()
+    page.locator(".kg-map select").select_option("M02")
     expect(page.locator(".kg-map select")).to_have_value("M02")
     page.locator(".kg-traces button").first.click()
     check_window_pause(page, page.locator(".alg-studio"), expect)
@@ -644,7 +645,8 @@ def test_browser(browser, base, expect):
         other.evaluate("async () => { await (await navigator.serviceWorker.ready).update(); }")
     replacement = installed.value
     other.wait_for_function("async () => Boolean((await navigator.serviceWorker.ready).waiting)")
-    expect(other.locator("#offline-info")).to_contain_text("新版已就绪")
+    expect(other.locator("#offline-status")).to_contain_text("新版已就绪")
+    expect(other.locator("#offline-info")).to_have_text("离线与安装")
     expect(other.locator("#offline-status")).to_contain_text("先保存或下载")
     expect(other.locator("#offline-status + p")).to_contain_text("当前课程版本")
     need(other.evaluate(saved, SAVED) == records, "等待更新期间丢失作答")

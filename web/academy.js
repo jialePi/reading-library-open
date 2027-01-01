@@ -76,9 +76,9 @@ function updateShell(tab) {
   const rail = document.querySelector(".rail-body");
   const sidebar = document.getElementById("sidebar");
   sidebar.replaceChildren();
-  // Keep the chapter index above general navigation only while reading.
-  if (tab === "kb") rail.prepend(sidebar);
-  else rail.append(sidebar);
+  const find = document.querySelector(".find");
+  if (tab === "search") find.setAttribute("aria-current", "page");
+  else find.removeAttribute("aria-current");
   rail.scrollTop = 0;
   const content = document.getElementById("content");
   content.className = "container";
@@ -136,10 +136,12 @@ function stageMenu(groups, selected) {
 async function readPlan() {
   const result = await (await fetch("/api/plan?target=all", {cache: "no-store"})).json();
   if (result.error) throw new Error(result.error);
+  for (const row of result.rows) row.title = displayTitle(row.title);
   const params = new URLSearchParams(learningGoal);
   const focus = learningGoal.target === "all" ? result :
     await (await fetch("/api/plan?" + params, {cache:"no-store"})).json();
   if (focus.error) throw Error(focus.error);
+  if (focus.next) focus.next.title = displayTitle(focus.next.title);
   result.focus = {rows:focus.rows, next:focus.next};
   return result;
 }
@@ -149,6 +151,12 @@ const introSyntax = ["print()", "str · int", "split()", "for · in", "def · ra
 
 function openIntroProject() {
   return loadDoc("topics/Python 与数据科学/从输入到可验证的小程序.md", false, "第-3-次-独立验收");
+}
+
+function sourceCourseCount() {
+  const courses = treeData.source_courses;
+  const lessons = courses.reduce((sum, course) => sum + course.lessons.length, 0);
+  return courses.length + " 门 · " + lessons + " 讲";
 }
 
 async function renderHome(id) {
@@ -179,51 +187,37 @@ async function renderHome(id) {
       </div>
     </div>`;
   const hero = content.querySelector(".hero");
-  const start = action("第 1 讲 · 输出记录", () => loadDoc(treeData.beginners[0].path), "primary", "arrow");
-  const practice = action("动手写代码", () => switchTab("lab", true, "summarize"), "home-lab");
-  practice.prepend(icon("prompt"));
-  const split = action(pilot.active ? "继续拆分自测" : "字符串拆分自测", splitChallenge, "split-direct");
+  const start = action("第 1 讲 · 输出记录", () => loadDoc(treeData.beginners[0].path), "primary", "right");
   const actions = hero.querySelector(".hero-actions");
-  actions.append(start, split, practice);
-  const splitStatus = splitProgress();
-  if (splitStatus) actions.after(splitStatus);
+  actions.append(start);
   updateResume();
 
-  if (treeData.source_courses.length) {
-    hero.after(itemLink("项目源码课", treeData.source_courses.length + " 门 · 读源码、做练习、练面试",
-      () => loadDoc(projectIndex), "project-link"));
-  }
-
-  const shortcuts = node("div", "alg-entrances");
-  const atlas = itemLink("知识地图", "从数据结构与算法出发", () => knowledgeMap.open("M02"), "atlas-entry");
-  const studio = itemLink("算法推演", "改输入，逐行看变化", () => algorithmStudio.open("window"), "trace-entry");
-  const systems = itemLink("系统推演", "调度、网络与事务", () => window.systemStudio.open("os"), "systems-entry");
-  for (const [link, glyph] of [[atlas, "map"], [studio, "trace"], [systems, "layers"]]) {
-    const badge = node("span", "number");
-    badge.append(icon(glyph));
-    link.prepend(badge);
-    shortcuts.append(link);
-  }
-  hero.after(shortcuts);
   practicePath.mountHome(content.querySelector(".home-columns"));
   const course = content.querySelector(".course-panel");
   const lessons = node("div", "intro-list");
-  const title = sectionTitle("Python 基础", "统计器验收", openIntroProject);
-  course.append(title, action("从零开始 · 十个单元", () => loadDoc(treeData.intro.path), "text-link"),
-    action("按目标选课", () => switchTab("study"), "text-link"), lessons);
+  const split = action(pilot.active ? "继续拆分自测" : "字符串拆分自测", splitChallenge, "text-link split-direct", "right");
+  const links = node("div", "course-links");
+  links.append(split, action("动手写代码", () => switchTab("lab", true, "summarize"), "text-link home-lab", "right"));
+  course.append(sectionTitle("Python 入门", "统计器验收", openIntroProject), lessons, links);
+  const splitStatus = splitProgress();
+  if (splitStatus) course.append(splitStatus);
   treeData.beginners.forEach((entry, i) => {
     const row = itemLink(entry.title, introSyntax[i], () => loadDoc(entry.path), "intro-link", pad(i + 1));
     lessons.append(row);
   });
 
   const path = content.querySelector(".path-panel");
-  path.append(sectionTitle("学习阶段", "查看地图", () => showMap()));
-  const footer = node("div", "home-footer");
-  footer.append(action("打开错题本", () => switchTab("review"), "text-link", "right"),
-    action("薄弱项 · 精练回练", () => drills.review(), "text-link", "right"),
-    action("梯度与图搜索", () => loadDoc("知识体系补全/梯度与图搜索.md"), "text-link", "right"),
-    action("研读书目索引", () => loadDoc("研读书目索引.md"), "text-link", "right"));
-  content.querySelector(".today").append(footer);
+  path.append(sectionTitle("学习阶段", "查看课程地图", () => showMap()));
+  const more = node("section", "home-more");
+  const resources = node("div", "resource-list");
+  resources.append(itemLink("从零开始", "10 个入门单元", () => loadDoc(treeData.intro.path)));
+  if (treeData.source_courses.length) {
+    resources.append(itemLink("项目源码课", sourceCourseCount(), () => loadDoc(projectIndex)));
+  }
+  resources.append(itemLink("梯度与图搜索", "数学与算法练习", () => loadDoc("知识体系补全/梯度与图搜索.md")),
+    itemLink("研读书目索引", "按书目查讲义", () => loadDoc("研读书目索引.md")));
+  more.append(sectionTitle("专题与书目"), resources);
+  content.querySelector(".today").append(more);
 
   let plan;
   try { plan = await readPlan(); }
@@ -237,9 +231,6 @@ async function renderHome(id) {
   const firstWeek = next?.id === "W1" && !next.review;
   if (!firstWeek) {
     hero.querySelector(".minute-example").remove();
-    actions.replaceChildren(start);
-    course.append(split);
-    if (splitStatus) course.append(splitStatus);
   } else if (savedGoal !== null || learningGoal.target !== "G1" || learningGoal.via) {
     hero.querySelector(".overline").append(" · ", goalLabel());
   }
@@ -307,13 +298,15 @@ async function renderMap(selection) {
     return;
   }
   const title = node("div", "map-header");
-  title.append(node("h1", "", "课程地图"), action("按目标规划", () => switchTab("study"), "text-link", "arrow"));
-  title.append(action("AI 开发路线", () => loadDoc("AI开发路线.md"), "text-link", "arrow"));
+  title.append(node("h1", "", "课程地图"));
   const focus = plan.focus.next;
-  const routeLink = action("", () => focus ? openTask(focus) : switchTab("study"), "text-link");
-  routeLink.append(goalLabel(), focus ? " · 下一项 " + focus.id : " · 已通过");
-  title.append(action("课程实验", () => loadDoc("课程实验.md"), "text-link", "arrow"));
+  const routeLink = action("", () => focus ? openTask(focus) : switchTab("study"), "text-link", "right");
+  routeLink.prepend(goalLabel(), focus ? " · 下一项 " + focus.id : " · 已通过");
   title.append(routeLink);
+  const related = node("div", "course-links");
+  related.append(action("调整学习目标", () => switchTab("study"), "text-link", "right"),
+    action("AI 开发路线", () => loadDoc("AI开发路线.md"), "text-link", "right"),
+    action("课程实验", () => loadDoc("课程实验.md"), "text-link", "right"));
   const layout = node("div", "map-layout");
   const nav = node("div", "surface timeline");
   nav.append(stageMenu(groups, group));
@@ -335,7 +328,7 @@ async function renderMap(selection) {
   const next = groups[groups.indexOf(group) + 1];
   if (next) article.append(action("下一阶段 · " + next.name, () => showMap("stage-" + next.id), "assignment", "arrow"));
   layout.append(nav, article);
-  content.append(title, layout);
+  content.append(title, related, layout);
   window.knowledgeMap.mount(content, plan);
 }
 
@@ -436,6 +429,11 @@ function projectCourse(path) {
 
 function setReadingContext(path) {
   const sidebar = document.getElementById("sidebar");
+  if (path === "第零课.md") {
+    highlightTab("guide");
+    breadcrumb("安装与运行指南");
+    return;
+  }
   const lab = path.match(/^(知识体系补全|answers)\/系统推演\/(os|net|db)\.md$/);
   if (lab) {
     highlightTab("systems");
@@ -518,10 +516,10 @@ function setReadingContext(path) {
   const items = intro >= 0 || firstWeek ? treeData.beginners :
     code ? [treeData.labs[code], ...treeData.modules[code].items] : [];
   if (items.length) {
-    const name = code ? treeData.modules[code].title : firstWeek ? "前四周" : "编程第一步";
+    const name = code ? treeData.modules[code].title : firstWeek ? "前四周" : "Python 入门";
     if (code) highlightTab("map");
     breadcrumb(name, code ? "返回课程" : "回到首页", () => code ? showMap(code) : loadDoc("README.md"));
-    sidebar.append(node("h2", "", firstWeek ? "回顾编程第一步" : name));
+    sidebar.append(node("h2", "", firstWeek ? "回顾 Python 入门" : name));
     items.forEach((item, i) => {
       const link = action(item.title, () => loadDoc(item.path), "rail-lesson");
       link.prepend(node("span", "", code && !i ? "试" : pad(code ? i : i + 1)));
@@ -614,7 +612,7 @@ function enhanceLesson(prose, path) {
     }
     return;
   }
-  heading.before(node("div", "kicker", "编程第一步　/　第 " + (intro + 1) + " 讲，共 " + treeData.beginners.length + " 讲"));
+  heading.before(node("div", "kicker", "Python 入门　/　第 " + (intro + 1) + " 讲，共 " + treeData.beginners.length + " 讲"));
   heading.nextElementSibling.classList.add("lesson-goal");
   const footer = prose.lastElementChild;
   if (footer.matches("p") && footer.querySelector("a")) {
@@ -622,7 +620,7 @@ function enhanceLesson(prose, path) {
     footer.replaceChildren(...[...footer.querySelectorAll("a")].filter(a => !a.textContent.startsWith("下一讲")));
   }
   const next = treeData.beginners[intro + 1];
-  prose.append(action(next ? "下一讲 · " + next.title : "进入第一周任务", () => {
+  prose.append(action(next ? "下一讲 · " + next.title : "进入第 1 周任务", () => {
     if (next) return loadDoc(next.path);
     loadDoc("零基础前四周学习路线.md", false, "第-1-周独立写出一个小程序");
   }, "primary continue-lesson", "arrow"));

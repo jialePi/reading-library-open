@@ -189,7 +189,7 @@ const intervalDrill = (() => {
           node("p", "", "选法（" + verdict(r.method) + "）" + methods[r.selected]),
           node("p", "", "依据（" + verdict(r.key) + "）" + premises[r.basis]),
           node("p", "", "变式" + verdict(r.changed) + " · " + s.explain),
-          link("补读 · " + (id === "c" ? "第三周" : methods[s.method]), () => {
+          link("补读 · " + (id === "c" ? "第 3 周" : methods[s.method]), () => {
             dialog.close();
             loadDoc(s.link, false, id === "c" ? "第 3 周：从暴力解走到可解释的算法" : "");
           }));

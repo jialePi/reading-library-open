@@ -51,7 +51,8 @@ async function roadmap(browser,width) {
   const p = await fresh(browser,width);
   await p.goto(base);
   await p.waitForSelector("#prose h1");
-  await p.locator(".atlas-entry").first().click();
+  await p.getByRole("button",{name:"查看课程地图",exact:true}).click();
+  await p.locator(".kg-map select").selectOption("M02");
   await p.locator(".road-entry").first().press("Enter");
   await p.waitForSelector("#road-scan");
   const supported=await p.evaluate(()=>algorithmModels.map(model=>model.id));
@@ -112,10 +113,10 @@ async function roadmap(browser,width) {
   assert.equal(await p.locator(".road-problem").count(),100);
   await p.locator("#road-window").press("Enter");
   await p.getByLabel("难度",{exact:true}).selectOption("中等");
-  for (const name of ["做独立题","参考解","逐步推演"]) {
+  for (const name of ["独立题","参考解","逐步推演"]) {
     await p.locator(".road-tools button").filter({hasText:name}).press("Enter");
     await p.waitForSelector(name==="逐步推演"?".alg-page":"#prose h1");
-    if (name==="做独立题") assert.equal(await p.evaluate(()=>history.state.fragment),"practice");
+    if (name==="独立题") assert.equal(await p.evaluate(()=>history.state.fragment),"practice");
     const back = p.getByRole("button",{name:"返回专题路线"});
     await back.waitFor({state:"attached"});
     if (await back.isVisible()) await back.press("Enter"); else await p.goBack();
@@ -214,12 +215,13 @@ async function offline(browser) {
   await p.waitForFunction(()=>navigator.serviceWorker.controller !== null,null,{timeout:60000});
   await p.context().setOffline(true);
   await p.reload();
-  await p.locator(".atlas-entry").first().click();
+  await p.getByRole("button",{name:"查看课程地图",exact:true}).click();
+  await p.locator(".kg-map select").selectOption("M02");
   await p.locator(".road-entry").first().click();
   await p.getByLabel("反查题目").fill("283");
   await p.waitForSelector(".road-problem");
   assert.equal(await p.locator(".road-problem").count(),1);
-  await p.getByText("做独立题",{exact:true}).click();
+  await p.getByText("独立题",{exact:true}).click();
   await p.waitForSelector("#prose h1");
   assert.match(await p.locator("#prose h1").innerText(),/数组遍历/);
   await p.evaluate(()=>loadDoc("项目交付.md"));

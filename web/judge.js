@@ -6,7 +6,7 @@ window.firstLab = (() => {
   const weeks = {
     W1: {
       label: "第 1 周",
-      kicker: "第一周 · Python 练习",
+      kicker: "第 1 周 · Python 练习",
       title: "学习时长统计器",
       file: "practice.py",
       lesson: "topics/Python 与数据科学/从输入到可验证的小程序.md",
@@ -15,7 +15,7 @@ window.firstLab = (() => {
       answer: "answers/study_minutes.md",
       answerAnchor: "独立任务与迁移题",
       rules: "用英文逗号分隔。每项去掉两端空白后，只能有 1–9 位半角数字。零和前导零有效，空项等非法输入要抛出 <code>ValueError</code>。",
-      mode: "这里运行第一周的 Python 语法子集。初始代码还没写完，先点「运行」比较结果，再改代码。Ctrl 或 ⌘ 加回车也能运行。",
+      mode: "Python 子集 · Ctrl / ⌘ + Enter 运行。补全统计函数后自测。",
       tasks: ["summarize", "first_peak"],
       localCmd: t => "python3 knowledge-base/tools/check_week1_practice.py practice.py" + (t === "first_peak" ? " --peak" : ""),
       starter: [
@@ -46,7 +46,7 @@ window.firstLab = (() => {
       answer: "answers/week2.md",
       answerAnchor: "",
       rules: "<code>snapshot</code> 需复制外层和每一行，互不共享且保留原输入；<code>counts</code> 返回 <code>(单层次数, 双层次数, 扩容累计搬移数)</code>。",
-      mode: "这里运行第 2 周的 Python 语法子集。初始代码故意留有浅拷贝与零搬移错误，先点「运行」比较结果，再改代码。Ctrl 或 ⌘ 加回车也能运行。",
+      mode: "Python 子集 · 检查浅拷贝和零搬移。",
       tasks: ["snapshot", "counts"],
       localCmd: () => "python3 knowledge-base/tools/check_practice.py 2 week2.py",
       starter: [
@@ -71,7 +71,7 @@ window.firstLab = (() => {
       answer: "answers/week3.md",
       answerAnchor: "",
       rules: "接收整数列表，返回至少含一项的连续子段最大和；空列表抛出 <code>ValueError</code>，且不得修改原列表。",
-      mode: "这里运行第 3 周的 Python 语法子集。初始代码尚未完成，先点「运行」对照预期，再补上枚举与线性扫描实现。Ctrl 或 ⌘ 加回车也能运行。",
+      mode: "Python 子集 · 补全枚举与线性扫描。",
       tasks: ["brute_nonempty", "max_nonempty"],
       localCmd: () => "python3 knowledge-base/tools/check_practice.py 3 week3.py",
       starter: [
@@ -96,7 +96,7 @@ window.firstLab = (() => {
       answer: "answers/week4.md",
       answerAnchor: "",
       rules: "<code>equal_range</code> 在非降序列表上返回 <code>(首个 &gt;= x 下标, 首个 &gt; x 下标)</code>；<code>batch</code> 先服务最多 <code>quota</code> 张初始工单，再按容量接单，最后清空队列。违反容量或配额约定抛出 <code>ValueError</code>。",
-      mode: "这里运行第 4 周的 Python 语法子集（支持 <code>from collections import deque</code>）。先点「运行」比较结果，再完善两个函数。Ctrl 或 ⌘ 加回车也能运行。",
+      mode: "Python 子集 · 支持 <code>collections.deque</code>。",
       tasks: ["equal_range", "batch"],
       localCmd: () => "python3 knowledge-base/tools/check_practice.py 4 week4.py",
       starter: [
@@ -123,7 +123,7 @@ window.firstLab = (() => {
       answer: "answers/G1.md",
       answerAnchor: "",
       rules: "输入为 UTF-8 TSV 文本（首行严格为 <code>subject\\tminutes</code>）。只接受 LF 或 CRLF，末行可无换行。出现单独的 CR 时报告该行。每行恰好两列，学科名去空白后非空且区分大小写；分钟数为 1–9 位半角数字（允许零和前导零）。格式错误或空表须抛出含 <code>line N</code> 的 <code>ValueError</code>。",
-      mode: "先把 CRLF 换成 LF，再按 LF 分行，逐行检查剩余的 CR。下载的是两个函数 <code>g1_lab.py</code>，完整程序另存为 <code>g1.py</code>。",
+      mode: "下载包含两个函数的 <code>g1_lab.py</code>。完整程序另存为 <code>g1.py</code>。",
       tasks: ["parse_minutes", "parse_peaks"],
       localCmd: () => "python3 knowledge-base/tools/check_g1_functions.py g1_lab.py",
       starter: [
@@ -148,7 +148,7 @@ window.firstLab = (() => {
       answer: "answers/G3.md",
       answerAnchor: "",
       rules: "<code>graph</code> 是至少一行的 DAG 邻接表，边严格指向更大编号。保留原图，返回整数二元组 <code>(最少步数, 最短走法数)</code>；不可达返回 <code>(-1, 0)</code>，单站返回 <code>(0, 1)</code>。",
-      mode: "这里运行 G3 图论与动态规划练习。先点「运行」对照预期，再补齐暴力枚举与线性扫描实现。Ctrl 或 ⌘ 加回车也能运行。",
+      mode: "Python 子集 · 对照暴力枚举与线性扫描。",
       tasks: ["brute_routes", "shortest_routes"],
       localCmd: () => "python3 knowledge-base/tools/check_g3.py g3.py",
       starter: [
@@ -173,7 +173,7 @@ window.firstLab = (() => {
       answer: "answers/M26.md",
       answerAnchor: "",
       rules: "表头严格为 <code>reader\\tday\\tdone</code>，拒绝单独的 <code>\\r</code>。按 <code>(reader, day)</code> 去重，相同重发只计一次，冲突（含 <code>?</code> 与 <code>0</code>）及格式错误均抛出 <code>ValueError</code>。达标格返回整数 <code>0</code>/<code>1</code> 或 <code>None</code>，不得用布尔值。",
-      mode: "这里在浏览器用文本参数模拟 M26 核心汇总（支持浮点除法 <code>/</code>、<code>{**d}</code> 字典解包与字符串校验方法）。完整文件原子发布请用本机脚本复查。",
+      mode: "浏览器模拟数据汇总。完整文件的原子发布需在本机复查。",
       tasks: ["summarize_activity"],
       localCmd: () => "python3 knowledge-base/examples/finals/m26/check.py my_m26.py",
       starter: [
@@ -197,7 +197,7 @@ window.firstLab = (() => {
       answer: "answers/M26.md",
       answerAnchor: "",
       rules: "需连接本机隔离沙箱（<code>python3 lab_sandbox.py --serve</code>）。用 <code>pandas</code> 与 <code>NumPy</code> 复算 M26：<code>read_csv</code> 保留字符串编号与 <code>?</code>，拒绝单独 <code>\\r</code> 与同键冲突，达标表返回 Python 整数 <code>0</code>/<code>1</code> 或 <code>None</code>。",
-      mode: "本题运行在可选的本机隔离沙箱（限制内存、CPU、输出，禁用网络、子进程与目录外文件访问）。未连接沙箱时不会写入错题或成绩。",
+      mode: "需连接本机沙箱 · Python / pandas",
       tasks: ["m26_pandas"],
       localCmd: () => "python3 knowledge-base/examples/finals/m26/compare.py",
       starter: [
@@ -226,7 +226,7 @@ window.firstLab = (() => {
       answer: "answers/P1-c.md",
       answerAnchor: "",
       rules: "需连接本机隔离沙箱。以 <code>cc -std=c11 -Wall -Wextra -Werror -pedantic</code> 严格编译，验证 110 个 M01 字节区间与 15 组 M13 管道输入。失败时保留旧输出参数，管道错误退出 2 且标准输出为空。",
-      mode: "本题在可选的本机隔离沙箱内编译并运行 C11 程序（无网络、限内存与时限）。未连接沙箱时不会写入错题或成绩。",
+      mode: "需连接本机沙箱 · C11",
       tasks: ["p1_c"],
       localCmd: () => "python3 knowledge-base/tools/check_p1_c.py parser.c",
       starter: [
@@ -258,7 +258,7 @@ window.firstLab = (() => {
       answer: "answers/P3-native.md",
       answerAnchor: "m18",
       rules: "需连接本机隔离沙箱。以 <code>c++ -std=c++17 -Wall -Wextra -Werror -pedantic</code> 编译。单参数最多 64 词（0–9、+、-），栈峰最多 8，终态恰好 1 格；非法输入退出 2 且标准输出为空。",
-      mode: "本题在可选的本机隔离沙箱内编译并运行 C++17 程序（无网络、限内存与时限）。未连接沙箱时不会写入错题或成绩。",
+      mode: "需连接本机沙箱 · C++17",
       tasks: ["p3_cpp"],
       localCmd: () => "python3 knowledge-base/tools/check_p3_native.py stack.cpp",
       starter: [
@@ -287,7 +287,7 @@ window.firstLab = (() => {
       answer: "answers/P3-native.md",
       answerAnchor: "m17",
       rules: "需连接本机隔离沙箱。以 <code>rustc --edition=2021 -D warnings</code> 编译。用 ASCII 空白（含 <code>\\x0b</code>）切分最多 64 词，栈峰最多 8，终态恰好 1 格；非法输入退出 2 且标准输出为空。",
-      mode: "本题在可选的本机隔离沙箱内编译并运行 Rust 2021 程序（无网络、限内存与时限）。未连接沙箱时不会写入错题或成绩。",
+      mode: "需连接本机沙箱 · Rust 2021",
       tasks: ["p3_rust"],
       localCmd: () => "python3 knowledge-base/tools/check_p3_native.py stack.rs",
       starter: [
@@ -721,7 +721,14 @@ window.firstLab = (() => {
         <button class="text-link" id="lab-lesson">回看本周讲义</button>
       </div>
       <div class="lab-weeks" role="group" aria-label="选择周次或关卡">
-        ${Object.entries(weeks).map(([id, w]) => `<button data-week="${id}">${w.label}</button>`).join("")}
+        ${[
+          ["入门", ["W1", "W2", "W3", "W4"]],
+          ["进阶", ["G1", "G3", "M26"]],
+          ["本机沙箱", ["DATA", "P1C", "P3CPP", "P3RS"]]
+        ].map(([title, ids]) => `
+          <div role="group" aria-label="${title}"><span>${title}</span>
+            ${ids.map(id => `<button data-week="${id}">${weeks[id].label}</button>`).join("")}
+          </div>`).join("")}
       </div>
       <div class="lab-tabs" role="group" aria-label="选择自测函数"></div>
       <p id="lab-goal"></p>
@@ -763,8 +770,8 @@ window.firstLab = (() => {
       </div>
       <p id="lab-mode"></p>
       <details class="lab-sandbox" id="lab-sandbox">
-        <summary>可选：连接本机隔离沙箱（完整 Python / NumPy / pandas / C11 / C++17 / Rust）</summary>
-        <p>默认只用浏览器离线子集。需要完整 Python、NumPy/pandas、C11、C++17 或 Rust 时，在本机终端运行下面命令，再把一次性口令填入此处（口令仅留内存，不会写入浏览器存储）：</p>
+        <summary>连接本机隔离沙箱</summary>
+        <p>在本机终端运行以下命令，填入一次性口令。口令仅留在内存中。</p>
         <pre tabindex="0">python3 lab_sandbox.py --serve</pre>
         <div class="lab-sandbox-grid">
           <label>端口（127.0.0.1）<input type="number" id="lab-sandbox-port" min="1024" max="65535" step="1" value="${sandbox.port}"></label>
@@ -776,7 +783,7 @@ window.firstLab = (() => {
         <p id="lab-sandbox-status" role="status">未连接本机沙箱。离线练习仍可正常使用。</p>
       </details>
       <details class="lab-more">
-        <summary>支持哪些写法？怎样用本机 Python 复查？</summary>
+        <summary>Python 语法支持与本机复查</summary>
         <p>支持整数、字符串、列表、元组、函数、条件、循环、基本推导式、简单异常和常用操作，如 <code>strip</code>、<code>split</code>、<code>isascii</code>、<code>isdecimal</code>、<code>int</code>、<code>repr</code>、<code>enumerate</code>、<code>sum</code>、<code>max</code> 与 <code>print</code>。第 1 周把一行文本放进输入框；第 2–4 周输入 Python 参数字面量（如 <code>[[4]] * 2</code> 或 <code>[1, 2, 2, 5], 2</code>）。</p>
         <p>用 <code>best is None</code> 判断还没记录最大值，用 <code>best is not None</code> 判断已经记录过。试试先写 <code>best = 0</code>，再运行 <code>print(best is None, not best)</code>，看看为什么不能把零当成缺失值。比较整数、文本或元组的值请用 <code>==</code> 或 <code>!=</code>。</p>
         <p>关键字参数（keyword argument）可以写明参数的用途。试试 <code>for (i, n) in enumerate([8, 5], start=1): print(i, n)</code>。每一对值会拆给序号 <code>i</code> 和数字 <code>n</code>，第一行应为 <code>1 8</code>。把 <code>start=1</code> 去掉再试一次。位置参数要写在关键字参数前面，同一个参数只赋值一次。</p>

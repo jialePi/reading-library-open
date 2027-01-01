@@ -288,8 +288,8 @@ window.reviewBook = (() => {
     content.textContent = "正在合并练习记录…";
     const [quizData, plan] = await Promise.allSettled([quiz.bank(), readPlan()]);
     if (id !== requestId) return;
-    const title = node("h1", "", "错题本");
-    const intro = node("p", "", "先做已到期的题，再看上次没能独立完成的练习。");
+    const title = node("h1", "", "错题与复习");
+    const intro = node("p", "", "优先复习到期题目。");
     const tabs = node("div", "review-tabs");
     const panel = node("section", "review-list surface");
     const stats = node("div", "review-count");
@@ -305,7 +305,7 @@ window.reviewBook = (() => {
     label.append(toggle, "在这个浏览器保留复习安排");
     const message = node("p", "review-error");
     message.setAttribute("role", "status");
-    privacy.append(label, node("p", "", "只记题号、练习状态、日期和可识别的错因编号，不保存输入、代码或答案。默认刷新即清。取消会移除这份本机安排，原自测、精练和路线记录单独管理。"), message);
+    privacy.append(label, node("p", "", "默认刷新即清。取消勾选只删除本机复习安排。"), message);
     const rules = node("details", "review-rules");
     rules.append(node("summary", "", "复测日期怎么算？"),
       node("p", "", "做错先重做。借助提示后隔天再试。同日看过提示再答对只算练习。独立通过后分别间隔 1、6、23 天复测，提前练习不推进日期，复测失误重新开始。查看解答不会增加成绩。"),
@@ -313,7 +313,9 @@ window.reviewBook = (() => {
     const notices = [];
     if (!plan.value?.rows) notices.push("当前无法读取路线复测，仍可练习浏览器里的题。");
     if (!quizData.value) notices.push("自测题库暂不可用。");
-    content.replaceChildren(title, intro, tabs, stats, panel, rules, privacy);
+    const practice = node("div", "review-actions");
+    practice.append(action("薄弱项 · 精练回练", () => drills.review(), "text-link", "right"));
+    content.replaceChildren(title, intro, tabs, stats, panel, practice, rules, privacy);
     toggle.onchange = () => {
       warning = "";
       if (toggle.checked) {
@@ -377,8 +379,7 @@ window.reviewBook = (() => {
       } else {
         const empty = node("div", "review-empty");
         empty.append(node("h2", "", ["今天没有积压的练习", "还没有排到以后的复测", "还没有完成整轮复测"][active]),
-          node("p", "", "做一道题，看看哪些步骤需要再练。"),
-          action("练第一周统计题", () => switchTab("lab"), "primary", "arrow"),
+          action("练第 1 周统计题", () => switchTab("lab"), "primary", "arrow"),
           action("去做自测", () => switchTab("quiz"), "text-link", "right"));
         panel.replaceChildren(empty);
       }

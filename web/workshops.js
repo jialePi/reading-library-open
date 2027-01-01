@@ -45,10 +45,15 @@ function workshopGuide(prose, modulesByCode = treeData.modules) {
   const headings = [...prose.querySelectorAll(":scope > h2")].filter(heading =>
     heading.nextElementSibling?.nextElementSibling?.matches("table"));
   if (!headings.length) return;
+  const guide = node("details", "workshop-intro");
+  guide.append(node("summary", "", "选题建议与练习方法"));
+  const title = prose.querySelector("h1");
+  while (title.nextElementSibling?.matches("p")) guide.append(title.nextElementSibling);
+  title.after(guide);
   const controls = node("div", "case-filters workshop-filters");
   const query = node("input");
   query.type = "search";
-  query.placeholder = "输入实战编号、课程或关键词，如 D01、M16、事务";
+  query.placeholder = "编号、课程或关键词，如 D01、事务";
   query.setAttribute("aria-label", "筛选工程实战");
   query.value = history.state?.workshopQuery || "";
   const section = node("select");
@@ -57,7 +62,8 @@ function workshopGuide(prose, modulesByCode = treeData.modules) {
   const count = node("p", "study-note");
   count.setAttribute("role", "status");
   const groups = headings.map(heading => {
-    const name = heading.textContent;
+    const name = displayTitle(heading.textContent);
+    heading.textContent = name;
     section.add(new Option(name, name));
     const description = heading.nextElementSibling;
     const table = description.nextElementSibling;
@@ -91,7 +97,7 @@ function workshopGuide(prose, modulesByCode = treeData.modules) {
       group.heading.hidden = group.description.hidden = group.table.hidden = !shown;
       total += shown;
     }
-    count.textContent = total ? "共 " + total + " 讲" : "未找到匹配的实战，试试更短的关键词或其他主题。";
+    count.textContent = total ? "共 " + total + " 项实战" : "未找到匹配的实战，试试更短的关键词或其他主题。";
     history.replaceState({...history.state, workshopQuery: query.value, workshopGroup: section.value}, "");
   }
   controls.append(query, section);

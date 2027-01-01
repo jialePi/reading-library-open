@@ -30,9 +30,10 @@
 .review-dates { font-size: 14px; color: var(--night-muted, #455e58); gap: 6px 20px; margin-top: 10px; font-variant-numeric: tabular-nums; }
 .review-actions { flex-direction: column; gap: 8px; }
 .review-actions .text-link { min-height: 36px; }
-.review-empty { padding: 34px 28px; }
-.review-empty p { margin: 9px 0 16px; }
-.review-empty .primary { margin-right: 18px; }
+.review-empty { padding: 34px 28px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.review-empty h2 { width: 100%; text-wrap: balance; }
+.review-book > .review-actions { align-items: flex-start; margin-block: 12px; }
+.review-tabs button, .review-empty button { white-space: nowrap; }
 .review-rules { color: var(--accent); margin: 22px 0 14px; }
 .review-rules summary { cursor: pointer; font-size: 15px; padding-block: 6px; }
 .review-rules p, .review-storage p { font-size: 14px; max-width: 48em; }
@@ -44,7 +45,6 @@
   .review-actions { flex-direction: row; gap: 6px 14px; }
   .review-row .primary { padding: 10px 14px; font-size: 15px; }
   .review-tabs { gap: 0; }
-  .review-tabs button { padding-inline: 6px; font-size: 14px; }
   .review-empty { padding: 24px 17px; }
-  .review-empty .text-link { margin-top: 14px; }
+  .review-tabs button { flex: 1; text-align: center; padding-inline: 2px; font-size: 13px; }
 }

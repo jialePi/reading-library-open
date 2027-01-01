@@ -150,7 +150,7 @@ window.algorithmRoadmap = (() => {
       tools.append(action("读讲义与练习",() => loadDoc(current.reading)));
       if (current.trace) tools.append(action("逐步推演",() => algorithmStudio.open(current.trace,"M02")));
     } else {
-      tools.append(action("读讲义",() => doc(false)),action("做独立题",() => doc(false,"practice")));
+      tools.append(action("读讲义",() => doc(false)),action("独立题",() => doc(false,"practice")));
       if (current.id === "window") tools.append(action("逐步推演",() => algorithmStudio.open("window","M02")));
       tools.append(action("参考解",() => doc(true)));
     }
@@ -200,7 +200,7 @@ window.algorithmRoadmap = (() => {
     };
     const row = node("div","road-row");
     row.append(input,submit,reveal);
-    quiz.append(node("h2","","随堂自测"),prompt,row,result);
+    quiz.append(node("h2","","自测"),prompt,row,result);
     area.append(study,quiz);
     root.replaceChildren(title,steps,area,node("p","road-note","仅记录本标签页的自测和站外自报。看过自测答案后再答对不计独立通过。不会修改正式验收或复测。"));
     const updateBranches = branches(root);

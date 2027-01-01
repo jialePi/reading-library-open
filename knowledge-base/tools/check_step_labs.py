@@ -89,7 +89,7 @@ def check_browser(browser, server, expect):
     server.server_close()
     context.set_offline(True)
     need(page.reload().from_service_worker, "未从离线缓存启动")
-    page.get_by_role("button", name="梯度与图搜索", exact=True).press("Enter")
+    page.get_by_role("button", name="梯度与图搜索 数学与算法练习", exact=True).press("Enter")
     page.get_by_role("link", name="梯度更新", exact=True).first.press("Enter")
     page.wait_for_url("**/step-labs#gradient")
     feedback = page.locator("#feedback")

@@ -25,7 +25,7 @@ def check_editor(browser, base, expect):
 
 
 def exercise(page, expect):
-    page.wait_for_selector(".trace-entry")
+    page.wait_for_selector(".hero")
     page.evaluate("""() => {
       window.events = [];
       const mark = learningGuide.algorithm;
@@ -34,7 +34,7 @@ def exercise(page, expect):
     }""")
     editor = page.locator("#editor textarea")
     output = page.locator(".ll-output")
-    page.locator(".trace-entry").click()
+    page.locator("[data-nav=algorithms]").click()
     page.locator(".alg-title").get_by_text("写代码", exact=True).click()
     expect(editor).to_be_visible()
     need(page.evaluate("events") == [], "浏览不应产生练习记录")
@@ -180,7 +180,7 @@ def exercise(page, expect):
       document.querySelector('.ll-test').click();
       return loadDoc('README.md');
     }""")
-    page.wait_for_selector(".trace-entry")
+    page.wait_for_selector(".hero")
     need(page.evaluate("!events.length && !localStorage.length"), "残留判题或默认保存了私人输入")
     print("PASS 离线讲义内判题 10 + 8，反例回放、定位、重试、补读、变式返回、320px、取消和事件边界")
 

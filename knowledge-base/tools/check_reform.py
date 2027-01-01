@@ -70,7 +70,7 @@ def split_recovery(browser, base):
         page = ctx.new_page()
         page.on("pageerror", lambda e: errors.append(str(e)))
         page.goto(base)
-        page.locator(".hero .split-direct").click()
+        page.locator(".course-panel .split-direct").click()
         return page
 
     owner = challenge()
@@ -201,13 +201,14 @@ def journeys(browser, base, log):
     p = ctx.new_page()
     p.set_default_timeout(8000)
     p.goto(base)
-    p.locator(".hero .split-direct").click()
+    p.locator(".course-panel .split-direct").click()
     click('换题重试')
     click('第一条线索')
     see('两侧画格')
     click('返回首页')
     expect(p.locator(".today .hero")).to_be_visible()
-    expect(p.locator(".hero-actions button", has_text="拆分")).to_have_count(1)
+    expect(p.locator(".hero-actions button")).to_have_count(1)
+    expect(p.locator(".course-panel .split-direct", has_text="拆分")).to_have_count(1)
     click("继续拆分自测")
     expect(p.locator(".split-exam")).to_be_visible()
     click("返回首页")
@@ -291,7 +292,7 @@ def journeys(browser, base, log):
     print("PASS 诊断、分支浏览、目标持久化、14 天后 12 项复习与暂缓")
     # Walk each stage from the unit page, then open a prerequisite and go back.
     click('返回学习首页')
-    click('从零开始 · 十个单元')
+    click('从零开始 10 个入门单元')
     p.locator("#prose").get_by_role("link", name="查看作品路线").click()
     works = "知识体系补全/作品路线.md"
     for col in [0,2]:

@@ -11,8 +11,7 @@
   function show(state, label, message) {
     info.dataset.state = state;
     update.textContent = state === "waiting" ? "立即更新" : state === "stale" ? "刷新此页" : "检查更新";
-    info.lastElementChild.textContent = label;
-    status.textContent = message;
+    status.textContent = label + " · " + message;
   }
   info.onclick = () => { showSidebar(false); panel.showModal(); };
   window.addEventListener("beforeinstallprompt", event => {
@@ -32,11 +31,11 @@
     return;
   }
   const ready = () => show("ready", navigator.onLine ? "可离线学习" : "正在离线学习",
-    "当前版本的课程、题库和编程练习已保存在这台设备上。应用更新不会删除已保存的记录。");
+    "课程、题库与编程练习已下载。");
   const waiting = () => show("waiting", "新版已就绪",
     "请先保存或下载临时草稿。立即更新只刷新当前页面，其他窗口可稍后刷新。");
   const failed = () => show("error", "检查离线状态",
-    "离线资料尚未下载完整，请连接阅读器后重试。可先在终端运行 python3 reader.py --prepare-offline，再重启阅读器。");
+    "离线资料不完整，请连接阅读器后重试。");
   async function setup() {
     try {
       const reg = await navigator.serviceWorker.register("/sw.js", {updateViaCache:"none"});

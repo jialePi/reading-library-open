@@ -521,8 +521,8 @@ print(f'{x!r}', [x, 'a"b', 'a\'"b', '\\\n\t\r', '\x00\x1f\xa0\u3000', '🧬'])""
         w4 + "\nprint(equal_range([1, 2, 2, 2, 5], 2), equal_range([1, 2, 2, 2, 5], 6), batch(['A', 'B'], ['C', 'D', 'E'], 2, 1))",
     ]
     for code in samples:
-        native = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", code],
-                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3)
+        native = subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8", "-c", code],
+                                stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", timeout=3)
         result = page.evaluate("""code => new Promise((resolve, reject) => {
           const worker = new Worker("/judge-worker.js");
           const timer = setTimeout(() => { worker.terminate(); reject(Error("timeout")); }, 3000);
@@ -704,8 +704,8 @@ def check_peak_pairs(page, attempt):
             "            raise ValueError", "            try: int('bad')\n            except ValueError: int('bad')"),
          "TypeError", 7),
     ):
-        native = subprocess.run([sys.executable, "-I", "-B", "-S", "-c", code + verify, str(checker)],
-                                stdin=subprocess.DEVNULL, capture_output=True, text=True, timeout=3)
+        native = subprocess.run([sys.executable, "-I", "-B", "-S", "-X", "utf8", "-c", code + verify, str(checker)],
+                                stdin=subprocess.DEVNULL, capture_output=True, encoding="utf-8", timeout=3)
         need(native.returncode and error in native.stderr, "本机自测应拒绝错误的异常处理")
         failed = attempt(code, "test", "runtime")
         need(failed["actual"] == error and failed["line"] == line

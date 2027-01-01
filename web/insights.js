@@ -160,7 +160,7 @@ window.insights = (() => {
     section.append(sectionTitle("到期 " + due.length + " 项 · 薄弱 " + weak.length + " 项", "全部复习", () => switchTab("review")));
     if (!ordered.length) {
       section.append(node("p", "", "当前没有待练记录。先完成一次自测，再根据结果选题。"),
-        action("练第一周统计题", () => switchTab("lab"), "text-link", "arrow"));
+        action("练第 1 周统计题", () => switchTab("lab"), "text-link", "arrow"));
     } else {
       const panel = node("div", "surface");
       for (const t of ordered) {
@@ -198,16 +198,18 @@ window.insights = (() => {
           <label>净学习时间 <input aria-label="净学习时间" type="number" min="0" max="1440" step="1" placeholder="未填"> 分钟</label>
           <button type="submit" class="primary">记下时间</button>
         </form>
-        <p class="insight-message" role="status"></p>
       </section>
       <div class="insight-options">
-        <label><input type="checkbox"> 在此浏览器保留近七天统计</label>
+        <div>
+          <label><input type="checkbox" aria-describedby="stat-status"> 在此浏览器保留近七天统计</label>
+          <p class="insight-message" id="stat-status" role="status"></p>
+        </div>
         <details>
           <summary>统计口径与隐私</summary>
           <p>按本地日期汇总。每天填扣除休息后的总分钟数，重复填写会替换，留空提交可清除。横线表示缺记录。</p>
-          <p>随堂自测和编程关卡的整组自测都计入题次。同一天同一题只算首次提交，一组自测无论有多少用例都只算一题。首次提交答对，且当天提交前没在这里看过该题答案或提示，才算独立通过。单次运行、精练自评和只看答案不计题次。每次打开编程或精练提示各计一次。</p>
-          <p>到期和薄弱项取自当前错题本与路线，可能重合。旧记录无法还原历史首答。统计不会改动正式成绩。</p>
-          <p>默认刷新即清。勾选后只在本机保留日期、分钟数、题号、首答状态和提示次数，随本机档案加密退出，不加入导出副本。取消会删除已保存的统计。错题本须单独开启保存。</p>
+          <p>自测和编程关卡的整组自测都计入题次。同一天同一题只算首次提交，一组自测无论有多少用例都只算一题。首次提交答对，且当天提交前没在这里看过该题答案或提示，才算独立通过。单次运行、精练自评和只看答案不计题次。每次打开编程或精练提示各计一次。</p>
+          <p>到期和薄弱项取自「错题与复习」和「我的路线」，可能重合。旧记录无法还原历史首答。统计不会改动正式成绩。</p>
+          <p>默认刷新即清。勾选后只在本机保留日期、分钟数、题号、首答状态和提示次数，随本机档案加密退出，不加入导出副本。取消会删除已保存的统计。复习安排需单独保存。</p>
         </details>
       </div>
       <p class="insight-warning"></p>

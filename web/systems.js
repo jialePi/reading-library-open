@@ -256,19 +256,19 @@ globalThis.systemStudio = (() => {
     }
     const head=node("div","alg-title");
     head.append(node("h1","",model.title),
-      action("手算讲义",()=>loadDoc(lesson(model.id)),"alg-read"),
-      action("做独立题",()=>loadDoc(lesson(model.id),false,"practice"),"alg-read"),
-      action("知识地图",()=>knowledgeMap.open(model.unit),"alg-read"));
+      action("读讲义",()=>loadDoc(lesson(model.id)),"alg-read"),
+      action("独立题",()=>loadDoc(lesson(model.id),false,"practice"),"alg-read"),
+      action("课程地图",()=>knowledgeMap.open(model.unit),"alg-read"));
     const options=node("div","alg-options");
     const presets=model.presets.map(([label,...values])=>action(label,()=>apply(values)));
     const form=node("form","alg-data sys-settings");
     form.hidden=true;
     form.id="sys-inputs";
     form.autocomplete="off";
-    const edit=action("自定参数",()=>{
+    const edit=action("修改输入",()=>{
       form.hidden=!form.hidden;
       edit.setAttribute("aria-expanded",!form.hidden);
-      edit.textContent=form.hidden?"自定参数":"收起参数";
+      edit.textContent=form.hidden?"修改输入":"收起输入";
       if (!form.hidden) fields[0].focus();
       else {
         error.textContent="";
@@ -295,7 +295,7 @@ globalThis.systemStudio = (() => {
     });
     const error=node("div","alg-error");
     error.setAttribute("role","alert");
-    form.append(node("button","alg-main","应用参数"));
+    form.append(node("button","alg-main","开始推演"));
     form.onsubmit=event=>{
       event.preventDefault();
       apply(fields.map(f=>f.value));
@@ -318,7 +318,7 @@ globalThis.systemStudio = (() => {
     const next=action("下一步",()=>move(state.cursor+1),"alg-main");
     const slider=node("input","alg-seek");
     slider.type="range";
-    slider.setAttribute("aria-label","推演步骤");
+    slider.setAttribute("aria-label","推演进度");
     slider.min=0;
     slider.oninput=()=>move(Number(slider.value));
     const count=node("span","alg-count");
@@ -367,7 +367,7 @@ globalThis.systemStudio = (() => {
           button.setAttribute("aria-pressed","false");
           choices.append(button);
         }
-        prediction.append(node("b","alg-tag","先预测下一步"),node("strong","",q.ask),choices,feedback,remedial);
+        prediction.append(node("b","alg-tag","预测下一步"),node("strong","",q.ask),choices,feedback,remedial);
       } else {
         prediction.append(node("b","alg-tag","推演结束"),node("strong","",run.summary),
           node("p","",run.challenge),action("换一道独立题",()=>loadDoc(lesson(model.id),false,"practice")));
@@ -383,7 +383,7 @@ globalThis.systemStudio = (() => {
     if (!model) return;
     const links=node("div","alg-links");
     links.append(action("推演"+model.title,()=>open(model.id),"alg-launch"),
-      path===lesson(model.id) ? action("回到知识地图",()=>knowledgeMap.open(model.unit)) :
+      path===lesson(model.id) ? action("回到课程地图",()=>knowledgeMap.open(model.unit)) :
         action("配套练习",()=>loadDoc(lesson(model.id),false,"practice")));
     heading.after(links);
   }

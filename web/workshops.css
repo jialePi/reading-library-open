@@ -1,3 +1,9 @@
+#prose .workshop-intro { margin-block: 12px; font-size: .93em; }
+#prose .workshop-filters { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+#prose .workshop-filters :is(input, select) { width: 100%; min-width: 0; }
+@media (max-width: 580px) {
+  #prose .workshop-filters { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
 #prose .workshop-table th:first-child { width: 47%; }
 #prose .term-entry { margin-block: 1.1em 1.6em; }
 #prose .term-entry[hidden] { display: none; }

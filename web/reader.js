@@ -77,6 +77,12 @@ function treeStatus() {
   }, "text-link"));
 }
 
+// Normalize reader labels only. Document paths and Markdown anchors stay intact.
+function displayTitle(title) {
+  return title.replace(/(Shell|C[+][+])与/g, "$1 与").replaceAll("编程第一步", "Python 入门")
+    .replaceAll("随堂自测", "自测").replaceAll("第一周", "第 1 周");
+}
+
 async function init() {
   treeFailed = false;
   if (!independentTabs.includes(currentTab)) treeStatus();
@@ -85,6 +91,7 @@ async function init() {
     if (!res.ok) throw new Error("课程加载失败");
     const data = await res.json();
     data.source_courses ??= [];
+    for (const module of Object.values(data.modules)) module.title = displayTitle(module.title);
     treeData = data;
   } catch {
     treeFailed = true;
@@ -323,7 +330,7 @@ document.getElementById("bookmark").onclick = () => {
       window.dispatchEvent(new CustomEvent("progress-local-change", {detail: {key: bookmarkKey}}));
       updateResume();
       render();
-      info.textContent = "已保存。下次打开书签，点「接着读」即可。";
+      info.textContent = "已保存当前阅读位置。";
     } catch { info.textContent = "浏览器无法保存书签，请检查本地存储设置。"; }
   };
   render();
@@ -405,6 +412,13 @@ function highlightTab(tab) {
 }
 
 function switchTab(tab, push = true, selection = "") {
+  if (push && tab === "search" && tab === currentTab) {
+    showSidebar(false);
+    const input = document.getElementById("q");
+    input.focus();
+    input.select();
+    return;
+  }
   if (push && (tab !== currentTab || selection !== history.state?.selection)) {
     leavePage();
     const fromRoad = tab === "algorithms" && algorithmRoadmap.isRoute();
@@ -440,20 +454,14 @@ function switchTab(tab, push = true, selection = "") {
   } else if (tab === "library") {
     renderLibrary();
   } else if (tab === "search") {
-    document.getElementById("sidebar").innerHTML = '<div style="padding:12px;font-size:13px;color:var(--muted);">可搜主题、课号或模块。查参考解时选择「答案」。</div>';
     renderSearchView();
   } else if (tab === "quiz") {
     quiz.show(requestId);
   } else if (tab === "study") {
-    document.getElementById("sidebar").innerHTML = `
-      <button class="study-step" onclick="drills.open()">分步精练与回练清单</button>
-      <button class="study-step" onclick="loadDoc('知识体系补全/验收与复测.md')">怎样记录成绩？</button>
-      <button class="study-step" onclick="loadDoc('知识体系补全/阶段学习路线与综合任务.md')">查看完整路线</button>`;
     studyTarget = !push && history.state?.preview ? history.state.preview.target : learningGoal.target;
     studyVia = !push && history.state?.preview ? history.state.preview.via : learningGoal.via;
     renderPlan();
   } else {
-    document.getElementById("sidebar").innerHTML = '<div style="padding:12px;font-size:13px;color:var(--muted);">选模块能缩小范围。输入课号可以直接找到一节课，例如 #8。</div>';
     lessonModule = selection;
     lessonQuery = push ? "" : history.state?.query || "";
     renderCatalogView();
@@ -513,10 +521,16 @@ async function renderPlan(restoreFocus = "") {
     return;
   }
   box.innerHTML = `
-    <div class="study-header"><h1>我的路线</h1><select aria-label="学习目标" id="study-target"></select>
+    <h1 class="page-title">我的路线</h1>
+    <div class="study-header"><label for="study-target">学习目标</label><select aria-label="学习目标" id="study-target"></select>
       <select aria-label="指定分支" id="study-via" hidden></select></div>
     <div class="study-summary"><span id="study-count"></span><progress aria-label="已掌握" id="study-meter"></progress></div>
-    <p class="study-note">优先处理到期复测。选择任一行打开讲义，完成后按「怎样记录成绩」在终端自评，再点「我的路线」刷新。</p>
+    <p class="study-note">先做到期复测，完成后在终端自评。</p>
+    <div class="course-links">
+      <button class="text-link" onclick="loadDoc('知识体系补全/验收与复测.md')">怎样记录成绩？</button>
+      <button class="text-link" onclick="drills.open()">分步精练与回练清单</button>
+      <button class="text-link" onclick="loadDoc('知识体系补全/阶段学习路线与综合任务.md')">完整路线</button>
+    </div>
     <div id="study-list"></div>`;
   if (data.offline) {
     box.querySelector(".study-note").textContent = "离线显示原始学习顺序。连接本机阅读器后可读取终端的自评进度。";
@@ -529,7 +543,7 @@ async function renderPlan(restoreFocus = "") {
   label.append(keep, " 在此浏览器保存目标和分支");
   const controls = node("div", "study-note");
   const description = node("p");
-  description.append(goalLabel(), "。下拉选项仅供预览，点击设定后生效。");
+  description.append(goalLabel(), " · 确认后切换目标");
   const notice = node("span");
   notice.id = "study-notice";
   notice.setAttribute("role", "status");
@@ -558,7 +572,7 @@ async function renderPlan(restoreFocus = "") {
   if (studyTarget !== "all") {
     const hint = document.createElement("p");
     hint.className = "study-note";
-    hint.textContent = "只列所选目标的先修。W1 后可读文件，四周日历可选。";
+    hint.textContent = "仅显示目标与先修。";
     const all = document.createElement("button");
     all.className = "study-full";
     all.textContent = "查看全部课程";
@@ -572,14 +586,14 @@ async function renderPlan(restoreFocus = "") {
   }
   const select = document.getElementById("study-target");
   for (const [code, title] of Object.entries(data.targets)) {
-    select.add(new Option(code === "all" ? title : code + " · " + title, code));
+    select.add(new Option(code === "all" ? title : code + " · " + displayTitle(title), code));
   }
   select.value = studyTarget;
   select.onchange = () => { studyTarget = select.value; studyVia = ""; renderPlan("study-target"); };
   const via = document.getElementById("study-via");
   via.hidden = !data.choices.length;
   via.add(new Option("按学习记录自动选择", ""));
-  for (const code of data.choices) via.add(new Option(code + " · " + data.targets[code], code));
+  for (const code of data.choices) via.add(new Option(code + " · " + displayTitle(data.targets[code]), code));
   via.value = studyVia;
   via.onchange = () => { studyVia = via.value; renderPlan("study-via"); };
   if (restoreFocus) document.getElementById(restoreFocus).focus();
@@ -620,7 +634,7 @@ async function renderPlan(restoreFocus = "") {
     const now = data.next?.id === item.id;
     if (now) button.dataset.now = "";
     button.children[0].textContent = item.id;
-    button.children[1].textContent = item.title;
+    button.children[1].textContent = displayTitle(item.title);
     if (item.action) {
       const action = document.createElement("span");
       action.className = "due-action";
@@ -637,44 +651,64 @@ async function renderPlan(restoreFocus = "") {
 
 function renderLibrary() {
   const content = document.getElementById("content");
-  content.innerHTML = '<h1 class="page-title">全部讲义</h1><div class="library"></div>';
-  const sb = content.lastElementChild;
-  sb.innerHTML = '<input class="filter-input" aria-label="过滤笔记标题" placeholder="过滤笔记标题…"><div></div>';
-  const input = sb.firstElementChild, groups = sb.lastElementChild;
+  content.innerHTML = `
+    <h1 class="page-title">全部讲义</h1>
+    <div class="library">
+      <div class="search-bar">
+        <input type="search" aria-label="筛选讲义标题" placeholder="输入讲义标题或分组名称">
+        <select aria-label="跳转到分组"></select>
+      </div>
+      <p class="study-note" role="status"></p>
+      <div class="library-groups"></div>
+    </div>`;
+  const input = content.querySelector("input"), jump = content.querySelector("select");
+  const groups = content.querySelector(".library-groups"), status = content.querySelector("[role=status]");
+  const sections = [["Python 入门", treeData.beginners]];
+  for (const course of treeData.source_courses) sections.push(["项目源码课 · " + course.title, course.lessons]);
+  sections.push(["工程实战", treeData.workshops.map(row => ({title: row.code + " · " + row.title, path: row.path}))],
+    ["起步实验", Object.values(treeData.labs)]);
+  for (const [code, series] of Object.entries(treeData.series)) {
+    sections.push([code + " · " + treeData.modules[code].title, [...series.lessons, series.project]]);
+  }
+  sections.push(["学习入口", treeData.entries], ...Object.entries(treeData.domains));
+  const total = sections.reduce((sum, [, files]) => sum + files.length, 0);
   function filter() {
     const query = input.value.trim().toLowerCase();
     groups.replaceChildren();
-    function group(title, files, entries = false) {
-      const matched = files.filter(item =>
-        item.title.toLowerCase().includes(query) || title.toLowerCase().includes(query));
-      if (!matched.length) return;
-      const div = document.createElement("div");
-      div.className = "nav-group";
-      const heading = document.createElement("div");
-      heading.className = "nav-group-title";
-      heading.textContent = entries ? title : title + " · " + matched.length;
-      div.append(heading);
+    jump.replaceChildren(new Option("跳转到分组", ""));
+    let count = 0;
+    for (const [name, files] of sections) {
+      const title = displayTitle(name);
+      const matched = files.filter(item => [title, name, displayTitle(item.title), item.title].some(
+        label => label.toLowerCase().includes(query)));
+      if (!matched.length) continue;
+      jump.add(new Option(title + " · " + matched.length, groups.childElementCount));
+      const group = node("details", "nav-group");
+      group.open = !!query || !count;
+      const heading = node("summary", "nav-group-title", title);
+      heading.append(node("span", "counter", matched.length));
+      group.append(heading);
       for (const item of matched) {
-        const button = document.createElement("button");
-        button.className = item.path === currentPath ? "nav-item active" : "nav-item";
-        button.textContent = item.title;
-        button.title = item.title;
+        const button = action(displayTitle(item.title), () => loadDoc(item.path), "nav-item");
+        button.classList.toggle("active", item.path === currentPath);
         button.dataset.path = item.path;
-        button.onclick = () => loadDoc(item.path);
-        div.append(button);
+        group.append(button);
       }
-      groups.append(div);
+      groups.append(group);
+      count += matched.length;
     }
-    group("编程第一步", treeData.beginners);
-    for (const course of treeData.source_courses) group(course.title, course.lessons);
-    group("工程实战", treeData.workshops.map(row => ({title: row.code + " · " + row.title, path: row.path})));
-    group("起步实验", Object.values(treeData.labs));
-    for (const [code, series] of Object.entries(treeData.series)) {
-      group(code + " · " + treeData.modules[code].title, [...series.lessons, series.project]);
-    }
-    group("学习入口", treeData.entries, true);
-    for (const [domain, files] of Object.entries(treeData.domains)) group(domain, files);
+    const summary = (query ? count + " / " : "") + total + " 项 · " + groups.childElementCount + " 组";
+    status.textContent = count ? summary : "没有匹配的讲义";
+    if (!query && treeData.source_courses.length) status.append("　含项目源码课 " + sourceCourseCount());
   }
+  jump.onchange = () => {
+    if (!jump.value) return;
+    const group = groups.children[jump.value];
+    group.open = true;
+    group.firstElementChild.focus({preventScroll: true});
+    group.scrollIntoView({block: "start"});
+    jump.value = "";
+  };
   input.oninput = filter;
   filter();
 }
@@ -951,6 +985,7 @@ async function loadDoc(pathOrEncoded, isEncoded = false, fragment = "", push = t
   contentEl.innerHTML = '<div class="doc-path"></div><div class="prose" id="prose"></div>';
   contentEl.firstElementChild.textContent = data.path;
   const proseEl = document.getElementById("prose");
+  if (docPath === "第零课.md") proseEl.classList.add("setup-guide");
   contentEl.firstElementChild.hidden = true;
   if (window.marked) proseEl.innerHTML = marked.parse(data.markdown); else {proseEl.style.whiteSpace="pre-wrap"; proseEl.textContent=data.markdown;}
 
@@ -1087,7 +1122,7 @@ function resolveRelative(basePath, rel) {
 let noteQuery = "", noteScope = "notes";
 function renderSearchView() {
   document.getElementById("content").innerHTML = `
-    <h1 style="margin-top:0;font-size:22px;">搜索学习资料</h1>
+    <h1 class="page-title">搜索</h1>
     <div class="search-bar">
       <select id="scope" aria-label="检索范围"><option value="notes">全库课程</option>
         <option value="projects">项目源码课</option><option value="cases">实例课与项目</option><option value="workshops">工程实战</option><option value="books_short">自学小课</option><option value="topics">主题讲义</option>
@@ -1095,7 +1130,7 @@ function renderSearchView() {
       <input id="q" aria-label="检索词" placeholder="输入关键词，如动态规划或 Python" onkeydown="if(event.key==='Enter' && !event.isComposing)runSearch()">
       <button onclick="runSearch()">检索</button>
     </div>
-    <div id="search-results" aria-live="polite"><p class="study-note">例如，输入 M07 打开概率与统计，或输入 #8 找第 8 节小课。</p></div>
+    <div id="search-results" aria-live="polite"></div>
   `;
   const scope = document.getElementById("scope"), input = document.getElementById("q");
   const saved = history.state?.search;
@@ -1120,7 +1155,7 @@ function enableSearch() {
     if (noteScope === "books") scope.value = "books";
   }
   if (input.value.trim()) runSearch(history.state?.search?.hit);
-  else document.getElementById("search-results").textContent = "例如，输入 M07 打开概率与统计，或输入 #8 找第 8 节小课。";
+  else document.getElementById("search-results").textContent = "可搜主题、模块（M07）或课号（#8）。查参考解请选择「答案」。";
 }
 
 async function runSearch(restoreHit) {
@@ -1176,9 +1211,9 @@ async function runSearch(restoreHit) {
       const button = node("button", "", "打开");
       button.dataset.note = String(i);
       button.setAttribute("aria-label", "打开 " + h.title);
-      const title = node("div", "hit-title", h.title);
+      const title = node("div", "hit-title", displayTitle(h.title));
       title.append(" ", button);
-      line.append(title, node("div", "hit-meta", h.owner));
+      line.append(title, node("div", "hit-meta", displayTitle(h.owner || "")));
       box.append(line);
       if (restoreHit === JSON.stringify([h.path, h.fragment])) previous = button;
     }
@@ -1195,8 +1230,8 @@ async function runSearch(restoreHit) {
   }
   box.innerHTML = data.hits.map((h,i) => `
     <div class="hit">
-      <div class="hit-title">${h.title} ${h.path ? '<button data-note="'+i+'">打开</button>' : ''}</div>
-      <div class="hit-meta">${h.locator} · ${h.source}</div>
+      <div class="hit-title">${displayTitle(h.title)} ${h.path ? '<button data-note="'+i+'">打开</button>' : ''}</div>
+      <div class="hit-meta">${displayTitle(h.locator)} · ${displayTitle(h.source)}</div>
       <div class="hit-snippet">${h.snippet}</div>
     </div>
   `).join("");
@@ -1228,7 +1263,7 @@ async function renderCatalogView() {
       <h1 class="page-title">自学小课</h1>
       <button class="guide-button">全部课题</button>
     </div>
-    <p class="study-note">选一道感兴趣的题，读例子，先独立推演，再展开答案。每节都有完整题设，无需另备教材。</p>
+    <p class="study-note">按课程路线排列。可选模块或输入课号，如 #8。</p>
     <div class="search-bar catalog-filters">
       <input type="search" id="cat-q" aria-label="找小课" placeholder="搜课题、练习、书名或 #课号">
       <select id="cat-module" aria-label="按模块筛选"><option value="">全部模块</option></select>
@@ -1237,7 +1272,7 @@ async function renderCatalogView() {
     <div class="study-note" role="status" id="cat-count"></div>
     <ul class="lesson-list" id="lessons"></ul>`;
   const order = Object.keys(treeData.modules);
-  rows.sort((a, b) => order.indexOf(a.module) - order.indexOf(b.module));
+  rows.sort((a, b) => order.indexOf(a.module) - order.indexOf(b.module) || Number(a.id) - Number(b.id));
   const query = document.getElementById("cat-q"), select = document.getElementById("cat-module");
   const count = document.getElementById("cat-count"), list = document.getElementById("lessons");
   document.querySelector(".guide-button").onclick = () => loadDoc(treeData.guide);
@@ -1272,7 +1307,7 @@ async function renderCatalogView() {
     }
     const n = fragment.childElementCount;
     list.replaceChildren(fragment);
-    count.textContent = n ? "显示 " + n + " / " + rows.length + " 节　点击课题开始" : "没找到小课。可换一个关键词或重置筛选。";
+    count.textContent = n ? "显示 " + n + " / " + rows.length + " 节" : "没找到小课。可换一个关键词或重置筛选。";
     document.querySelector("main").scrollTop = 0;
   }
   query.oninput = select.onchange = filterCatalog;
@@ -1292,7 +1327,7 @@ init();
 // Diagnostic answers never enter the formal attempt log.
 function diagnostic(plan) {
   const panel = node("details", "diagnostic");
-  panel.append(node("summary", "", "已有基础？为 " + studyTarget + " 选起点（可跳过）"),
+  panel.append(node("summary", "", "已有基础？为 " + studyTarget + " 选起点"),
     node("p", "", "先写答案，再展开核对。这里只给补练建议，不改成绩。"));
   const questions = [
     ["预测 int('05') + 2 的值", "7，先把数字文字变成整数。", "02", "类型转换"],
