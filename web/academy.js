@@ -161,9 +161,13 @@ async function renderHome(id) {
       <button class="resume" hidden></button>
       <section class="hero">
         <div class="hero-text">
-          <div class="overline">当前任务 <span>W1 &nbsp;/&nbsp; PYTHON</span></div>
-          <h1>学习时长统计器</h1>
-          <p>解析逗号分隔的记录，统计条数、总时长与最大值。<br>保留有效的零值，拒绝空字段。</p>
+          <div class="overline"><span class="intro-tag">Python 入门</span>第 1 周 · 共 ${treeData.beginners.length} 讲</div>
+          <h1>写个程序，统计学习时长</h1>
+          <p>输入每次学习的分钟数，0 分钟也算一条。</p>
+          <div class="minute-example">
+            <div><code>10, 0, 25</code><span aria-hidden="true">→</span><span>3 条，共 35 分钟，最长 25 分钟</span></div>
+            <div><code>10,,25</code><span aria-hidden="true">→</span><span>第 2 条漏填，提示输入错误</span></div>
+          </div>
           <div class="hero-actions"></div>
         </div>
         <img src="/workstation.svg" alt="">
@@ -175,11 +179,14 @@ async function renderHome(id) {
       </div>
     </div>`;
   const hero = content.querySelector(".hero");
-  const start = action("开始学习", () => loadDoc(treeData.beginners[0].path), "primary", "arrow");
-  const practice = action("直接练习", () => switchTab("lab"), "home-lab");
+  const start = action("第 1 讲 · 输出记录", () => loadDoc(treeData.beginners[0].path), "primary", "arrow");
+  const practice = action("动手写代码", () => switchTab("lab", true, "summarize"), "home-lab");
   practice.prepend(icon("prompt"));
-  hero.querySelector(".hero-actions").append(start, action("直接验收拆分", () => splitChallenge(), "split-direct"), practice);
-  resumeSplit(hero);
+  const split = action(pilot.active ? "继续拆分自测" : "字符串拆分自测", splitChallenge, "split-direct");
+  const actions = hero.querySelector(".hero-actions");
+  actions.append(start, split, practice);
+  const splitStatus = splitProgress();
+  if (splitStatus) actions.after(splitStatus);
   updateResume();
 
   if (treeData.source_courses.length) {
@@ -227,8 +234,17 @@ async function renderHome(id) {
   }
   if (id !== requestId) return;
   const groups = stages(plan), next = plan.focus.next;
-  hero.querySelector(".overline").replaceChildren(goalLabel(), " · 当前任务 W1");
+  const firstWeek = next?.id === "W1" && !next.review;
+  if (!firstWeek) {
+    hero.querySelector(".minute-example").remove();
+    actions.replaceChildren(start);
+    course.append(split);
+    if (splitStatus) course.append(splitStatus);
+  } else if (savedGoal !== null || learningGoal.target !== "G1" || learningGoal.via) {
+    hero.querySelector(".overline").append(" · ", goalLabel());
+  }
   if (!next) {
+    hero.querySelector(".overline").replaceChildren(goalLabel());
     hero.querySelector("h1").textContent = "当前目标已通过";
     hero.querySelector("p").textContent = "可选新目标，或到期再复测。";
     start.firstChild.textContent = "选择目标";
@@ -237,7 +253,7 @@ async function renderHome(id) {
   const timeline = node("div", "timeline");
   timeline.append(stageMenu(groups, groups.find(g => g.rows.some(row => row.id === next?.id))));
   path.append(timeline);
-  if (next?.review || (next && next.id !== "W1")) {
+  if (next && !firstWeek) {
     hero.querySelector(".overline").replaceChildren(goalLabel(), " · " + (next.review ? "优先复测" : "当前任务") + " · " + next.id);
     hero.querySelector("h1").textContent = next.title;
     const reason = next.review ? next.action : next.id === learningGoal.target ?
@@ -250,7 +266,7 @@ async function renderHome(id) {
     hero.querySelector("p").textContent = reason + " " + check;
     start.firstChild.textContent = next.review ? "开始复测" : "继续学习";
     start.onclick = () => next.review ? openTask(next) : openUnit(next);
-    practice.replaceWith(action("查看我的路线", () => switchTab("study"), "text-link", "right"));
+    actions.append(action("查看我的路线", () => switchTab("study"), "text-link", "right"));
   }
   const due = plan.focus.rows.filter(r => r.review).sort((a, b) => a.due.localeCompare(b.due));
   if (due.length) {
@@ -899,10 +915,11 @@ function splitSeen() {
   }
   persistPilot();
 }
-function resumeSplit(hero) {
-  if (!pilot.active && !pilot.pass) return;
-  const label = pilot.review ? "拆分需复习" : pilot.pass ? (pilot.pass >= 3 ? "拆分已掌握" : "拆分暂通过") + " · 复测 " + pilot.due : "继续拆分验收";
-  hero.querySelector(".hero-actions").append(action(label, () => splitChallenge(), "text-link"));
+function splitProgress() {
+  if (pilot.review) return node("small", "split-status", "字符串拆分需要复习");
+  if (!pilot.pass) return null;
+  const result = pilot.pass >= 3 ? "拆分已掌握" : "拆分暂通过";
+  return node("small", "split-status", result + " · 复测 " + pilot.due);
 }
 function splitLesson(prose) {
   const out = node("pre");
