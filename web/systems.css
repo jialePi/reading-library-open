@@ -2,8 +2,8 @@
 .sys-page .alg-tabs { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .sys-page .sys-settings label { flex:1 1 220px; }
 .sys-page .sys-settings select {
-  appearance:auto; display:block; width:100%; font-size:16px; padding:10px;
-  margin:6px 0 4px; border-radius:10px; background:var(--bg);
+  display:block; width:100%; font-size:16px; padding:10px;
+  margin:6px 0 4px; border-radius:var(--radius); background:var(--bg);
 }
 .sys-visual, .sys-predict {
   min-width:0; display:flex; flex-direction:column; gap:12px;
@@ -23,24 +23,24 @@
 .sys-bytes { grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); }
 .sys-lanes { grid-template-columns:1fr 1fr; gap:10px; }
 .sys-lanes > div {
-  display:grid; justify-items:center; gap:6px; padding:12px 3px; border-radius:12px;
+  display:grid; justify-items:center; gap:6px; padding:12px 3px; border-radius:var(--radius-lg);
   border:1px solid var(--border); text-align:center; font-size:14px;
 }
 .sys-tape span,.sys-bytes span,.sys-lanes span:first-of-type {
   display:grid; justify-items:center; align-content:center; min-height:36px; padding:4px 0;
-  border-radius:7px; font:600 14px/1.5 var(--mono); background:var(--fill,var(--bg));
+  border-radius:var(--radius); font:600 14px/1.5 var(--mono); background:var(--fill,var(--bg));
   color:var(--fg,var(--muted));
 }
 .sys-lanes span:first-of-type { min-width:78%; margin-bottom:6px; }
 .sys-page .sys-bytes small { color:inherit; font:400 12px/1.6 system-ui,sans-serif; }
-.sys-A { --fill:var(--a-mark); }
-.sys-B { --fill:var(--a-done); }
-.sys-C { --fill:var(--a-pending); }
-.sys-D { --fill:#d8bce7; }
-.sys-E { --fill:#f6ada1; }
-.sys-page :is(.sys-A,.sys-B,.sys-C,.sys-D,.sys-E) { --fg:var(--a-fg); }
+.sys-A { --fill:var(--warn-bg); }
+.sys-B { --fill:var(--success-bg); }
+.sys-C { --fill:var(--accent-soft); }
+.sys-D { --fill:var(--raised); }
+.sys-E { --fill:var(--danger-bg); }
+.sys-page :is(.sys-A,.sys-B,.sys-C,.sys-D,.sys-E) { --fg:var(--ink); }
 .sys-range { box-shadow:inset 0 0 0 2px var(--ink); }
-.sys-tape .sys-start { box-shadow:inset 3px 0 var(--a-fg); }
+.sys-tape .sys-start { box-shadow:inset 3px 0 var(--ink); }
 .sys-process { font-size:14px; border-collapse:collapse; }
 .sys-process caption { margin:3px 0; }
 .sys-process :is(td,th) { padding:6px 0; border-bottom:1px solid var(--border); text-align:center; }

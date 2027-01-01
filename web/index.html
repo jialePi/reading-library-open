@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#f8f8f6">
+<meta name="theme-color" content="#f6f7f7">
 <link rel="manifest" href="/app.webmanifest">
 <link rel="apple-touch-icon" href="/icon-192.png">
 <link rel="icon" type="image/png" href="/icon-192.png">
@@ -39,7 +39,7 @@
 function applyTheme(theme) {
   const light = theme !== "orbit";
   document.documentElement.classList.toggle("day", light);
-  document.querySelector('meta[name="theme-color"]').content = light ? "#f8f8f6" : "#111214";
+  document.querySelector('meta[name="theme-color"]').content = light ? "#f6f7f7" : "#010102";
 }
 try { applyTheme(localStorage.getItem("rl.appearance")); } catch {}
 </script>
