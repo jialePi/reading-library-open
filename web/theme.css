@@ -1,4 +1,4 @@
-/* DESIGN.md · Day is the default and print palette. Orbit changes only screen colors. */
+/* Day is the default and print palette. Orbit changes only screen colors. */
 :root {
   --sans: "Linear Text", Inter, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
   --display: "Linear Display", "SF Pro Display", var(--sans);
