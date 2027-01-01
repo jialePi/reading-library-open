@@ -7,6 +7,7 @@ import sys
 from tempfile import TemporaryDirectory
 from threading import Thread
 from unittest.mock import patch
+from urllib.parse import urlsplit
 
 from project_checks import KB, need
 
@@ -22,17 +23,24 @@ SAVED = ["reading-library/section/v1", "reading-library.lab.v1", "reading-librar
 class Server(reader.Handler):
     offline = False
     upgrade = False
+    wrong_service = False
+    broken_pack = False
 
     def do_GET(self):
         if Server.offline:
             self.close_connection = True
             return
+        if self.path == "/api/reader-status" and Server.wrong_service:
+            self.send_json({"status": "ok"})
+            return
+        if self.path == "/offline-pack" and Server.broken_pack:
+            self.send_error(503)
+            return
         super().do_GET()
 
-    def send_bytes(self, data, ctype):
-        if self.path == "/sw.js" and Server.upgrade:
-            data = data.replace(b'const RELEASE = "', b'const RELEASE = "upgrade-', 1)
-        super().send_bytes(data, ctype)
+    def worker_manifest(self):
+        release, paths = super().worker_manifest()
+        return ("upgrade-" + release if Server.upgrade else release), paths
 
 
 @contextmanager
@@ -803,10 +811,40 @@ def check_update_now(browser, base, expect):
     other.locator(".home-lab").click()
     other.locator("#lab-code").fill("print('unfinished')")
     page.locator("#offline-info").click()
+    status = page.locator("#offline-status")
+    check = page.get_by_role("button", name="检查更新")
+    active = page.locator("#offline-status + p")
+    expect(active).to_contain_text("当前课程版本")
+    original = active.text_content()
+    # The isolated test container has loopback but no external interface.
+    # Verify the live origin, independently of the OS connectivity hint.
+    check.click()
+    expect(status).to_contain_text("版本一致", timeout=30000)
+    # The cached shell is available even if the local process has stopped.
+    with patch.object(Server, "offline", True):
+        check.click()
+        expect(status).to_contain_text("联系不上阅读器")
+        expect(status).to_contain_text(base.rstrip("/"))
+        expect(status).to_contain_text(f"python reader.py --port {urlsplit(base).port}")
+        expect(check).to_be_enabled()
+        expect(active).to_have_text(original)
+    with patch.object(Server, "wrong_service", True):
+        check.click()
+        expect(status).to_contain_text("未识别到阅读器")
+    check.click()
+    expect(status).to_contain_text("版本一致", timeout=30000)
     Server.upgrade = True
-    page.get_by_role("button", name="检查更新").click()
+    with patch.object(Server, "broken_pack", True):
+        check.click()
+        expect(status).to_contain_text("下载未完成", timeout=30000)
+        expect(active).to_have_text(original)
+        expect(check).to_be_enabled()
+        expect(other.locator("#lab-code")).to_have_value("print('unfinished')")
+    check.click()
     apply = page.get_by_role("button", name="立即更新")
     expect(apply).to_be_visible(timeout=30000)
+    expect(active).to_have_text(original)
+    expect(page.locator("#offline-pending")).to_contain_text("upgrade-")
     page.once("dialog", lambda dialog: dialog.dismiss())
     apply.click()
     expect(apply).to_be_enabled()
@@ -820,7 +858,7 @@ def check_update_now(browser, base, expect):
     other.locator("#offline-info").click()
     expect(other.get_by_role("button", name="刷新此页")).to_be_visible()
     context.close()
-    print("PASS 立即更新、取消更新、保留记录和其他窗口未保存的代码")
+    print("PASS 原端口断连与重试、误接其他服务、下载失败、确认更新和跨窗口草稿保护")
 
 
 def check_localhost(browser, port):

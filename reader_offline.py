@@ -123,10 +123,9 @@ def course_pack(tree, course_file):
             "sections": search_sections(docs)}
 
 
-def worker_source(root, kb, static, vendor, cdn):
-    """Keep a waiting release distinct until the last window using the old one closes."""
+def worker_manifest(root, kb, static, vendor, cdn):
+    """Use the same content fingerprint for the live status and the service worker."""
     web = root / "web"
-    code = (web / "sw.js").read_text(encoding="utf-8")
     paths = ["/", *static, "/icon-192.png", "/icon-512.png", "/api/tree", "/api/catalog",
              "/api/quiz", "/offline-pack", "/field-notes", "/four-weeks", "/lights", "/attention",
              "/step-labs", "/p1-replay"]
@@ -147,5 +146,10 @@ def worker_source(root, kb, static, vendor, cdn):
             continue
         digest.update(file.relative_to(root).as_posix().encode())
         digest.update(file.read_bytes())
-    return ("const RELEASE = " + json.dumps(digest.hexdigest()[:24]) + ";\n"
+    return digest.hexdigest()[:24], paths
+
+
+def worker_source(root, release, paths):
+    code = (root / "web" / "sw.js").read_text(encoding="utf-8")
+    return ("const RELEASE = " + json.dumps(release) + ";\n"
             "const CORE = " + json.dumps(paths) + ";\n" + code).encode()
