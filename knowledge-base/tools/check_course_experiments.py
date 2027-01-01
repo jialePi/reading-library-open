@@ -48,6 +48,19 @@ def check_pairs(folder, codes):
             raise SystemExit(f"{code} 练习与答案未双向链接")
         if "通过标准" not in first or "## 来源与范围" not in first:
             raise SystemExit(f"{code} 缺少自查或来源")
+        if folder == "跨学科研读":
+            # The reader mounts a comparison from the first three-column step table.
+            lines = first.splitlines()
+            start = next((i for i, row in enumerate(lines) if row.startswith("| 推演步骤 |")), None)
+            if start is None:
+                raise SystemExit(f"{code} 缺少逐步对照表")
+            rows = []
+            for line in lines[start:]:
+                if not line.startswith("|"):
+                    break
+                rows.append(line)
+            if len(rows) < 4 or any(row.count("|") != 4 for row in rows):
+                raise SystemExit(f"{code} 对照表需要三列和至少两个步骤")
         blocks = []
         for text in (first, second):
             snippets = re.findall(r"^```python\n(.*?)^```", text, re.S | re.M)
@@ -62,6 +75,6 @@ def check_pairs(folder, codes):
 
 if __name__ == "__main__":
     check_routes()
-    check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 10)])
+    check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 11)])
     check_pairs("课程实验", ["COMP" + n for n in COURSES])
     check_pairs("AI开发路线", [f"AI{i:02}" for i in range(1, 8)])
