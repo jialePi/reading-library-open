@@ -1,0 +1,158 @@
+"""Exercise the exported subpath in separate browser profiles without a Python API."""
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import json
+from pathlib import Path
+import shutil
+import tempfile
+from threading import Thread
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+import build_app
+
+BOOKMARK = "reading-library/section/v1"
+EXAMPLE = {"path": "课程地图.md", "fragment": "编程第一步", "title": "示例书签-两台设备"}
+
+
+class StaticFiles(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def open_menu(page, selector):
+    if page.locator("#toggle-nav").get_attribute("aria-expanded") == "false":
+        page.locator("#toggle-nav").click()
+    page.locator(selector).click()
+
+
+def credentials(page):
+    page.locator("#progress-name").fill("测试档案")
+    page.locator("#progress-password").fill("synthetic-backup-33")
+
+
+def verify(browser, base, release):
+    errors, requests = [], []
+
+    def device(width):
+        context = browser.new_context(viewport={"width": width, "height": 844}, has_touch=width < 800)
+        context.on("request", lambda req: requests.append((req.method, req.url)))
+        page = context.new_page()
+        page.on("pageerror", lambda exc: errors.append(str(exc)))
+        page.set_default_timeout(30000)
+        page.goto(base, wait_until="domcontentloaded")
+        expect(page.locator(".home-lab")).to_be_visible(timeout=45000)
+        expect(page.locator("#offline-status + p")).to_contain_text(release[:12], timeout=90000)
+        assert page.evaluate("navigator.serviceWorker.controller.scriptURL") == base + "sw.js"
+        assert page.evaluate("document.body.scrollWidth <= innerWidth + 1")
+        return page
+
+    desktop = device(1360)
+    open_menu(desktop, "#offline-info")
+    expect(desktop.locator("#offline-status + p")).to_contain_text(release[:12])
+    desktop.locator("#app-check").click()
+    expect(desktop.locator("#offline-status")).to_contain_text("版本一致", timeout=30000)
+    desktop.locator("#offline-panel button").first.click()
+    desktop.evaluate("([key, entry]) => localStorage.setItem(key, JSON.stringify(entry))", [BOOKMARK, EXAMPLE])
+    open_menu(desktop, '[data-nav="progress"]')
+    credentials(desktop)
+    with desktop.expect_download() as download:
+        desktop.locator("#progress-export").click()
+    blob = download.value.path().read_bytes()
+    assert EXAMPLE["title"].encode() not in blob
+    assert desktop.locator("#progress-auto-start").is_hidden()
+
+    phone = device(390)
+    assert phone.evaluate("key => localStorage.getItem(key)", BOOKMARK) is None
+    phone.locator(".home-lab").click()
+    phone.locator("#lab-code").fill("""def summarize(raw):
+    values = []
+    for field in raw.split(","):
+        s = field.strip()
+        if not (1 <= len(s) <= 9 and s.isascii() and s.isdecimal()):
+            raise ValueError()
+        values.append(int(s))
+    return len(values), sum(values), max(values)""")
+    phone.locator("#lab-test").click()
+    expect(phone.locator("#lab-result")).to_have_attribute("data-ok", "true", timeout=15000)
+    phone.context.set_offline(True)
+    assert phone.reload(wait_until="domcontentloaded").from_service_worker
+    phone.locator("button.find").click()
+    phone.locator("#q").fill("为什么不用回头")
+    phone.locator("#q").press("Enter")
+    phone.get_by_role("button", name="打开 为什么不用回头", exact=True).first.click()
+    expect(phone.locator(".doc-nav select")).to_have_value("为什么不用回头")
+    open_menu(phone, '[data-nav="progress"]')
+    credentials(phone)
+    phone.locator("#progress-file").set_input_files(
+        {"name": "transfer.json", "mimeType": "application/json", "buffer": blob})
+    expect(phone.locator("#progress-apply")).to_be_visible(timeout=15000)
+    assert phone.evaluate("key => localStorage.getItem(key)", BOOKMARK) is None
+    phone.locator("#progress-apply").click()
+    expect(phone.locator("#progress-notice")).to_contain_text("已合入")
+    assert phone.evaluate("key => JSON.parse(localStorage.getItem(key))", BOOKMARK) == EXAMPLE
+    phone.evaluate("key => localStorage.removeItem(key)", BOOKMARK)
+    assert desktop.evaluate("key => JSON.parse(localStorage.getItem(key))", BOOKMARK) == EXAMPLE
+    for page in (desktop, phone):
+        assert page.evaluate("""async () => {
+          const cache = await caches.open((await caches.keys()).find(k => k.startsWith("reading-library-app:")));
+          const keys = await cache.keys();
+          return keys.length > 50 && keys.every(k => !k.url.includes("?") && !k.url.endsWith("/release.json"));
+        }""")
+        page.context.close()
+    assert requests and all(method == "GET" and url.startswith(base) and not urlsplit(url).query
+                            and "/api/" not in url for method, url in requests), "unexpected request"
+    assert not errors, errors
+    print("PASS published reader: subpath, desktop, touch, offline search, separate records and encrypted transfer")
+
+
+def check_upgrade(browser, base, app, release):
+    """Change only the disposable test artifact after the tablet installed it."""
+    page = browser.new_page(viewport={"width": 820, "height": 1024}, has_touch=True)
+    page.goto(base)
+    expect(page.locator("#offline-status + p")).to_contain_text(release[:12], timeout=60000)
+    page.evaluate("([key, entry]) => localStorage.setItem(key, JSON.stringify(entry))", [BOOKMARK, EXAMPLE])
+    for name in ("release.json", "sw.js"):
+        target = app / name
+        target.write_bytes(target.read_bytes().replace(release.encode(), b"synthetic-release"))
+    open_menu(page, "#offline-info")
+    page.locator("#app-check").click()
+    apply = page.get_by_role("button", name="立即更新")
+    expect(apply).to_be_visible(timeout=60000)
+    page.once("dialog", lambda dialog: dialog.dismiss())
+    apply.click()
+    expect(page.locator("#offline-status + p")).to_contain_text(release[:12])
+    page.once("dialog", lambda dialog: dialog.accept())
+    with page.expect_navigation(wait_until="domcontentloaded"):
+        apply.click()
+    expect(page.locator("#offline-status + p")).to_contain_text("synthetic-")
+    assert page.evaluate("key => JSON.parse(localStorage.getItem(key))", BOOKMARK) == EXAMPLE
+    page.context.close()
+    print("PASS tablet upgrade: cancel, confirm and keep the saved bookmark")
+
+
+def main():
+    with tempfile.TemporaryDirectory() as folder:
+        app = Path(folder) / "reading-library-open"
+        release = build_app.build(app)
+        manifest = json.loads((app / "app.webmanifest").read_bytes())
+        assert manifest["start_url"] == manifest["scope"] == manifest["id"] == "./"
+        assert all((app / icon["src"]).is_file() for icon in manifest["icons"])
+        assert not json.loads((app / "data/tree.json").read_bytes())["book_search"]
+        assert not any(path.suffix in (".sqlite", ".py", ".jsonl", ".tgz") for path in app.rglob("*"))
+        handler = partial(StaticFiles, directory=folder)
+        with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as driver:
+            Thread(target=server.serve_forever, daemon=True).start()
+            try:
+                browser = driver.chromium.launch(executable_path=shutil.which("chromium"))
+                base = f"http://localhost:{server.server_port}/{app.name}/"
+                verify(browser, base, release)
+                check_upgrade(browser, base, app, release)
+                browser.close()
+            finally:
+                server.shutdown()
+
+
+if __name__ == "__main__":
+    main()

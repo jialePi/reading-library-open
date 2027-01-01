@@ -52,6 +52,7 @@ case "${1:-all}" in
     python3 "$tools/check_recommendations.py"
     python3 "$tools/check_lesson_editor.py"
     python3 "$tools/check_reform.py" --browser
-    python3 "$tools/check_offline_reader.py" ;;
+    python3 "$tools/check_offline_reader.py"
+    python3 "$tools/check_published_reader.py" ;;
   *) echo "Expected all, course, lectures, examples, projects or reader" >&2; exit 2 ;;
 esac

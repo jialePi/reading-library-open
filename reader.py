@@ -26,7 +26,7 @@ DB_PATH = KB / "index" / "sources.sqlite"
 
 WEB = ROOT / "web"
 STYLES = ("reader", "quiz", "drills", "academy", "cases", "workshops", "learn", "judge", "progress", "review", "knowledge", "insights", "tutor", "practice-path", "algorithms", "systems", "recommendations", "lesson-lab", "interval-drill")
-SCRIPTS = (*[name for name in STYLES if name != "learn"], "coach", "review-mistakes", "case-models", "workshop-models", "variants", "judge-worker", "pwa", "algorithm-models", "algorithm-figures")
+SCRIPTS = (*[name for name in STYLES if name != "learn"], "coach", "review-mistakes", "case-models", "workshop-models", "variants", "judge-worker", "course-data", "pwa", "algorithm-models", "algorithm-figures")
 STATIC = {f"/{name}.css": "text/css" for name in STYLES}
 STATIC.update({f"/{name}.js": "text/javascript" for name in SCRIPTS})
 STATIC.update({"/hot100.js": "text/javascript", "/roadmap.js": "text/javascript", "/roadmap.css": "text/css"})

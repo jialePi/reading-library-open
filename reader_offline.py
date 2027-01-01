@@ -149,7 +149,8 @@ def worker_manifest(root, kb, static, vendor, cdn):
     return digest.hexdigest()[:24], paths
 
 
-def worker_source(root, release, paths):
+def worker_source(root, release, paths, *, hosted=False):
     code = (root / "web" / "sw.js").read_text(encoding="utf-8")
     return ("const RELEASE = " + json.dumps(release) + ";\n"
+            "const HOSTED = " + json.dumps(hosted) + ";\n"
             "const CORE = " + json.dumps(paths) + ";\n" + code).encode()

@@ -78,7 +78,7 @@ const practicePath = (() => {
       if (slot.hidden || slot.firstChild) return;
       const frame = node("iframe","path-trace");
       frame.title = title+" · 错例参考推演";
-      frame.src = "/four-weeks#w"+(index+1);
+      frame.src = exercisePage("/four-weeks") + "#w"+(index+1);
       frame.onload = () => {
         if (!frame.isConnected) return;
         const doc = frame.contentDocument;
@@ -109,7 +109,7 @@ const practicePath = (() => {
       if (!slot.firstChild) {
         const frame = node("iframe", "path-trace");
         frame.title = topic.title + " · 逐步推演";
-        frame.src = "/four-weeks#w" + (index + 1);
+        frame.src = exercisePage("/four-weeks") + "#w" + (index + 1);
         const foot = node("div", "path-bottom");
         const separate = node("a", "", "单独打开推演 ↗");
         separate.href = frame.src;

@@ -6,7 +6,7 @@ const localPlaces = (() => {
   let registered;
   function pages() {
     if (!registered) {
-      registered = fetch("/offline-pack").then(r => {
+      registered = courseRequest("/offline-pack").then(r => {
         if (!r.ok) throw Error("课程目录暂不可用");
         return r.json();
       }).then(pack => new Set(Object.keys(pack.docs).filter(path =>
@@ -39,8 +39,8 @@ const localPlaces = (() => {
   }
 
   async function copy(params, note = "") {
-    const url = location.origin + "/" + prefix + new URLSearchParams(params);
-    const context = "仅适用于同一地址的本机阅读器。" + note;
+    const url = new URL("./", location.href).href + prefix + new URLSearchParams(params);
+    const context = (window.publishedReader ? "仅包含课程位置。" : "仅适用于同一地址的本机阅读器。") + note;
     try {
       await navigator.clipboard.writeText(url);
       feedback("已复制。" + context);

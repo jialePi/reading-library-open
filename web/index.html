@@ -207,6 +207,14 @@ try { applyTheme(localStorage.getItem("rl.appearance")); } catch {}
     <p class="tutor-note">只读取模型信息，切换助手会清空对话和材料。支持本机 Ollama <code>/api/chat</code> 或本机 OpenAI 兼容 <code>/v1/chat/completions</code>，不保存密钥，禁止外发远端地址。</p>
   </details>
 </dialog>
+<script>
+// A partial download must never fall through to a remote API with a learner query.
+const courseRequest = document.documentElement.hasAttribute("data-published")
+  ? window.publishedReader.request : fetch;
+function exercisePage(path) {
+  return window.publishedReader ? "." + path + ".html" : path;
+}
+</script>
 <script src="/variants.js"></script>
 <script src="/drills.js"></script>
 <script src="/quiz.js"></script>

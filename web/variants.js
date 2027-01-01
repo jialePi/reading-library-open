@@ -19,10 +19,14 @@ const variants = (() => {
       return;
     }
     seed.value = number;
+    if (window.publishedReader) {
+      status.textContent = "按题号生成变式需要本机版。关闭后仍可完成本页原题。";
+      return;
+    }
     status.textContent = "正在准备变式…";
     try {
       const params = new URLSearchParams({module: current, seed: number});
-      const res = await fetch("/api/variant?" + params);
+      const res = await courseRequest("/api/variant?" + params);
       const data = await res.json();
       if (id !== request || !dialog.open) return;
       if (data.error) throw new Error(data.error);

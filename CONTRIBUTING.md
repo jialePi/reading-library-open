@@ -53,6 +53,22 @@ python3 knowledge-base/tools/check_public_history.py
 - 核查私有项目引用，确保公开练习可用模拟数据完成。
 - 复核沙箱、同步中继和本机助教的访问限制与数据隔离，在干净环境验证安装、练习和外部 Fork PR 检查。
 
+## 发布多端应用
+
+从干净的公开仓库检出版本构建。下列命令写入新目录，目标目录不能已经存在。请勿直接将仓库根目录提供给静态托管服务。
+
+```sh
+python3 reader.py --prepare-offline
+python3 knowledge-base/tools/build_app.py ../reader-site/reading-library-open
+python3 -m http.server 8080 --bind 127.0.0.1 --directory ../reader-site
+```
+
+打开 `http://localhost:8080/reading-library-open/`。容器的 reader 测试会在临时目录构建另一份站点，用独立浏览器档案检查子路径、离线、升级和加密迁移。构建目录只包含白名单资源、公开课程包、安装信息和授权声明。
+
+PR 通过并合并后，确认目标 main 提交和检查结果，在仓库 Pages 设置中选择 GitHub Actions。手动运行 **Publish reader**，仅允许从 main 发布。工作流使用干净检出，构建与部署权限分开。记录运行地址和提交号，核对正式站点 `release.json` 的版本前 12 位与离线面板一致，再做桌面、移动视口和断网验收。
+
+回退时从当前主线新建修复分支，恢复最近验证过的源文件，重新走 PR、CI、合并与发布流程。不要移动已有标签。提醒已安装用户保存草稿、检查更新并确认切换，保留原站点数据。
+
 ## 发布
 
 从通过检查的 `main` 提交创建 `vX.Y.Z` 标签。修复升补丁号，向后兼容的功能升次版本，破坏性变更升主版本。用 [GitHub Releases](https://github.com/jialePi/reading-library-open/releases) 生成[分类说明](https://github.com/jialePi/reading-library-open/blob/main/.github/release.yml)，补充升级步骤和已知限制。不要移动已经发布的标签。

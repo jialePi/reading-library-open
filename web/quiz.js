@@ -127,7 +127,7 @@ const quiz = (() => {
   // Share the question bank with the notebook. Reading a question never starts a round.
   async function bank() {
     if (!questions) {
-      const data = await (await fetch("/api/quiz")).json();
+      const data = await (await courseRequest("/api/quiz")).json();
       if (data.error) throw new Error(data.error);
       if (questions) return questions;
       const index = new Map();
