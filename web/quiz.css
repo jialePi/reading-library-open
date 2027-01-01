@@ -17,9 +17,16 @@
 .quiz input { width: 18px; height: 18px; margin: 0 8px 0 0; accent-color: var(--accent); vertical-align: middle; }
 .quiz label { display: flex; align-items: center; cursor: pointer; font-size: 15px; }
 .quiz .quiz-link, .quiz-link { display: block; border: none; padding: 7px 6px; }
-#sidebar .quiz-link { width: 100%; text-align: left; font-size: 14px; }
-#sidebar .quiz-link:hover { background: var(--bg); }
 .quiz-start { font-size: 14px; min-height: 38px; padding: 6px 10px; }
+.quiz .quiz-actions button { text-align: center; text-wrap: balance; }
+.quiz-actions button { flex: 0 0 auto; }
+.quiz-actions select { text-align: left; }
+.quiz summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 600px) {
+  .quiz-actions select { flex-basis: 100%; width: 100%; }
+  .quiz-actions button { flex: 1 0 auto; padding-inline: 10px; font-size: 14px; }
+}
+
 .quiz-actions, .quiz-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 16px 0; }
 .quiz-heading { font-size: 14px; color: var(--night-muted, #475569); margin-top: 0; }
 .quiz-heading progress { flex: 1; min-width: 40px; width: 0; height: 11px; accent-color: var(--accent); }

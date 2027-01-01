@@ -143,8 +143,8 @@ def check_models():
 
 def check_reader(page, expect):
     studio = page.locator(".sys-page")
-    seek = studio.get_by_role("slider", name="推演步骤")
-    page.locator(".systems-entry").press("Enter")
+    seek = studio.get_by_role("slider", name="推演进度")
+    page.locator("[data-nav=systems]").press("Enter")
     expect(studio.locator("h1")).to_have_text(LESSONS["os"][1])
     for i, (topic, (unit, title, origin, _)) in enumerate(LESSONS.items()):
         tab = studio.locator(f'.alg-tab[data-topic="{topic}"]')
@@ -204,7 +204,7 @@ def check_reader(page, expect):
             need(page.evaluate("""() => ['main','body','.sys-page','.sys-visual','.sys-settings'].every(s=>{
                 const el = document.querySelector(s); return el.scrollWidth <= el.clientWidth+1;
             })"""), f"{topic} {width}px 页面溢出")
-        studio.get_by_role("button", name="手算讲义").click()
+        studio.get_by_role("button", name="读讲义").click()
         expect(page.locator(".doc-path")).to_have_text(f"知识体系补全/系统推演/{topic}.md")
         page.go_back()
         expect(result).to_contain_text(expected)
@@ -215,7 +215,7 @@ def check_reader(page, expect):
         expect(page.locator(".doc-path")).to_have_text(f"answers/系统推演/{topic}.md")
         page.get_by_role("button", name="回到推演", exact=True).click()
         expect(result).to_contain_text(expected)
-        studio.get_by_role("button", name="知识地图", exact=True).click()
+        studio.get_by_role("button", name="课程地图", exact=True).click()
         expect(page.locator(".kg-map select")).to_have_value(unit)
         page.locator(".kg-traces").get_by_role("button", name=title, exact=True).click()
         expect(result).to_contain_text(expected)

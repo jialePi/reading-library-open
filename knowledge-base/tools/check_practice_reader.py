@@ -19,7 +19,7 @@ import study
 
 def click(page, name):
     button = page.get_by_role("button", name=name, exact=True)
-    if name in {"实例课", "返回学习首页", "课程地图", "自学小课", "我的路线", "自测"} and not button.is_visible():
+    if name in {"实例课", "返回学习首页", "课程地图", "自学小课", "我的路线", "自测", "错题与复习"} and not button.is_visible():
         toggle = page.locator("#toggle-nav")
         if toggle.is_visible() and toggle.get_attribute("aria-expanded") == "false":
             toggle.click()
@@ -74,6 +74,33 @@ def check_display(page, expect):
     page.keyboard.press("Escape")
     expect(toggle).to_be_focused()
     expect(rail).to_be_hidden()
+
+    toggle.click()
+    click(page, "全部讲义")
+    groups = page.locator(".library details")
+    expect(page.locator(".library details[open]")).to_have_count(1)
+    expect(page.locator(".library [role=status]")).to_contain_text(f"{groups.count()} 组")
+    page.get_by_label("跳转到分组").select_option(index=2)
+    expect(groups.nth(1).locator("summary")).to_be_focused()
+    expect(groups.nth(1).locator("button").first).to_be_visible()
+    page.get_by_label("筛选讲义标题").fill("Z01")
+    expect(page.locator(".library .nav-item", has_text="Z01").first).to_be_visible()
+
+    click(page, "搜索")
+    page.locator("#q").fill("#8")
+    page.keyboard.press("Control+k")
+    expect(page.locator("#q")).to_be_focused()
+    expect(page.locator("#q")).to_have_value("#8")
+    expect(page.locator("#sidebar")).to_be_empty()
+    toggle.click()
+    click(page, "安装与运行指南")
+    expect(page.locator("#crumbs strong")).to_have_text("安装与运行指南")
+    windows = page.get_by_role("cell", name="Windows", exact=True).first
+    need(windows.evaluate("""el => {
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return range.getClientRects().length === 1;
+    }"""), "安装指南中 Windows 被断词")
 
 
 def check_home(page, expect):
@@ -150,7 +177,8 @@ def check_home(page, expect):
     page.locator("#prose").get_by_role("link", name="#21", exact=True).click()
     expect(page.locator("#prose details[open]")).to_contain_text("原书单 #21")
     click(page, "返回学习首页")
-    click(panel, "薄弱项 · 精练回练")
+    click(page, "错题与复习")
+    click(page, "薄弱项 · 精练回练")
     expect(page.locator(".drill-board")).to_contain_text("待回练 0")
     # Simulate a return visit using synthetic evidence in a temporary directory.
     row = dict(id="M05", score="2222", critical=False, answer=False, evidence="private-test")
@@ -633,6 +661,7 @@ def check_cases(page, expect):
 def check_workshops(page, expect):
     page.set_viewport_size({"width": 1280, "height": 840})
     page.locator("[data-nav=workshops]").click()
+    page.locator(".workshop-intro summary").click()
     page.get_by_role("link", name="纸盒练习", exact=True).click()
     with page.expect_download() as intro:
         page.get_by_text("下载自测文件", exact=True).click()
@@ -648,6 +677,7 @@ def check_workshops(page, expect):
     expect(page.locator(".doc-path")).to_have_text("answers/跨设备阅读时长.md")
     expect(page.locator("#prose .expected-output")).to_have_count(1)
     page.locator("[data-nav=workshops]").click()
+    page.locator(".workshop-intro summary").click()
     page.get_by_role("link", name="中英术语和小例子", exact=True).click()
     glossary = page.get_by_label("筛选中英术语")
     glossary.fill("shallow copy")

@@ -147,12 +147,6 @@ const quiz = (() => {
     const launch = requested;
     requested = "";
     const box = document.getElementById("content");
-    const sidebar = document.getElementById("sidebar");
-    sidebar.replaceChildren(
-      documentLink("纸笔版 · 全部自测", directory + "随堂自测.md"),
-      documentLink("按阶段选结业演练", directory + "结业演练.md"),
-      documentLink("自评与延迟复测", directory + "验收与复测.md")
-    );
     if (!questions) {
       box.textContent = "正在准备自测…";
       try {
@@ -239,7 +233,7 @@ const quiz = (() => {
       section.append(el("p", "我的选择 ______　　理由", "write-here"));
       sheet.append(section);
     }
-    sheet.append(el("footer", "用「随堂自测」纸笔版的 " + selected + " 核对。互动版会打乱选项顺序。"));
+    sheet.append(el("footer", "用纸笔版自测的 " + selected + " 核对。互动版会打乱选项顺序。"));
     document.body.append(sheet);
     window.addEventListener("afterprint", () => sheet.remove(), {once: true});
     window.print();
@@ -255,7 +249,9 @@ const quiz = (() => {
     select.value = selected;
     select.onchange = () => { selected = select.value; };
     const byModule = el("div", "", "quiz-actions");
-    byModule.append(select, button("开始三题", () => start(selected), "primary"),
+    byModule.append(select, button("开始三题", () => start(selected), "primary"));
+    const tools = el("div", "", "quiz-actions");
+    tools.append(
       button("打印三题", worksheet), button("本模块分步精练", () => drills.open(selected)),
       button("换数据练", () => variants.open(selected)));
     const practice = el("div", "", "quiz-actions");
@@ -278,12 +274,15 @@ const quiz = (() => {
     const notice = el("p", storageNote, "study-note");
     notice.setAttribute("role", "status");
     label.append(check, "在这个浏览器保留错题编号");
-    page.append(el("h1", "随堂自测"),
-      el("p", "先选答案，再看理由。答错的题会留在回练里，答对后自动移出。"), byModule,
+    const resources = el("details");
+    resources.append(el("summary", "纸笔版与复测"),
+      documentLink("查看全部题目和折叠解析", directory + "随堂自测.md"),
+      documentLink("按阶段选结业演练", directory + "结业演练.md"),
+      documentLink("自评与延迟复测", directory + "验收与复测.md"));
+    page.append(el("h1", "自测"), byModule, tools,
       el("h2", "换一组练习"), practice,
       button("查看精练进度和待回练的知识点", () => drills.open(), "quiz-link"), el("hr"), label,
-      el("p", "默认只在当前页面记错题。取消勾选会移除已保存的编号。自测不写入学习记录。", "study-note"),
-      documentLink("查看全部题目和折叠解析", directory + "随堂自测.md"), notice);
+      el("p", "刷新后清空，取消勾选会删除本机记录。", "study-note"), notice, resources);
   }
 
   function question(page) {

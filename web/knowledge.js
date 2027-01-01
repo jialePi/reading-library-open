@@ -98,7 +98,8 @@ window.knowledgeMap = (() => {
   function course(row, goal, cls, explore) {
     const target = row.id === goal.id;
     const status = row.review ? "到期复测" : row.status;
-    const label = node("span", "kg-name", row.title);
+    const label = node("span", "kg-name");
+    for (const part of row.title.split(/(?<=、)/)) label.append(node("span", "", part));
     const button = action("", explore ? () => explore(row.id) :
       () => practice(exercise(row), target ? null : goal), cls);
     button.dataset.unit = row.id;
@@ -399,7 +400,7 @@ window.knowledgeMap = (() => {
     const input = node("input");
     input.type = "search";
     input.placeholder = "搜索编号、课程或讲义";
-    input.setAttribute("aria-label", "搜索知识地图");
+    input.setAttribute("aria-label", "搜索课程地图");
     const results = node("div", "kg-results");
     results.setAttribute("role", "region");
     results.setAttribute("aria-label", "匹配的课程与任务");
@@ -591,7 +592,7 @@ window.knowledgeMap = (() => {
   async function mount(container, plan) {
     if (container.querySelector(".kg-map")) return;
     const root = node("section", "kg-map");
-    root.setAttribute("aria-label", "课程先修图");
+    root.setAttribute("aria-label", "课程地图");
     const heading = container.querySelector(".map-header, h1");
     if (heading) heading.after(root);
     else container.append(root);
@@ -599,7 +600,7 @@ window.knowledgeMap = (() => {
       plan ||= await readPlan();
       if (!root.isConnected) return;
       const header = node("div", "kg-header");
-      const label = node("label", "kg-label", "知识地图");
+      const label = node("label", "kg-label", "目标课程");
       const select = node("select");
       select.setAttribute("aria-label", "选择目标课程");
       let group;
@@ -628,8 +629,8 @@ window.knowledgeMap = (() => {
       }, "kg-overview");
       toggle.setAttribute("aria-expanded", "false");
       label.append(select);
-      header.append(label, toggle, search.root,
-        action("复制先修图链接", () => localPlaces.map(select.value), "kg-copy"));
+      header.append(label, search.root, toggle,
+        action("复制地图链接", () => localPlaces.map(select.value), "kg-copy"));
       const body = node("div", "kg-body");
       root.append(header, body);
       const preview = projectPreview(plan, state);
@@ -674,7 +675,7 @@ window.knowledgeMap = (() => {
       update();
       if (history.state?.place) select.focus();
     } catch (error) {
-      root.replaceChildren(node("span", "", "先修图暂时不可用。" + error.message + "。可继续按文字目录学习。"));
+      root.replaceChildren(node("span", "", "课程地图暂时不可用。" + error.message + "。可继续按文字目录学习。"));
     }
   }
 

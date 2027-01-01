@@ -17,7 +17,11 @@
   display: flex; align-items: center; gap: 10px;
 }
 .kg-map .kg-header { flex-wrap: wrap; gap: 10px; }
-.kg-label { min-width: 0; gap: 8px 16px; color: var(--ink); font-size: 18px; font-weight: 650; }
+.kg-label { min-width: 0; flex: 1 1 320px; gap: 8px 12px; color: var(--ink); font-size: 15px; font-weight: 600; white-space: nowrap; }
+.kg-label select { flex: 1; }
+.kg-name { text-wrap: balance; }
+.kg-name span { display: inline-block; max-width: 100%; }
+.kg-code, .kg-status { white-space: nowrap; }
 .kg-map select, .kg-map input {
   min-width: 0; min-height: 42px; max-width: 100%; padding: 8px 12px;
   font: inherit; font-size: 15px; font-weight: 450; color: var(--ink);
@@ -202,14 +206,17 @@ button.kg-back { background: var(--accent-soft); padding: 8px 14px; margin: 8px 
 @container knowledge (max-width: 776px) {
   .kg-body { grid-template-columns: minmax(0, 1fr); }
   .kg-body:not(.kg-expanded) .kg-detail { grid-row: 1; }
-  .kg-label { width: 100%; font-size: 16px; flex-wrap: wrap; }
+  .kg-label { flex-basis: 100%; flex-wrap: wrap; }
   .kg-map select { flex: 1 1 230px; font-size: 16px; }
-  .kg-map .kg-search { flex: 1; }
+  .kg-map .kg-search { flex: 1 1 200px; }
   .kg-map .kg-search input { font-size: 16px; }
   .kg-band { grid-template-columns: 1fr; }
   .kg-band button { min-height: 44px; }
 }
 @container knowledge (max-width: 552px) {
+  .kg-map .kg-header { display: grid; grid-template-columns: 1fr auto; }
+  .kg-label, .kg-map .kg-search { grid-column: 1 / -1; width: 100%; }
+  .kg-map .kg-overview { justify-self: start; }
   .kg-canvas { padding: 13px; gap: 12px; }
   .kg-flow { display: flex; flex-direction: column; align-items: stretch; }
   .kg-map .kg-flow svg { display: none; }

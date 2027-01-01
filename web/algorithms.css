@@ -123,24 +123,6 @@
 .alg-links span { font-size:13px; color:var(--muted); }
 .alg-links button,.kg-traces .alg-links button { font-size:14px; padding:7px 13px; min-height:38px; }
 .alg-links :is(button,span) { white-space:normal; }
-.alg-entrances { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:20px 0 0; }
-.alg-entrances .item-link { padding:14px 18px; border:1px solid var(--border); border-radius:14px; background:var(--surface); }
-.alg-entrances .item-link svg { visibility:visible; }
-.alg-entrances .item-link:hover { border-color:var(--muted); }
-.alg-entrances .number { width:35px; height:35px; color:var(--ink); background:#acd8c0; border-radius:11px; display:grid; place-items:center; flex-shrink:0; }
-.alg-entrances .trace-entry .number { background:#f5c091; }
-.alg-entrances .systems-entry .number { background:#b4cff2; }
-@media(max-width:1060px) {
-  .alg-entrances .item-link > svg { display:none; }
-  .alg-entrances .item-link { padding:12px; gap:8px; flex-wrap:wrap; }
-}
-@media(max-width:510px) {
-  .alg-entrances { gap:5px; }
-  .alg-entrances .item-text small { display:none; }
-  .alg-entrances button.item-link { justify-content:center; text-align:center; padding:10px 4px; font-size:13px; }
-  .alg-entrances button.item-link .item-text { flex:auto; width:100%; }
-}
-.alg-entrances .number svg { width:21px; height:21px; color:#222225; }
 @container alg (max-width:800px) {
   .alg-panels { grid-template-columns:minmax(0,1fr); }
   .alg-source { border-left:0; border-top:1px solid var(--border); }
@@ -174,13 +156,9 @@
 }
 @media(max-width:620px) {
   .alg-page { margin-top:16px; }
-  .alg-entrances .item-link { padding:12px 10px; flex-wrap:wrap; gap:8px; }
-  .alg-entrances .item-link .item-text { width:100%; }
-  .alg-entrances .item-link > svg { display:none; }
-  .alg-entrances .item-link small { font-size:12px; }
 }
 @media print {
-  .alg-links,.alg-entrances,.alg-tools,.alg-options,.alg-data,.alg-tabs,.alg-title button { display:none; }
+  .alg-links,.alg-tools,.alg-options,.alg-data,.alg-tabs,.alg-title button { display:none; }
   .alg-lines { max-height:none; }
 }
 .alg-snippet,.alg-studio .alg-picker { display:none; }

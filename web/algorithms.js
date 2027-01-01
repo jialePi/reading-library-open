@@ -76,7 +76,7 @@ const algorithmStudio = (() => {
     title.append(el("h1","",subject));
     if (typeof loadDoc === "function") {
       title.append(lessonLink("读讲义"),lessonLink("独立题","practice"),
-        button("知识地图",()=>knowledgeMap.open(from),"alg-read"));
+        button("课程地图",()=>knowledgeMap.open(from),"alg-read"));
       if (window.lessonLab?.title(returnTask || id)) title.append(button(returnTask ? "回去写代码" : "写代码",()=>{
         window.lessonLab.open(returnTask || id);
       },"alg-read"));
@@ -107,7 +107,7 @@ const algorithmStudio = (() => {
     submit.type="submit";
     form.append(submit);
     const options = el("div","alg-options");
-    const custom = button("改输入",()=>{
+    const custom = button("修改输入",()=>{
       stop();
       showForm(form.hidden);
       if (!form.hidden) inputs[0].focus();
@@ -119,7 +119,7 @@ const algorithmStudio = (() => {
     function showForm(visible) {
       form.hidden=!visible;
       custom.setAttribute("aria-expanded",String(visible));
-      custom.textContent=visible ? "收起输入" : "改输入";
+      custom.textContent=visible ? "收起输入" : "修改输入";
       if (!visible) {
         error.textContent="";
         inputs.forEach((input,i)=>{input.value=sample[i];});
@@ -140,9 +140,9 @@ const algorithmStudio = (() => {
       start(inputs.map(input=>input.value));
     };
     const tools=el("div","alg-tools");
-    const play=button("播放",togglePlay,"alg-main alg-play");
+    const play=button("播放",togglePlay,"alg-play");
     const prev=button("上一步",()=>move(cursor-1));
-    const next=button("下一步",()=>move(cursor+1));
+    const next=button("下一步",()=>move(cursor+1),"alg-main");
     const reset=button("重置",()=>move(0));
     const count=el("output","alg-count");
     const seek=el("input","alg-seek");
@@ -154,7 +154,7 @@ const algorithmStudio = (() => {
     speed.setAttribute("aria-label","播放速度");
     for (const x of [.5,1,2]) speed.add(new Option(x+"×",x,false,x===1));
     speed.onchange=()=>{ if(timer!=null) { clearTimeout(timer); schedule(); } };
-    tools.append(play,prev,next,seek,count,speed,reset);
+    tools.append(prev,next,reset,seek,count,play,speed);
     const pauseLabel=el("label","alg-hold");
     const pause=el("input");
     pause.type="checkbox";
@@ -284,7 +284,7 @@ const algorithmStudio = (() => {
         updatePrompt();
       }));
       guesses.append(...buttons);
-      quiz.append(el("span","alg-tag","先猜一步"),el("strong","",q.ask),guesses,feedback);
+      quiz.append(el("span","alg-tag","预测下一步"),el("strong","",q.ask),guesses,feedback);
       if (id==="window") {
         const resume=button("跳过",event=>{
           if (timer!=null || event.detail>1) return;
@@ -382,7 +382,7 @@ const algorithmStudio = (() => {
     const tools=el("div","alg-links");
     tools.append(button("推演"+topics[id][0],()=>open(id),"alg-launch"));
     if (id==="prefix") tools.append(button("对照滑动窗口",()=>open("window")));
-    if (match) tools.append(button("回到知识地图",()=>knowledgeMap.open(topics[id][2])));
+    if (match) tools.append(button("回到课程地图",()=>knowledgeMap.open(topics[id][2])));
     else tools.append(button("配套练习",()=>loadDoc(lesson(id),false,"practice")));
     heading.after(tools);
     if (match && id==="list") {

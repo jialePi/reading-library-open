@@ -1089,12 +1089,12 @@
   function open() {
     const content = document.getElementById("content");
     content.className = "dashboard";
-    document.title = "进度备份与同步 · Reading Library";
+    document.title = "进度与备份 · Reading Library";
     const hasDirPicker = typeof window.showDirectoryPicker === "function";
     content.innerHTML = `
       <section class="progress-hub" aria-labelledby="progress-title">
-        <h1 id="progress-title">进度备份与同步</h1>
-        <p>默认只在本机学习。换电脑时，带上加密副本和同一组档案名、口令。</p>
+        <h1 id="progress-title">进度与备份</h1>
+        <p>换设备时，用同一档案名和口令打开加密副本。</p>
         <div class="progress-summary" aria-label="这个浏览器里已保存的记录"></div>
         <div class="surface progress-panel">
           <h2>我的学习档案</h2>
@@ -1114,17 +1114,17 @@
             <button id="progress-lock">加密并退出档案</button>
             <button id="progress-unlock">解锁本机档案</button>
           </div>
-          <p id="progress-shared">共用设备时，在交给下一位前先下载临时草稿，再退出档案。退出会加密收起本机记录与已保存代码，并刷新打开的阅读器。</p>
+          <p id="progress-shared">退出前请下载临时草稿。退出会加密本机记录并刷新阅读器。</p>
           <hr>
-          <h2>按需同步到另一台设备</h2>
-          <p id="progress-support">两台设备分别选择同一个专用同步盘文件夹。每次先预览，再由你确认写入新副本。无需授权整个同步盘。</p>
+          <h2>手动同步</h2>
+          <p id="progress-support">两台设备选择同一专用文件夹，预览后确认写入。</p>
           <button id="progress-directory">选择同步文件夹</button>
           <hr>
-          <h2>可选：多设备自动同步</h2>
-          <p>仅在你主动开启后在当前会话运行，口令只留在内存、不写入本机存储。发现不同版本时会自动暂停并保留全部版本。</p>
+          <h2>自动同步</h2>
+          <p>仅本次会话有效。遇到冲突会暂停并保留各版本。</p>
           <div class="progress-sync-modes" role="radiogroup" aria-label="自动同步方式">
             <label><input type="radio" name="progress-auto-mode" id="progress-auto-mode-dir" value="directory" ${hasDirPicker ? "checked" : "disabled"}>同步文件夹（Mac / Windows）</label>
-            <label><input type="radio" name="progress-auto-mode" id="progress-auto-mode-relay" value="relay" ${hasDirPicker ? "" : "checked"}>加密中继服务（跨电脑与手机，仅存密文）</label>
+            <label><input type="radio" name="progress-auto-mode" id="progress-auto-mode-relay" value="relay" ${hasDirPicker ? "" : "checked"}>加密中继（电脑与手机）</label>
           </div>
           <div id="progress-relay-wrap" ${hasDirPicker ? "hidden" : ""}>
             <label>加密中继地址<input id="progress-relay-url" type="url" autocomplete="off" spellcheck="false" value="http://127.0.0.1:8767" placeholder="http://127.0.0.1:8767 或 https://你的中继地址"></label>
@@ -1148,10 +1148,10 @@
             </div>
           </div>
         </div>
-        <p>只汇入主动保存的记录。口令不保存，默认不上传个人数据。音频、正式成绩和试学证据始终留在原处。</p>
         <button class="text-link" id="progress-guide">如何在 Mac 和 Windows 间接续学习 →</button>
         <details>
-          <summary>管理本机档案</summary>
+          <summary>备份范围与本机档案</summary>
+          <p>只备份主动保存的记录，不含音频、正式成绩和试学证据。口令仅留在内存中。</p>
           <p>共用电脑时请分别使用独立的浏览器个人资料。口令保护退出后的进度、交换文件与备选版本。使用中的记录在本机可读。清除绑定会移除本机所有备选版本，保留当前书签及练习等记录。</p>
           <button id="progress-reset">清除绑定及备选版本</button>
         </details>
@@ -1205,13 +1205,17 @@
       summary.replaceChildren();
       for (const kind of types) {
         const item = document.createElement("div"), count = document.createElement("strong");
-        count.textContent = records.filter(row => row.kind === kind).length;
+        const size = records.filter(row => row.kind === kind).length;
+        if (kind === "bookmark") {
+          count.id = "bookmark-state";
+          count.textContent = size ? "已保存" : "未设置";
+        } else count.textContent = size;
         item.append(count, labels[kind]);
         summary.append(item);
       }
       el("binding").textContent = saved.vault ?
         "这个浏览器已绑定档案。请使用之前的档案名和口令。" :
-        "首次下载或合入时绑定这个浏览器。请单独记好档案名和口令。";
+        "首次下载或合入时绑定本机。";
       el("unlock").hidden = !localStorage.getItem(lockerKey);
       el("lock").hidden = Object.values(saved).every(value => value === null) && [keys.insights, keys.split, keys.goal].every(k => localStorage.getItem(k) === null);
       el("versions").hidden = !saved.vault;
@@ -1415,8 +1419,23 @@
     try { refresh(); }
     catch { report("本机记录不可读，请检查浏览器存储设置和已保存的记录。", true); }
   }
-  window.addEventListener("progress-local-change", () => activeSync?.markLocalChange());
+  function updateBookmarkState(key) {
+    if (key !== null && key !== keys.bookmark) return;
+    const state = document.getElementById("bookmark-state");
+    if (!state) return;
+    try {
+      const raw = localStorage.getItem(keys.bookmark);
+      const records = raw === null ? [] : legacy(parse(raw), "bookmark");
+      state.textContent = records.length ? "已保存" : "未设置";
+    }
+    catch { state.textContent = "不可用"; }
+  }
+  window.addEventListener("progress-local-change", event => {
+    activeSync?.markLocalChange();
+    updateBookmarkState(event.detail?.key);
+  });
   window.addEventListener("storage", event => {
+    updateBookmarkState(event.key);
     if (event.key === lockerKey) {
       activeSync?.stop();
       window.location.reload();

@@ -96,7 +96,7 @@ def check_routes(page):
 
 def check_time_boundary(page, expect):
     need("M26" in study.curriculum()["M10"].needs.split(), "缺少 M26 → M10")
-    page.locator(".atlas-entry").click()
+    page.get_by_role("button", name="查看课程地图", exact=True).click()
     select = page.locator(".kg-map select")
     select.select_option("M10")
     expect(page.locator(".kg-sources [data-unit=M26]")).to_have_count(1)
@@ -155,7 +155,7 @@ def check_explorer(page, expect):
     units = study.curriculum()
     initial = page.evaluate("[history.length, JSON.stringify(learningGoal), localStorage.length]")
     choice = page.locator(".kg-map select")
-    query = page.get_by_role("searchbox", name="搜索知识地图")
+    query = page.get_by_role("searchbox", name="搜索课程地图")
     page.locator(".kg-overview").click()
     expect(page.locator(".kg-band")).to_have_count(8)
     codes = page.locator(".kg-band button").all_text_contents()
@@ -252,7 +252,7 @@ def check_statuses(page, expect):
 
 def check_project_preview(page, expect):
     page.set_viewport_size({"width": 375, "height": 820})
-    page.locator(".atlas-entry").click()
+    page.get_by_role("button", name="查看课程地图", exact=True).click()
     preview = page.locator(".project-preview")
     preview.locator("summary").first.press("Enter")
     columns = preview.locator(".preview-columns details")
