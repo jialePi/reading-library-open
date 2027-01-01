@@ -15,6 +15,17 @@ import check_four_weeks
 KB = Path(__file__).resolve().parents[1]
 
 
+def check_topic_paths():
+    from check_project_courses import reader
+
+    topics = reader.build_tree()["domains"]
+    paths = [item["path"] for group in topics.values() for item in group]
+    expected = {p.relative_to(KB).as_posix() for p in (KB / "topics").glob("*/*.md")}
+    assert paths and set(paths) == expected, "Topic links must use portable course paths"
+    assert all(reader.course_file(path, {".md"}) for path in paths)
+    print(f"PASS {len(paths)} portable topic links")
+
+
 def check_project_sample_endings():
     from check_project_courses import check_local_source, reader
     from project_checks import fails
@@ -145,6 +156,7 @@ def check_report_handoff():
 
 
 if __name__ == "__main__":
+    check_topic_paths()
     check_project_sample_endings()
     check_windows_venv_service()
     check_links()

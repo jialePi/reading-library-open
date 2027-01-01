@@ -147,7 +147,11 @@ def main():
         assert manifest["start_url"] == manifest["scope"] == "./"
         assert manifest["id"] == f"/{app.name}/"
         assert all((app / icon["src"]).is_file() for icon in manifest["icons"])
-        assert not json.loads((app / "data/tree.json").read_bytes())["book_search"]
+        tree = json.loads((app / "data/tree.json").read_bytes())
+        assert not tree["book_search"]
+        docs = json.loads((app / "data/library.json").read_bytes())["docs"]
+        topics = {row["path"] for group in tree["domains"].values() for row in group}
+        assert topics and topics <= docs.keys(), "Offline topic links must resolve to packaged documents"
         assert not any(path.suffix in (".sqlite", ".py", ".jsonl", ".tgz") for path in app.rglob("*"))
         handler = partial(StaticFiles, directory=folder)
         with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server, sync_playwright() as driver:
