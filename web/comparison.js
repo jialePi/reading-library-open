@@ -35,6 +35,40 @@ function courseDiagram(path, i) {
     note("高亮为甲拿到的结果。先截断时第三条即使相关也进不了候选集。");
     return frame;
   }
+  if (path.endsWith("/跨学科研读/R11.md")) {
+    row("建成日", [2, 3, 4, 5, 6].map(day => {
+      const possible = day > (i === 2 ? 4 : 2) && (i === 0 || day <= 5);
+      return [day + " " + (possible ? "?" : "×"), possible];
+    }));
+    note("只画第 2 到 6 天。问号表示尚未排除，叉号表示与已有照片矛盾。");
+    return frame;
+  }
+  if (path.endsWith("/跨学科研读/R12.md")) {
+    row("报告", ["甲", "乙", "丙", "丁"].map((name, k) => [name, k < [1, 3, 4][i]]));
+    row("源头", [["甲", true], ["丁", i === 2]]);
+    note("高亮为到达的信息。乙、丙的引文都回到甲，只有丁带来新源头。");
+    return frame;
+  }
+  if (path.endsWith("/跨学科研读/R13.md")) {
+    row("最少", [0, 1, 2, 3].map(k => [k < 2 ? "✓" : "·", k < 2]));
+    row("最多", [0, 1, 2, 3].map(k => {
+      const could = k < 2 || (k === 3 && i === 2);
+      return [k === 3 && i === 2 ? "?" : k < 2 ? "✓" : "·", could];
+    }));
+    note(["已观察两人归还。", "第三人逾期，不能计入。", "第四人没有记录，只能计入上界。"][i]);
+    return frame;
+  }
+  if (path.endsWith("/跨学科研读/R14.md")) {
+    for (const [name, start, end] of [["甲", 2, 10], ["乙", 6, 7]]) {
+      row(name, Array.from({length: 10}, (_, k) => {
+        const t = k + 1;
+        const active = t === start || (i >= 1 && t > start && t < end) || (i === 2 && t === end);
+        return [active && t === end ? "收" : t === start ? "发" : String(t), active];
+      }));
+    }
+    note("每格一分钟，按时钟对齐。发是事件发生，收是收到报告。");
+    return frame;
+  }
   switch (course) {
     case "COMP9020": {
       const skills = ["读表", "排序", "作图"];

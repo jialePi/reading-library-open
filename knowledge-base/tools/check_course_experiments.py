@@ -47,7 +47,10 @@ def check_reading_sources():
         "Homo Deus": ("R04", "www.ynharari.com/homo-deus-after-god-and-man-algorithms-"),
         "Nexus": ("R04", "www.ynharari.com/book/nexus/"),
         "Cosmos": ("R05", "www.penguinrandomhouse.com/books/159730/cosmos"),
-        "The Time Machine": ("R05", "www.gutenberg.org/files/35/"),
+        "The Invisible Man": ("R12", "www.gutenberg.org/ebooks/5230"),
+        "The Island of Doctor Moreau": ("R13", "www.gutenberg.org/ebooks/159"),
+        "The War of the Worlds": ("R14", "www.gutenberg.org/ebooks/36"),
+        "The Time Machine": ("R05 R11", "www.gutenberg.org/files/35/"),
         "三体": ("R05", "us.macmillan.com/books/9780765377067/thethreebodyproblem/"),
         "两门新科学的对话": ("R06", "en.wikisource.org/wiki/Dialogues_Concerning_Two_New_Sciences/Third_Day"),
         "The Selfish Gene": ("R07", "books.google.com/books/about/The_Selfish_Gene.html?id=WkHO9HI7koEC"),
@@ -76,15 +79,45 @@ def check_reading_sources():
                 raise SystemExit(f"{title} 与 {code} 的来源链接不匹配")
 
     entry = r"(小说|非虚构|生物|物理|心理) (EPUB|PDF|MOBI) `([0-9a-f]{12})`"
+    if (selected.count("分章导读 · "), selected.count("主题选读 · "), rest.count("待核可用正文与版本")) != (4, 15, 80):
+        raise SystemExit("书目的分章、选读或待核状态有误")
     used = re.findall(entry, selected)
     other = re.findall(entry, rest)
     entries = used + other
-    if (len(used), len(other), len(set(entries)), len({e[2] for e in entries})) != (18, 83, 101, 100):
+    if (len(used), len(other), len(set(entries)), len({e[2] for e in entries})) != (21, 80, 101, 100):
         raise SystemExit("目录条目、跨目录重复或作品范围与固定目录不符")
     for fmt, count in {"EPUB": 48, "PDF": 45, "MOBI": 8}.items():
         if sum(e[1] == fmt for e in entries) != count:
             raise SystemExit(f"{fmt} 记录数与固定目录不符")
     print(f"PASS 研读来源 · {len(works)} 部选读作品，{len(used)} 条对应记录，另有 {len(other)} 条目录线索")
+
+
+def check_wells_sections():
+    """Check both halves of all chapter links, including separate prefaces and epilogues."""
+    def chapters(n, volume=""):
+        return [f"{volume}第{i}章" for i in range(1, n + 1)]
+
+    expected = {
+        "R11": chapters(16) + ["尾声"],
+        "R12": chapters(28) + ["尾声"],
+        "R13": ["引言"] + chapters(22),
+        "R14": chapters(17, "上卷") + chapters(10, "下卷"),
+    }
+    for code, labels in expected.items():
+        route = f"跨学科研读/{code}.md"
+        lesson, solution = ((KB / folder / route).read_text("utf-8")
+                            for folder in ("知识体系补全", "answers"))
+        for doc, target, action in [(lesson, "answers", "对照"), (solution, "知识体系补全", "回到")]:
+            chapters_only = doc.split("## 换一个场景")[0].split("## 独立题复核")[0]
+            if re.findall(r"^## (.+)$", chapters_only, re.M) != labels:
+                raise SystemExit(f"{code} 分章缺失、重复或顺序有误")
+            for label, section in zip(labels, chapters_only.split("\n## ")[1:], strict=True):
+                link = f"[{action}{label}](../../{target}/{route}#{label})"
+                if section.count(link) != 1 or not section.partition("\n")[2].partition(link)[0].strip():
+                    raise SystemExit(f"{code} {label} 缺少内容或双向链接")
+        if lesson.count("**追问**") != len(labels):
+            raise SystemExit(f"{code} 缺少逐章问题")
+    print("PASS 威尔斯四部分章导读与 96 组追问、参考解和返回链接")
 
 
 def check_pairs(folder, codes):
@@ -153,6 +186,7 @@ if __name__ == "__main__":
     check_source_units()
     check_routes()
     check_reading_sources()
-    check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 11)])
+    check_wells_sections()
+    check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 15)])
     check_pairs("课程实验", ["COMP" + n for n in COURSES])
     check_pairs("AI开发路线", [f"AI{i:02}" for i in range(1, 8)])
