@@ -15,6 +15,26 @@ function courseDiagram(path, i) {
     row(label, Array.from({length: total}, (_, k) => [k < count ? "●" : "·", k < count]));
   }
   const course = path.match(/\/课程实验\/(COMP\d+)\.md$/)?.[1];
+  if (path.endsWith("/逐章研读/AG10.md")) {
+    const times = [[80, 80], [200, 120], [230, 150]][i];
+    scale("串行 " + times[0], times[0] / 10, 23);
+    scale("并行 " + times[1], times[1] / 10, 23);
+    note("每格 10 毫秒 · 两种调度耗时相差 " + (times[0] - times[1]) + " 毫秒");
+    return frame;
+  }
+  if (path.endsWith("/逐章研读/AG12.md")) {
+    const used = [40, 85, 95][i];
+    scale("占用 " + used, used / 5, 20);
+    note("每格 5 个词元 · 还可放入 " + (100 - used) + " 个词元。已用格包含预留。");
+    return frame;
+  }
+  if (path.endsWith("/逐章研读/MCP11.md")) {
+    const ids = ["乙 8", "甲 7", "甲 6"];
+    row("先截", ids.map((id, j) => [j <= i ? id : "…", j <= i && j === 1]));
+    row("先筛", ids.map((id, j) => [j <= i ? id : "…", j <= i && j > 0]));
+    note("高亮为甲拿到的结果。先截断时第三条即使相关也进不了候选集。");
+    return frame;
+  }
   switch (course) {
     case "COMP9020": {
       const skills = ["读表", "排序", "作图"];

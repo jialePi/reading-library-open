@@ -102,7 +102,7 @@ def check_pairs(folder, codes):
             raise SystemExit(f"{code} 练习与答案未双向链接")
         if "通过标准" not in first or "## 来源与范围" not in first:
             raise SystemExit(f"{code} 缺少自查或来源")
-        if folder == "跨学科研读":
+        if folder in {"跨学科研读", "逐章研读"}:
             # The reader mounts a comparison from the first three-column step table.
             lines = first.splitlines()
             start = next((i for i, row in enumerate(lines) if row.startswith("| 推演步骤 |")), None)
@@ -127,7 +127,30 @@ def check_pairs(folder, codes):
     print(f"PASS {folder} · {len(codes)} 组题面、推演与参考解")
 
 
+def check_source_units():
+    index = (KB / "逐章研读.md").read_text("utf-8")
+    tracks = {
+        "AG": ("microsoft/ai-agents-for-beginners", "645f056ee3d15485211d1a0347d233931f35356b", range(0, 19)),
+        "MCP": ("microsoft/mcp-for-beginners", "bb445588ff476177d8f511dc7b387aff0c501f40", range(0, 13)),
+        "CS": ("stanford-cs336/lectures", "8b59b50730766695c2ffedd1a79c50cd09b9eb91", range(1, 18)),
+    }
+    codes = []
+    for key, (repo, revision, numbers) in tracks.items():
+        for number in numbers:
+            code = f"{key}{number:02}"
+            codes.append(code)
+            path = KB / "知识体系补全" / "逐章研读" / f"{code}.md"
+            lesson = path.read_text("utf-8")
+            suffix = rf"lecture_{number:02}\.(?:py|pdf)" if key == "CS" else rf"{number:02}-[^/]+/README\.md"
+            pattern = re.escape(f"https://github.com/{repo}/blob/{revision}/") + suffix
+            matches = re.findall(pattern, lesson)
+            if len(matches) != 1 or index.count(f"]({matches[0]})") != 1:
+                raise SystemExit(f"{code} 缺少固定版本或目录链接")
+    check_pairs("逐章研读", codes)
+
+
 if __name__ == "__main__":
+    check_source_units()
     check_routes()
     check_reading_sources()
     check_pairs("跨学科研读", [f"R{i:02}" for i in range(1, 11)])
