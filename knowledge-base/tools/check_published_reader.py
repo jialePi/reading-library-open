@@ -121,6 +121,21 @@ def verify(browser, base, release):
     expect(phone.locator("#prose")).to_contain_text("关键路径")
     phone.get_by_role("link", name="返回独立练习").click()
     expect(phone.locator(".doc-nav select")).to_have_value("独立练习")
+    open_menu(phone, '[data-nav="home"]')
+    phone.get_by_role("button", name="研读书目索引").click()
+    phone.get_by_role("link", name="《方法谈》六讲").click()
+    phone.get_by_role("link", name="跨讲题参考解").click()
+    expect(phone.locator(".doc-nav select")).to_have_value("跨讲题")
+    phone.get_by_role("link", name="回到六讲目录").click()
+    expect(phone.locator(".doc-nav select")).to_have_value("读完后再试一次")
+    phone.get_by_role("link", name="只有一次机会，该测哪一组").click()
+    phone.locator(".cmp-timeline button").first.press("End")
+    expect(phone.locator(".comparison")).to_contain_text("17 到 19 分钟")
+    assert phone.evaluate("document.body.scrollWidth <= innerWidth + 1")
+    phone.get_by_role("link", name="核对参考解").click()
+    expect(phone.locator("#prose")).to_contain_text("两个区间在 18 相遇")
+    phone.get_by_role("link", name="返回独立练习").click()
+    expect(phone.locator(".doc-nav select")).to_have_value("独立练习")
     phone.locator("button.find").click()
     phone.locator("#q").fill("为什么不用回头")
     phone.locator("#q").press("Enter")
@@ -218,6 +233,9 @@ def main():
         tree = json.loads((app / "data/tree.json").read_bytes())
         assert not tree["book_search"]
         docs = json.loads((app / "data/library.json").read_bytes())["docs"]
+        for i in range(1, 7):
+            for section in ("知识体系补全", "answers"):
+                assert f"{section}/方法谈/DM{i:02}.md" in docs
         topics = {row["path"] for group in tree["domains"].values() for row in group}
         assert topics and topics <= docs.keys(), "Offline topic links must resolve to packaged documents"
         assert not any(path.suffix in (".sqlite", ".py", ".jsonl", ".tgz") for path in app.rglob("*"))
