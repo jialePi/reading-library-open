@@ -215,6 +215,7 @@ async function renderHome(id) {
     resources.append(itemLink("项目源码课", sourceCourseCount(), () => loadDoc(projectIndex)));
   }
   resources.append(itemLink("梯度与图搜索", "数学与算法练习", () => loadDoc("知识体系补全/梯度与图搜索.md")),
+    itemLink("逐章研读", "按原课讲次学习", () => loadDoc("逐章研读.md")),
     itemLink("研读书目索引", "按书目查讲义", () => loadDoc("研读书目索引.md")));
   more.append(sectionTitle("专题与书目"), resources);
   content.querySelector(".today").append(more);
@@ -546,7 +547,7 @@ function enhanceLesson(prose, path) {
   if (path === projectIndex) heading.nextElementSibling?.classList.add("project-summary");
   document.title = heading.textContent + " · LearnAtlas · 知途";
   if (path === "课程地图.md") window.knowledgeMap.mount(prose);
-  if (["课程实验", "AI开发路线", "跨学科研读"].some(group =>
+  if (["课程实验", "AI开发路线", "跨学科研读", "逐章研读"].some(group =>
       path.startsWith("知识体系补全/" + group + "/"))) courseComparison(prose, path);
   if (path.endsWith("/从输入到可验证的小程序.md")) {
     mountWeekDemos(prose);
