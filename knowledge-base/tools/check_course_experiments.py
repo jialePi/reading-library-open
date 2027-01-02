@@ -180,6 +180,16 @@ def check_source_units():
             if len(matches) != 1 or index.count(f"]({matches[0]})") != 1:
                 raise SystemExit(f"{code} 缺少固定版本或目录链接")
     check_pairs("逐章研读", codes)
+    extra = {"CS01B": "L651-L674", "CS02B": "L733-L789", "CS17B": "L98-L122"}
+    repo, revision, _ = tracks["CS"]
+    for code, lines in extra.items():
+        page = f"知识体系补全/逐章研读/{code}.md"
+        lesson = (KB / page).read_text("utf-8")
+        url = f"https://github.com/{repo}/blob/{revision}/lecture_{code[2:4]}.py#{lines}"
+        if (not any(page in row and url in row for row in index.splitlines())
+                or url not in lesson.partition("\n## 来源与范围\n")[2]):
+            raise SystemExit(f"{code} 实验缺少对应版本的源码定位")
+    check_pairs("逐章研读", extra)
 
 
 if __name__ == "__main__":
